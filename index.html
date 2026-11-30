@@ -57,7 +57,6 @@
     </div>
 
     <div class="relative w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 z-10 py-6">
-      <!-- KOLOM KIRI BRANDING -->
       <div class="w-full lg:w-7/12 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
         <div class="flex flex-col items-center lg:items-start space-y-4">
           <div class="p-5 bg-[#0C2444]/90 rounded-3xl border border-blue-500/30 shadow-[0_0_50px_rgba(35,94,122,0.4)] backdrop-blur-sm">
@@ -78,7 +77,6 @@
         </div>
       </div>
 
-      <!-- KOLOM KANAN LOGIN CARD -->
       <div class="w-full lg:w-5/12 max-w-md">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
           <div class="p-8 pb-6">
@@ -122,7 +120,7 @@
                   </button>
                 </div>
               </div>
-              <button type="submit" id="login-btn-submit" class="w-full bg-[#00529B] hover:bg-[#003F7A] text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-blue-900/20 active:scale-[0.99] mt-2">
+              <button type="submit" class="w-full bg-[#00529B] hover:bg-[#003F7A] text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-blue-900/20 active:scale-[0.99] mt-2">
                 Masuk ke Sistem
               </button>
             </form>
@@ -131,21 +129,21 @@
           <div class="p-6 bg-[#F8FAFC] border-t border-[#E2E8F0]">
             <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2.5">PANDUAN KREDENSIAL LOGIN:</p>
             <div class="space-y-2 text-xs">
-              <div onclick="fillLogin('HSSEADMIN', 'hsse123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-red-300 hover:bg-red-50/20 transition shadow-2xs" title="Klik untuk isi otomatis form">
+              <div onclick="fillLogin('HSSEADMIN', 'hsse123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-red-300 hover:bg-red-50/20 transition shadow-2xs">
                 <div class="flex items-center space-x-2">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">Unit HSSE</span>
                   <span class="text-slate-600 text-[11px]">Akun <code class="text-blue-700 font-mono font-bold">HSSEADMIN</code></span>
                 </div>
                 <span class="text-slate-500 font-mono text-[11px]">Pass: hsse123</span>
               </div>
-              <div onclick="fillLogin('manajemen', 'manajemen123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-amber-300 hover:bg-amber-50/20 transition shadow-2xs" title="Klik untuk isi otomatis form">
+              <div onclick="fillLogin('manajemen', 'manajemen123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-amber-300 hover:bg-amber-50/20 transition shadow-2xs">
                 <div class="flex items-center space-x-2">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Manajemen</span>
                   <span class="text-slate-600 text-[11px]">Akun <code class="text-blue-700 font-mono font-bold">manajemen</code></span>
                 </div>
                 <span class="text-slate-500 font-mono text-[11px]">Pass: manajemen123</span>
               </div>
-              <div onclick="fillLogin('karyawan', 'hsse123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-300 hover:bg-emerald-50/20 transition shadow-2xs" title="Klik untuk isi otomatis form">
+              <div onclick="fillLogin('karyawan', 'hsse123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-300 hover:bg-emerald-50/20 transition shadow-2xs">
                 <div class="flex items-center space-x-2">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Karyawan</span>
                   <span class="text-slate-600 text-[11px]">Akuan: <em class="text-slate-700 font-semibold">Nama Bebas</em></span>
@@ -442,7 +440,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT ENGINE KINERJA TINGGI DENGAN PARALLEL FETCH (ANTI-LAG) -->
+  <!-- SCRIPT ENGINE KINERJA TINGGI & LENGKAP SEMUA HALAMAN -->
   <script>
     const SUPABASE_URL = 'https://vdzvdgaccnlwxxwqeurr.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_kGNhbklD9zuUjCK-zeNe9w_SUhrb6H3';
@@ -496,7 +494,6 @@
       ]
     };
 
-    // PARALLEL FETCH ENGINE (MENGAMBIL DATA SERENTAK DI LATAR BELAKANG)
     async function syncWithSupabase() {
       if (!sbClient) return;
       try {
@@ -524,54 +521,37 @@
           localStorage.setItem(STORAGE_KEYS.SOPS, JSON.stringify(dbSop.map(s => ({
             id: s.id, code: s.kode_sop || s.code, title: s.judul_sop || s.title, category: s.kategori || s.category, rev: s.revisi || 'Rev 01', date: s.tanggal_berlaku || s.date || '2024-05-15', fileContent: s.file_url || 'DOKUMEN RESMI PT SENA'
           }))));
-        } else {
-          sbClient.from('dokumen_sop').insert(SEED_DATA.sops.map(s => ({ kode_sop: s.code, judul_sop: s.title, kategori: s.category, revisi: s.rev, tanggal_berlaku: s.date })));
         }
-
         if (dbHiradc && dbHiradc.length > 0) {
           localStorage.setItem(STORAGE_KEYS.HIRADC, JSON.stringify(dbHiradc.map(h => ({
             id: h.id, code: h.kode_hiradc || h.code, activity: h.aktivitas || h.activity, hazard: h.potensi_bahaya || h.hazard, level: h.tingkat_risiko || h.level, control: h.pengendalian || h.control, date: h.tanggal_review || h.date || '2024-05-02'
           }))));
-        } else {
-          sbClient.from('hiradc').insert(SEED_DATA.hiradc.map(h => ({ kode_hiradc: h.code, aktivitas: h.activity, potensi_bahaya: h.hazard, tingkat_risiko: h.level, pengendalian: h.control })));
         }
-
         if (dbRca && dbRca.length > 0) {
           localStorage.setItem(STORAGE_KEYS.RCA, JSON.stringify(dbRca.map(r => ({
             id: r.id, caseNo: r.case_no || r.caseNo, finding: r.finding, severity: String(r.severity), rootCause: r.root_cause || r.rootCause, action: r.action, pic: r.pic_dept || r.pic, status: r.status, location: r.location, reporter: r.reporter, date: r.tanggal || r.date || '2024-05-02', isValidated: true
           }))));
-        } else {
-          sbClient.from('rca').insert(SEED_DATA.rca.map(r => ({ case_no: r.caseNo, finding: r.finding, severity: r.severity, root_cause: r.rootCause, action: r.action, pic_dept: r.pic, status: r.status, location: r.location, reporter: r.reporter, tanggal: r.date })));
         }
-
         if (dbApar && dbApar.length > 0) {
           localStorage.setItem(STORAGE_KEYS.APAR, JSON.stringify(dbApar.map(a => ({
             id: a.id, date: a.tanggal || a.date, code: a.kode_apar || a.code, location: a.lokasi_apar || a.location, condition: a.kondisi || a.condition, status: a.status, inspector: a.nama_pemeriksa || a.inspector, notes: a.catatan || a.notes
           }))));
-        } else {
-          sbClient.from('inspeksi_apar').insert(SEED_DATA.apar.map(a => ({ tanggal: a.date, kode_apar: a.code, lokasi_apar: a.location, kondisi: a.condition, status: a.status, nama_pemeriksa: a.inspector, catatan: a.notes })));
         }
-
         if (dbKdr && dbKdr.length > 0) {
           localStorage.setItem(STORAGE_KEYS.KENDARAAN, JSON.stringify(dbKdr.map(k => ({
             id: k.id, date: k.tanggal || k.date, nopol: k.nomor_polisi || k.nopol, type: k.jenis_kendaraan || k.type, condition: k.kondisi || k.condition, status: k.status, inspector: k.nama_pemeriksa || k.inspector, notes: k.catatan || k.notes
           }))));
-        } else {
-          sbClient.from('inspeksi_kendaraan').insert(SEED_DATA.kendaraan.map(k => ({ tanggal: k.date, nomor_polisi: k.nopol, jenis_kendaraan: k.type, kondisi: k.condition, status: k.status, nama_pemeriksa: k.inspector, catatan: k.notes })));
         }
-
         if (dbDocReq && dbDocReq.length > 0) {
           localStorage.setItem(STORAGE_KEYS.DOC_REQS, JSON.stringify(dbDocReq.map(d => ({
             id: d.id, reqCode: d.req_code || d.reqCode, sopId: d.sop_id || d.sopId, sopTitle: d.sop_title || 'Dokumen SOP', requester: d.requester, dept: d.department || d.dept, purpose: d.tujuan_penggunaan || d.purpose, date: d.tanggal_pengajuan || d.date, status: d.status
           }))));
         }
-
         if (dbApdReq && dbApdReq.length > 0) {
           localStorage.setItem(STORAGE_KEYS.APD_REQS, JSON.stringify(dbApdReq.map(a => ({
             id: a.id, reqCode: a.req_code || a.reqCode, requester: a.requester, nip: a.nip, dept: a.department || a.dept, duration: a.durasi_hari || a.duration, items: typeof a.items === 'string' ? JSON.parse(a.items) : (a.items || []), purpose: a.keperluan || a.purpose, date: a.tanggal_pengajuan || a.date, status: a.approval_status || a.status
           }))));
         }
-
         if (dbFindings && dbFindings.length > 0) {
           localStorage.setItem(STORAGE_KEYS.FINDINGS, JSON.stringify(dbFindings.map(f => ({
             id: f.id, code: f.kode_laporan || f.code, date: f.tanggal || f.date, location: f.lokasi || f.location, reporter: f.reporter, dept: f.department || f.dept, description: f.deskripsi || f.description, recommendation: f.rekomendasi || f.recommendation, photo: f.foto || f.photo, status: f.status, feedback: f.catatan_hsse || f.feedback
@@ -827,6 +807,7 @@
       });
     }
 
+    // ROUTER UTAMA: MEMANGGIL HALAMAN SESUAI MENU AKTIF
     function renderApp() {
       if (!currentUser) return document.getElementById('login-modal').classList.remove('hidden');
       renderSidebar();
@@ -835,7 +816,7 @@
       const pageSubtitle = document.getElementById('page-subtitle');
 
       const titles = {
-        'dashboard': [currentUser.role === 'manajemen' ? 'Dashboard Monitoring Eksekutif' : 'Dashboard Operasional', 'Sistem Informasi HSSE & Manajemen Risiko (Supabase Connected)'],
+        'dashboard': [currentUser.role === 'manajemen' ? 'Dashboard Monitoring Eksekutif' : 'Dashboard Operasional', 'Sistem Informasi HSSE & Manajemen Risiko'],
         'rekap-laporan': ['Rekap Laporan & Ekspor Data Excel', 'Pusat rekapitulasi data temuan RCA dan penilaian risiko HIRADC'],
         'inspeksi-apar': ['Pemeriksaan Alat Pemadam Api Ringan (APAR)', 'Pencatatan dan riwayat inspeksi kelaikan APAR berkala PT Solusi Energy Nusantara'],
         'inspeksi-kendaraan': ['Pemeriksaan Kendaraan Operasional', 'Pencatatan kondisi kelaikan jalan armada mobil operasional PT SENA'],
@@ -857,19 +838,27 @@
         if (currentUser.role === 'manajemen') renderManajemenDashboard(content);
         else if (currentUser.role === 'hsse') renderHsseDashboard(content);
         else renderKaryawanDashboard(content);
-      } else if (currentActiveMenu === 'inspeksi-apar') renderHsseApar(content);
-      else if (currentActiveMenu === 'inspeksi-kendaraan') renderHsseKendaraan(content);
-      else if (currentActiveMenu === 'rekap-laporan') renderRekapLaporan(content);
-      else if (currentActiveMenu === 'dokumen-sop') {
+      } else if (currentActiveMenu === 'inspeksi-apar') {
+        renderHsseApar(content);
+      } else if (currentActiveMenu === 'inspeksi-kendaraan') {
+        renderHsseKendaraan(content);
+      } else if (currentActiveMenu === 'rekap-laporan') {
+        renderRekapLaporan(content);
+      } else if (currentActiveMenu === 'dokumen-sop') {
         if (currentUser.role === 'hsse') renderHsseSop(content); else renderKaryawanSop(content);
       } else if (currentActiveMenu === 'permintaan-dokumen') {
         if (currentUser.role === 'hsse') renderHsseDocReq(content); else renderKaryawanDocReq(content);
       } else if (currentActiveMenu === 'peminjaman-apd') {
         if (currentUser.role === 'hsse') renderHsseApdReq(content); else renderKaryawanApdForm(content);
-      } else if (currentActiveMenu === 'validasi-temuan') renderHsseValidateFindings(content);
-      else if (currentActiveMenu === 'kelola-hiradc') renderHsseManageHiradc(content);
-      else if (currentActiveMenu === 'kelola-rca') renderHsseManageRca(content);
-      else if (currentActiveMenu === 'lapor-temuan') renderKaryawanLaporTemuan(content);
+      } else if (currentActiveMenu === 'validasi-temuan') {
+        renderHsseValidateFindings(content);
+      } else if (currentActiveMenu === 'kelola-hiradc') {
+        renderHsseManageHiradc(content);
+      } else if (currentActiveMenu === 'kelola-rca') {
+        renderHsseManageRca(content);
+      } else if (currentActiveMenu === 'lapor-temuan') {
+        renderKaryawanLaporTemuan(content);
+      }
 
       lucide.createIcons();
     }
@@ -1194,49 +1183,37 @@
       lucide.createIcons();
     }
 
-    // CRUD APAR
-    let searchAparTxt = '', filterAparTgl = '';
-    function renderHsseApar(container) {
-      const data = getApar().filter(a => {
-        const s = (a.code + ' ' + a.location + ' ' + (a.inspector || '')).toLowerCase().includes(searchAparTxt.toLowerCase());
-        const d = !filterAparTgl || a.date === filterAparTgl;
-        return s && d;
-      });
-
+    // ==================== 1. HALAMAN PERMINTAAN DOKUMEN SOP ====================
+    function renderHsseDocReq(container) {
+      const requests = getDocRequests();
       container.innerHTML = `
         <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
-          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+          <div class="flex justify-between items-center pb-3 border-b">
             <div>
-              <h3 class="font-bold text-navy-900 text-base">Riwayat Pemeriksaan APAR</h3>
-              <p class="text-xs text-slate-500">Tersimpan di tabel PostgreSQL: <code class="text-blue-600">inspeksi_apar</code></p>
+              <h3 class="font-bold text-navy-900 text-base">Persetujuan Permintaan Salinan Dokumen SOP</h3>
+              <p class="text-xs text-slate-500">Tersinkronisasi database: <code class="text-blue-600">permintaan_dokumen</code></p>
             </div>
-            <button onclick="openAparModal()" class="bg-navy-900 text-white px-4 py-2 rounded-lg text-xs font-semibold">+ Tambah Pemeriksaan APAR</button>
           </div>
-
-          <div class="flex gap-2">
-            <input type="text" placeholder="Cari Kode, Lokasi, Pemeriksa..." value="${searchAparTxt}" oninput="searchAparTxt=this.value; renderHsseApar(document.getElementById('main-content'))" class="border px-3 py-1.5 text-xs rounded w-64">
-            <input type="date" value="${filterAparTgl}" onchange="filterAparTgl=this.value; renderHsseApar(document.getElementById('main-content'))" class="border px-3 py-1.5 text-xs rounded">
-            ${filterAparTgl ? `<button onclick="filterAparTgl=''; renderHsseApar(document.getElementById('main-content'))" class="text-xs text-rose-600 underline">Reset</button>` : ''}
-          </div>
-
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b text-slate-600">
-                  <th class="p-3">Tanggal</th><th class="p-3">Kode</th><th class="p-3">Lokasi</th><th class="p-3 text-center">Kondisi</th><th class="p-3 text-center">Status TL</th><th class="p-3">Nama Pemeriksa</th><th class="p-3">Catatan</th><th class="p-3 text-center">Aksi</th>
-                </tr>
+              <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+                <tr><th class="p-3">Kode</th><th class="p-3">Pemohon</th><th class="p-3">Dokumen Diminta</th><th class="p-3">Keperluan</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Keputusan HSSE</th></tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
-                ${data.map(a => `
+                ${requests.length === 0 ? '<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada permohonan dokumen SOP.</td></tr>' :
+                  requests.map(r => `
                   <tr>
-                    <td class="p-3">${a.date}</td><td class="p-3 font-bold text-navy-900">${a.code}</td><td class="p-3">${a.location}</td>
-                    <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${(a.condition||a.kondisi)==='Baik'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${a.condition||a.kondisi}</span></td>
-                    <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 border">${a.status}</span></td>
-                    <td class="p-3 font-medium text-slate-800">${a.inspector}</td><td class="p-3 text-slate-500 max-w-xs truncate">${a.notes || '-'}</td>
-                    <td class="p-3 text-center space-x-2">
-                      <button onclick="editApar('${a.id}')" class="text-blue-600 hover:underline">Edit</button>
-                      <button onclick="deleteApar('${a.id}')" class="text-red-600 hover:underline">Hapus</button>
-                    </td>
+                    <td class="p-3 font-mono font-bold">${r.reqCode}</td>
+                    <td class="p-3 font-semibold">${r.requester} <span class="text-[10px] text-slate-400 font-normal">(${r.dept||'-'})</span></td>
+                    <td class="p-3 font-medium text-navy-900">${r.sopTitle}</td>
+                    <td class="p-3 text-slate-500 max-w-xs truncate">${r.purpose}</td>
+                    <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${r.status==='Disetujui'?'bg-emerald-100 text-emerald-800':r.status==='Ditolak'?'bg-red-100 text-red-800':'bg-amber-100 text-amber-800'}">${r.status}</span></td>
+                    <td class="p-3 text-center">${r.status === 'Menunggu Persetujuan' ? `
+                      <div class="inline-flex space-x-1.5">
+                        <button onclick="approveDocRequest('${r.id}', true)" class="px-2.5 py-1 bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700">Setujui</button>
+                        <button onclick="approveDocRequest('${r.id}', false)" class="px-2.5 py-1 bg-red-600 text-white rounded font-medium hover:bg-red-700">Tolak</button>
+                      </div>
+                    ` : '<span class="text-xs text-slate-400 italic">Selesai</span>'}</td>
                   </tr>`).join('')}
               </tbody>
             </table>
@@ -1246,36 +1223,370 @@
       lucide.createIcons();
     }
 
-    function openAparModal(id = null) {
+    function renderKaryawanDocReq(container) {
+      const myRequests = getDocRequests().filter(r => r.requester.toLowerCase() === currentUser.userName.toLowerCase());
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div>
+              <h3 class="font-bold text-navy-900 text-base">Permintaan Salinan Dokumen SOP Saya</h3>
+              <p class="text-xs text-slate-500">Ajukan permohonan salinan resmi SOP ke Unit HSSE</p>
+            </div>
+            <button onclick="openRequestDocModal()" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Ajukan Permintaan</button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              <tr><th class="p-3">Kode</th><th class="p-3">Dokumen Diminta</th><th class="p-3">Keperluan</th><th class="p-3">Tanggal</th><th class="p-3 text-center">Status</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${myRequests.length === 0 ? '<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada pengajuan dokumen. Klik tombol di atas untuk mengajukan.</td></tr>' :
+                myRequests.map(r => `
+                <tr>
+                  <td class="p-3 font-mono font-bold">${r.reqCode}</td>
+                  <td class="p-3 font-semibold text-navy-900">${r.sopTitle}</td>
+                  <td class="p-3 text-slate-600">${r.purpose}</td>
+                  <td class="p-3 text-slate-400">${r.date}</td>
+                  <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${r.status==='Disetujui'?'bg-emerald-100 text-emerald-800':r.status==='Ditolak'?'bg-red-100 text-red-800':'bg-amber-100 text-amber-800'}">${r.status}</span></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==================== 2. HALAMAN DOKUMEN SOP ====================
+    function renderHsseSop(container) {
+      const sops = getSops();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b">
+            <div>
+              <h3 class="font-bold text-navy-900 text-base">Database Dokumen SOP K3L (${sops.length} Dokumen)</h3>
+              <p class="text-xs text-slate-500">Kelola dan unggah berkas resmi K3L PT SENA</p>
+            </div>
+            <button type="button" onclick="openSopModal()" class="inline-flex items-center space-x-2 bg-navy-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-800 transition shadow-sm cursor-pointer z-10">
+              <i data-lucide="plus" class="w-4 h-4"></i><span>+ Tambah SOP</span>
+            </button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase">
+              <tr><th class="p-3">No. Dokumen</th><th class="p-3">Judul SOP</th><th class="p-3">Kategori</th><th class="p-3">Revisi</th><th class="p-3">Tgl Berlaku</th><th class="p-3 text-center">Unduh File</th><th class="p-3 text-center">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">${sops.map(s => `
+              <tr>
+                <td class="p-3 font-semibold text-navy-900 font-mono">${s.code}</td><td class="p-3 font-medium">${s.title}</td><td class="p-3 text-slate-600">${s.category}</td><td class="p-3">${s.rev||'Rev 01'}</td><td class="p-3">${s.date}</td>
+                <td class="p-3 text-center"><button onclick="downloadSopFile('${s.id}')" class="px-2.5 py-1 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded text-[11px] font-semibold border border-blue-200">Unduh</button></td>
+                <td class="p-3 text-center"><button onclick="deleteSop('${s.id}')" class="p-1.5 hover:bg-slate-100 rounded text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderKaryawanSop(container) {
+      const sops = getSops();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2">
+            <div><h3 class="font-bold text-navy-900 text-base">Katalog Dokumen SOP K3L PT SENA</h3><p class="text-xs text-slate-500">Cari dan unduh berkas prosedur keselamatan kerja resmi PT SENA</p></div>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">No. Dokumen</th><th class="p-3">Judul SOP</th><th class="p-3">Kategori</th><th class="p-3 text-center">Akses Unduh</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">${sops.map(s => `
+              <tr>
+                <td class="p-3 font-semibold text-navy-900 font-mono">${s.code}</td><td class="p-3 font-medium">${s.title}</td><td class="p-3 text-slate-600">${s.category}</td>
+                <td class="p-3 text-center"><button onclick="downloadSopFile('${s.id}')" class="px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white rounded border border-blue-200 font-medium transition inline-flex items-center space-x-1"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>Unduh Dokumen</span></button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==================== 3. HALAMAN PEMINJAMAN APD ====================
+    function renderHsseApdReq(container) {
+      const requests = getApdRequests();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="mb-4">
+            <h3 class="font-bold text-navy-900 text-base">Verifikasi & Persetujuan Peminjaman APD</h3>
+            <p class="text-xs text-slate-500">Tersinkronisasi database: <code class="text-blue-600">peminjaman_apd</code></p>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              <tr><th class="p-3">Kode Pinjam</th><th class="p-3">Pemohon</th><th class="p-3">Item APD Diminta</th><th class="p-3">Durasi</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Keputusan HSSE</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${requests.length === 0 ? '<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada pengajuan peminjaman APD.</td></tr>' :
+                requests.map(r => `
+                <tr>
+                  <td class="p-3 font-mono font-bold">${r.reqCode}</td>
+                  <td class="p-3 font-semibold">${r.requester} <span class="text-[10px] text-slate-400 font-normal">(${r.dept})</span></td>
+                  <td class="p-3">${Array.isArray(r.items) ? r.items.join(', ') : r.items}</td>
+                  <td class="p-3">${r.duration} Hari</td>
+                  <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${r.status==='Disetujui'?'bg-emerald-100 text-emerald-800':r.status==='Ditolak'?'bg-red-100 text-red-800':'bg-amber-100 text-amber-800'}">${r.status}</span></td>
+                  <td class="p-3 text-center">${r.status === 'Menunggu Persetujuan' ? `
+                    <div class="inline-flex space-x-1">
+                      <button onclick="approveApdRequest('${r.id}', true)" class="px-2.5 py-1 bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700">Setujui</button>
+                      <button onclick="approveApdRequest('${r.id}', false)" class="px-2.5 py-1 bg-red-600 text-white rounded font-medium hover:bg-red-700">Tolak</button>
+                    </div>
+                  ` : '<span class="text-xs text-slate-400 italic">Selesai</span>'}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderKaryawanApdForm(container) {
+      const myRequests = getApdRequests().filter(r => r.requester.toLowerCase() === currentUser.userName.toLowerCase());
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-7 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 leading-tight">Formulir Peminjaman Alat Pelindung Diri (APD)</h2>
+              <p class="text-xs text-slate-500 mt-1">Pengajuan digital peminjaman peralatan keselamatan lapangan PT SENA.</p>
+            </div>
+            <div><span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200">Workflow Digital</span></div>
+          </div>
+
+          <form onsubmit="handleKaryawanApdSubmit(event)" class="space-y-4 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><label class="block font-semibold mb-1">Nama Pemohon</label><input type="text" id="apd-form-name" required value="${currentUser.userName}" class="w-full px-3 py-2 border rounded-lg"></div>
+              <div><label class="block font-semibold mb-1">NIP / ID Karyawan</label><input type="text" id="apd-form-nip" required placeholder="Contoh: 1020123002" class="w-full px-3 py-2 border rounded-lg"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><label class="block font-semibold mb-1">Divisi Kerja</label><input type="text" id="apd-form-dept" required value="${currentUser.department}" class="w-full px-3 py-2 border rounded-lg"></div>
+              <div><label class="block font-semibold mb-1">Durasi Pemakaian (Hari)</label><input type="number" id="apd-form-duration" required min="1" max="60" value="2" class="w-full px-3 py-2 border rounded-lg"></div>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Pilih Item APD:</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 p-3 bg-slate-50 border rounded-lg">
+                <label><input type="checkbox" name="apd_item" value="Safety Helmet"> Safety Helmet</label>
+                <label><input type="checkbox" name="apd_item" value="Safety Shoes"> Safety Shoes</label>
+                <label><input type="checkbox" name="apd_item" value="Full Body Harness"> Full Body Harness</label>
+                <label><input type="checkbox" name="apd_item" value="Safety Glasses"> Safety Glasses</label>
+                <label><input type="checkbox" name="apd_item" value="Rompi Reflektor"> Rompi Reflektor</label>
+                <label><input type="checkbox" name="apd_item" value="Sarung Tangan"> Sarung Tangan</label>
+              </div>
+            </div>
+            <div><label class="block font-semibold mb-1">Keperluan / Lokasi Lapangan</label><textarea id="apd-form-purpose" rows="2" required placeholder="Jelaskan kebutuhan..." class="w-full px-3 py-2 border rounded-lg"></textarea></div>
+            <div class="flex justify-end"><button type="submit" class="bg-navy-900 text-white font-semibold text-xs px-6 py-2.5 rounded-lg shadow-sm hover:bg-navy-800">Kirim Pengajuan APD</button></div>
+          </form>
+
+          <div class="pt-6 border-t border-slate-100">
+            <h3 class="font-bold text-navy-900 mb-3">Status Pengajuan APD Anda</h3>
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-50 border-b text-slate-500 font-semibold">
+                <tr><th class="p-3">Kode</th><th class="p-3">Item APD</th><th class="p-3">Durasi</th><th class="p-3 text-center">Status HSSE</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${myRequests.length === 0 ? '<tr><td colspan="4" class="p-4 text-center text-slate-400">Belum ada riwayat pengajuan APD.</td></tr>' :
+                  myRequests.map(r => `
+                  <tr>
+                    <td class="p-3 font-mono font-bold">${r.reqCode}</td><td class="p-3">${Array.isArray(r.items) ? r.items.join(', ') : r.items}</td>
+                    <td class="p-3">${r.duration} Hari</td>
+                    <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${r.status==='Disetujui'?'bg-emerald-100 text-emerald-800':r.status==='Ditolak'?'bg-red-100 text-red-800':'bg-amber-100 text-amber-800'}">${r.status}</span></td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==================== CRUD & ACTIONS ====================
+    function renderHsseApar(container) {
+      const data = getApar();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div><h3 class="font-bold text-navy-900 text-base">Riwayat Pemeriksaan APAR</h3><p class="text-xs text-slate-500">Tersimpan di tabel: <code class="text-blue-600">inspeksi_apar</code></p></div>
+            <button onclick="openAparModal()" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Tambah APAR</button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              <tr><th class="p-3">Tanggal</th><th class="p-3">Kode</th><th class="p-3">Lokasi</th><th class="p-3 text-center">Kondisi</th><th class="p-3 text-center">Status</th><th class="p-3">Pemeriksa</th><th class="p-3">Catatan</th><th class="p-3 text-center">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">${data.map(a => `
+              <tr>
+                <td class="p-3">${a.date}</td><td class="p-3 font-bold text-navy-900">${a.code}</td><td class="p-3">${a.location}</td>
+                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${(a.condition||a.kondisi)==='Baik'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${a.condition||a.kondisi}</span></td>
+                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 border">${a.status}</span></td>
+                <td class="p-3 font-semibold">${a.inspector}</td><td class="p-3 text-slate-500 max-w-xs truncate">${a.notes||'-'}</td>
+                <td class="p-3 text-center"><button onclick="deleteApar('${a.id}')" class="text-red-600 hover:underline">Hapus</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderHsseKendaraan(container) {
+      const data = getKendaraan();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div><h3 class="font-bold text-navy-900 text-base">Riwayat Pemeriksaan Kendaraan Operasional</h3><p class="text-xs text-slate-500">Tersimpan di tabel: <code class="text-blue-600">inspeksi_kendaraan</code></p></div>
+            <button onclick="openKendaraanModal()" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Tambah Kendaraan</button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              <tr><th class="p-3">Tanggal</th><th class="p-3">No. Polisi</th><th class="p-3">Jenis</th><th class="p-3 text-center">Kondisi</th><th class="p-3 text-center">Status</th><th class="p-3">Pemeriksa</th><th class="p-3">Catatan</th><th class="p-3 text-center">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">${data.map(k => `
+              <tr>
+                <td class="p-3">${k.date}</td><td class="p-3 font-bold text-navy-900">${k.nopol}</td><td class="p-3">${k.type}</td>
+                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${(k.condition||k.kondisi)==='Baik'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${k.condition||k.kondisi}</span></td>
+                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 border">${k.status}</span></td>
+                <td class="p-3 font-semibold">${k.inspector}</td><td class="p-3 text-slate-500 max-w-xs truncate">${k.notes||'-'}</td>
+                <td class="p-3 text-center"><button onclick="deleteKendaraan('${k.id}')" class="text-red-600 hover:underline">Hapus</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderHsseManageHiradc(container) {
+      const hiradc = getHiradc();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div><h3 class="font-bold text-navy-900 text-base">Manajemen Dokumen HIRADC</h3><p class="text-xs text-slate-500">Tersimpan di tabel: <code class="text-blue-600">hiradc</code></p></div>
+            <button onclick="openHiradcModal()" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Tambah Aktivitas</button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              <tr><th class="p-3">Kode</th><th class="p-3">Aktivitas</th><th class="p-3">Bahaya</th><th class="p-3 text-center">Risiko</th><th class="p-3">Pengendalian</th><th class="p-3 text-center">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">${hiradc.map(h => `
+              <tr>
+                <td class="p-3 font-mono font-bold">${h.code}</td><td class="p-3 font-semibold">${h.activity}</td><td class="p-3 text-slate-600">${h.hazard}</td>
+                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded text-[10px] font-bold ${h.level==='Ekstrem'?'bg-red-100 text-red-800':h.level==='Tinggi'?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800'}">${h.level}</span></td>
+                <td class="p-3 text-slate-600">${h.control||'-'}</td>
+                <td class="p-3 text-center"><button onclick="deleteHiradc('${h.id}')" class="text-red-600 hover:underline">Hapus</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderHsseManageRca(container) {
+      const rcaList = getRca();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div><h3 class="font-bold text-navy-900 text-base">Manajemen Root Cause Analysis (RCA)</h3><p class="text-xs text-slate-500">Tersimpan di tabel: <code class="text-blue-600">rca</code></p></div>
+            <button onclick="openRcaModal()" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Tambah Kasus RCA</button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              <tr><th class="p-3">No. Kasus</th><th class="p-3">Temuan</th><th class="p-3 text-center">Severity</th><th class="p-3">PIC</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">${rcaList.map(r => `
+              <tr>
+                <td class="p-3 font-mono font-bold">${r.caseNo}</td><td class="p-3 font-semibold">${r.finding}</td>
+                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded font-bold bg-blue-100 text-blue-900">Severity ${r.severity}</span></td>
+                <td class="p-3">${r.pic}</td><td class="p-3 text-center font-bold">${r.status}</td>
+                <td class="p-3 text-center"><button onclick="deleteRca('${r.id}')" class="text-red-600 hover:underline">Hapus</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderRekapLaporan(container) {
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 p-2 shadow-xs flex space-x-2">
+          <button onclick="rekapActiveTab='rca'; renderApp();" class="flex-1 py-2.5 px-4 text-xs font-bold rounded-lg transition ${rekapActiveTab === 'rca' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">Tab A: Rekap Temuan RCA</button>
+          <button onclick="rekapActiveTab='hiradc'; renderApp();" class="flex-1 py-2.5 px-4 text-xs font-bold rounded-lg transition ${rekapActiveTab === 'hiradc' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">Tab B: Rekap Matriks HIRADC</button>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-xs space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div><h4 class="font-bold text-navy-900 text-base">Rekapitulasi Data (${rekapActiveTab.toUpperCase()})</h4><p class="text-xs text-slate-500">Unduh data resmi ke format spreadsheet Microsoft Excel (.xlsx)</p></div>
+            <button onclick="${rekapActiveTab==='rca'?'exportRcaExcel()':'exportHiradcExcel()'}" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow-sm inline-flex items-center space-x-1"><i data-lucide="download" class="w-4 h-4"></i><span>Download Excel (.xlsx)</span></button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              ${rekapActiveTab==='rca' ? '<tr><th class="p-3">No. Kasus</th><th class="p-3">Lokasi</th><th class="p-3">Temuan</th><th class="p-3 text-center">Severity</th><th class="p-3 text-center">Status</th></tr>' : '<tr><th class="p-3">Kode</th><th class="p-3">Aktivitas</th><th class="p-3">Potensi Bahaya</th><th class="p-3 text-center">Risiko</th><th class="p-3">Pengendalian</th></tr>'}
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${rekapActiveTab==='rca' ? getRca().map(r => `<tr><td class="p-3 font-mono font-bold">${r.caseNo}</td><td class="p-3">${r.location}</td><td class="p-3 truncate max-w-xs">${r.finding}</td><td class="p-3 text-center font-bold">Severity ${r.severity}</td><td class="p-3 text-center font-bold">${r.status}</td></tr>`).join('') : getHiradc().map(h => `<tr><td class="p-3 font-mono font-bold">${h.code}</td><td class="p-3 font-semibold">${h.activity}</td><td class="p-3">${h.hazard}</td><td class="p-3 text-center font-bold">${h.level}</td><td class="p-3">${h.control}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderHsseValidateFindings(container) {
+      const findings = getFindings();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="mb-4"><h3 class="font-bold text-navy-900 text-base">Validasi & Verifikasi Temuan Lapangan Karyawan</h3><p class="text-xs text-slate-500">Tersinkronisasi database: <code class="text-blue-600">laporan_temuan</code></p></div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold"><tr><th class="p-3">Kode</th><th class="p-3">Pelapor</th><th class="p-3">Tanggal & Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Foto</th><th class="p-3 text-center">Status</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">${findings.map(f => `
+              <tr>
+                <td class="p-3 font-mono font-semibold">${f.code}</td><td class="p-3"><strong>${f.reporter}</strong> <span class="text-[10px] text-slate-400">(${f.dept})</span></td>
+                <td class="p-3">${f.location} <span class="text-[10px] text-slate-400">(${f.date})</span></td><td class="p-3 max-w-xs truncate">${f.description}</td>
+                <td class="p-3 text-center">${f.photo ? `<button onclick="viewFindingDetail('${f.id}')" class="text-blue-600 font-bold hover:underline">Lihat Foto</button>` : '<span class="text-slate-400">Tanpa Foto</span>'}</td>
+                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${f.status==='Tervalidasi'?'bg-emerald-100 text-emerald-800':f.status==='Dikembalikan'?'bg-red-100 text-red-800':'bg-amber-100 text-amber-800'}">${f.status}</span></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderKaryawanLaporTemuan(container) {
+      const today = new Date().toISOString().split('T')[0];
+      const myFindings = getFindings().filter(f => f.reporter.toLowerCase() === currentUser.userName.toLowerCase());
+
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-7 space-y-4">
+          <div class="pb-3 border-b"><h2 class="text-xl font-bold text-slate-900">Formulir Pelaporan Temuan K3L</h2><p class="text-xs text-slate-500 mt-1">Laporkan kondisi bahaya langsung ke Unit HSSE.</p></div>
+          <form onsubmit="handleKaryawanFindingSubmit(event)" class="space-y-4 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><label class="block font-semibold mb-1">Tanggal</label><input type="date" id="find-form-date" required value="${today}" class="w-full px-3 py-2 border rounded-lg"></div>
+              <div><label class="block font-semibold mb-1">Lokasi</label><input type="text" id="find-form-location" required placeholder="Gedung Turbin Lt 2" class="w-full px-3 py-2 border rounded-lg"></div>
+            </div>
+            <div><label class="block font-semibold mb-1">Deskripsi Bahaya</label><textarea id="find-form-desc" rows="3" required placeholder="Jelaskan kondisi bahaya..." class="w-full px-3 py-2 border rounded-lg"></textarea></div>
+            <div><label class="block font-semibold mb-1">Usulan Tindakan Perbaikan</label><textarea id="find-form-recom" rows="2" required placeholder="Usulkan tindakan..." class="w-full px-3 py-2 border rounded-lg"></textarea></div>
+            <div><label class="block font-semibold mb-1">Unggah Foto</label><input type="file" id="find-form-photo" accept="image/*" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-800"></div>
+            <div class="flex justify-end"><button type="submit" class="bg-navy-900 text-white font-semibold text-xs px-6 py-2.5 rounded-lg shadow-sm hover:bg-navy-800">Kirim Laporan Temuan</button></div>
+          </form>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ACTION HANDLERS
+    function openAparModal() {
       document.getElementById('apar-form').reset();
-      document.getElementById('apar-id').value = id || '';
+      document.getElementById('apar-id').value = '';
       document.getElementById('apar-date').value = new Date().toISOString().split('T')[0];
-      
-      if (id) {
-        const a = getApar().find(x => String(x.id) === String(id));
-        if (a) {
-          document.getElementById('apar-modal-title').innerText = 'Edit Pemeriksaan APAR';
-          document.getElementById('apar-date').value = a.date;
-          document.getElementById('apar-code').value = a.code;
-          document.getElementById('apar-location').value = a.location;
-          document.getElementById('apar-condition').value = a.condition || a.kondisi;
-          document.getElementById('apar-status').value = a.status;
-          document.getElementById('apar-inspector').value = a.inspector || '';
-          document.getElementById('apar-notes').value = a.notes || '';
-        }
-      } else {
-        document.getElementById('apar-modal-title').innerText = 'Tambah Pemeriksaan APAR';
-        document.getElementById('apar-inspector').value = '';
-      }
       openModal('apar-modal');
     }
 
-    function editApar(id) { openAparModal(id); }
-
     function saveApar(e) {
       e.preventDefault();
-      const id = document.getElementById('apar-id').value;
       const rec = {
+        id: 'apar-' + Date.now(),
         date: document.getElementById('apar-date').value,
         code: document.getElementById('apar-code').value.trim(),
         location: document.getElementById('apar-location').value.trim(),
@@ -1284,127 +1595,37 @@
         inspector: document.getElementById('apar-inspector').value.trim(),
         notes: document.getElementById('apar-notes').value.trim()
       };
-
-      // Background Cloud Sync ke Supabase
       if (sbClient) {
-        const pgData = {
-          tanggal: rec.date,
-          kode_apar: rec.code,
-          lokasi_apar: rec.location,
-          kondisi: rec.condition,
-          status: rec.status,
-          nama_pemeriksa: rec.inspector,
-          catatan: rec.notes
-        };
-        if (id && !String(id).startsWith('apar-')) {
-          sbClient.from('inspeksi_apar').update(pgData).eq('id', id);
-        } else {
-          sbClient.from('inspeksi_apar').insert([pgData]);
-        }
+        sbClient.from('inspeksi_apar').insert([{
+          tanggal: rec.date, kode_apar: rec.code, lokasi_apar: rec.location, kondisi: rec.condition, status: rec.status, nama_pemeriksa: rec.inspector, catatan: rec.notes
+        }]);
       }
-
-      // Update UI Seketika (Optimistic Update)
-      let l = getApar();
-      rec.id = id || 'apar-' + Date.now();
-      l = id ? l.map(x => String(x.id) === String(id) ? rec : x) : [rec, ...l];
-      setApar(l);
+      setApar([rec, ...getApar()]);
       closeModal('apar-modal');
       renderApp();
       showToast("Data APAR berhasil disimpan!");
     }
 
     function deleteApar(id) {
-      if (confirm("Hapus catatan pemeriksaan APAR ini?")) {
-        if (sbClient && !String(id).startsWith('apar-')) {
-          sbClient.from('inspeksi_apar').delete().eq('id', id);
-        }
+      if (confirm("Hapus pemeriksaan APAR ini?")) {
+        if (sbClient && !String(id).startsWith('apar-')) sbClient.from('inspeksi_apar').delete().eq('id', id);
         setApar(getApar().filter(x => String(x.id) !== String(id)));
         renderApp();
         showToast("Data APAR terhapus.");
       }
     }
 
-    // CRUD KENDARAAN
-    let searchKdrTxt = '', filterKdrTgl = '';
-    function renderHsseKendaraan(container) {
-      const data = getKendaraan().filter(k => {
-        const s = (k.nopol + ' ' + k.type + ' ' + (k.inspector || '')).toLowerCase().includes(searchKdrTxt.toLowerCase());
-        const d = !filterKdrTgl || k.date === filterKdrTgl;
-        return s && d;
-      });
-
-      container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
-          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-            <div>
-              <h3 class="font-bold text-navy-900 text-base">Riwayat Pemeriksaan Kendaraan</h3>
-              <p class="text-xs text-slate-500">Tersimpan di tabel PostgreSQL: <code class="text-blue-600">inspeksi_kendaraan</code></p>
-            </div>
-            <button onclick="openKendaraanModal()" class="bg-navy-900 text-white px-4 py-2 rounded-lg text-xs font-semibold">+ Tambah Kendaraan</button>
-          </div>
-
-          <div class="flex gap-2">
-            <input type="text" placeholder="Cari Nopol, Jenis, Pemeriksa..." value="${searchKdrTxt}" oninput="searchKdrTxt=this.value; renderHsseKendaraan(document.getElementById('main-content'))" class="border px-3 py-1.5 text-xs rounded w-64">
-            <input type="date" value="${filterKdrTgl}" onchange="filterKdrTgl=this.value; renderHsseKendaraan(document.getElementById('main-content'))" class="border px-3 py-1.5 text-xs rounded">
-            ${filterKdrTgl ? `<button onclick="filterKdrTgl=''; renderHsseKendaraan(document.getElementById('main-content'))" class="text-xs text-rose-600 underline">Reset</button>` : ''}
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b text-slate-600">
-                  <th class="p-3">Tanggal</th><th class="p-3">Nomor Polisi</th><th class="p-3">Jenis</th><th class="p-3 text-center">Kondisi</th><th class="p-3 text-center">Status TL</th><th class="p-3">Nama Pemeriksa</th><th class="p-3">Catatan</th><th class="p-3 text-center">Aksi</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${data.map(k => `
-                  <tr>
-                    <td class="p-3">${k.date}</td><td class="p-3 font-bold text-navy-900">${k.nopol}</td><td class="p-3">${k.type}</td>
-                    <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${(k.condition||k.kondisi)==='Baik'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${k.condition||k.kondisi}</span></td>
-                    <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 border">${k.status}</span></td>
-                    <td class="p-3 font-medium text-slate-800">${k.inspector}</td><td class="p-3 text-slate-500 max-w-xs truncate">${k.notes || '-'}</td>
-                    <td class="p-3 text-center space-x-2">
-                      <button onclick="editKendaraan('${k.id}')" class="text-blue-600 hover:underline">Edit</button>
-                      <button onclick="deleteKendaraan('${k.id}')" class="text-red-600 hover:underline">Hapus</button>
-                    </td>
-                  </tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-      lucide.createIcons();
-    }
-
-    function openKendaraanModal(id = null) {
+    function openKendaraanModal() {
       document.getElementById('kendaraan-form').reset();
-      document.getElementById('kendaraan-id').value = id || '';
+      document.getElementById('kendaraan-id').value = '';
       document.getElementById('kendaraan-date').value = new Date().toISOString().split('T')[0];
-      if (id) {
-        const k = getKendaraan().find(x => String(x.id) === String(id));
-        if (k) {
-          document.getElementById('kendaraan-modal-title').innerText = 'Edit Pemeriksaan Kendaraan';
-          document.getElementById('kendaraan-date').value = k.date;
-          document.getElementById('kendaraan-nopol').value = k.nopol;
-          document.getElementById('kendaraan-type').value = k.type;
-          document.getElementById('kendaraan-condition').value = k.condition || k.kondisi;
-          document.getElementById('kendaraan-status').value = k.status;
-          document.getElementById('kendaraan-inspector').value = k.inspector || '';
-          document.getElementById('kendaraan-notes').value = k.notes || '';
-        }
-      } else {
-        document.getElementById('kendaraan-modal-title').innerText = 'Tambah Pemeriksaan Kendaraan';
-        document.getElementById('kendaraan-inspector').value = '';
-      }
       openModal('kendaraan-modal');
     }
 
-    function editKendaraan(id) { openKendaraanModal(id); }
-
     function saveKendaraan(e) {
       e.preventDefault();
-      const id = document.getElementById('kendaraan-id').value;
       const rec = {
+        id: 'kdr-' + Date.now(),
         date: document.getElementById('kendaraan-date').value,
         nopol: document.getElementById('kendaraan-nopol').value.trim(),
         type: document.getElementById('kendaraan-type').value.trim(),
@@ -1413,28 +1634,12 @@
         inspector: document.getElementById('kendaraan-inspector').value.trim(),
         notes: document.getElementById('kendaraan-notes').value.trim()
       };
-
       if (sbClient) {
-        const pgData = {
-          tanggal: rec.date,
-          nomor_polisi: rec.nopol,
-          jenis_kendaraan: rec.type,
-          kondisi: rec.condition,
-          status: rec.status,
-          nama_pemeriksa: rec.inspector,
-          catatan: rec.notes
-        };
-        if (id && !String(id).startsWith('kdr-')) {
-          sbClient.from('inspeksi_kendaraan').update(pgData).eq('id', id);
-        } else {
-          sbClient.from('inspeksi_kendaraan').insert([pgData]);
-        }
+        sbClient.from('inspeksi_kendaraan').insert([{
+          tanggal: rec.date, nomor_polisi: rec.nopol, jenis_kendaraan: rec.type, kondisi: rec.condition, status: rec.status, nama_pemeriksa: rec.inspector, catatan: rec.notes
+        }]);
       }
-
-      let l = getKendaraan();
-      rec.id = id || 'kdr-' + Date.now();
-      l = id ? l.map(x => String(x.id) === String(id) ? rec : x) : [rec, ...l];
-      setKendaraan(l);
+      setKendaraan([rec, ...getKendaraan()]);
       closeModal('kendaraan-modal');
       renderApp();
       showToast("Data kendaraan berhasil disimpan!");
@@ -1442,92 +1647,147 @@
 
     function deleteKendaraan(id) {
       if (confirm("Hapus pemeriksaan kendaraan ini?")) {
-        if (sbClient && !String(id).startsWith('kdr-')) {
-          sbClient.from('inspeksi_kendaraan').delete().eq('id', id);
-        }
+        if (sbClient && !String(id).startsWith('kdr-')) sbClient.from('inspeksi_kendaraan').delete().eq('id', id);
         setKendaraan(getKendaraan().filter(x => String(x.id) !== String(id)));
         renderApp();
         showToast("Data terhapus.");
       }
     }
 
-    // CRUD HIRADC
-    function updateHiradcGuideHighlight(level) {
-      const levels = ['Rendah', 'Sedang', 'Tinggi', 'Ekstrem'];
-      const borderColors = {
-        'Rendah': 'border-[#10B981] ring-1 ring-[#10B981]/20',
-        'Sedang': 'border-[#2563EB] ring-1 ring-[#2563EB]/20',
-        'Tinggi': 'border-[#F59E0B] ring-1 ring-[#F59E0B]/20',
-        'Ekstrem': 'border-[#EF4444] ring-1 ring-[#EF4444]/20'
+    function saveSop(e) {
+      e.preventDefault();
+      const rec = {
+        id: 'sop-' + Date.now(),
+        code: document.getElementById('sop-code').value.trim(),
+        title: document.getElementById('sop-title').value.trim(),
+        category: document.getElementById('sop-category').value,
+        rev: 'Rev 01',
+        date: new Date().toISOString().split('T')[0],
+        fileContent: `DOKUMEN RESMI PT SENA: ${document.getElementById('sop-title').value}`
       };
+      if (sbClient) {
+        sbClient.from('dokumen_sop').insert([{
+          kode_sop: rec.code, judul_sop: rec.title, kategori: rec.category, revisi: rec.rev, tanggal_berlaku: rec.date
+        }]);
+      }
+      setSops([rec, ...getSops()]);
+      closeModal('sop-modal');
+      renderApp();
+      showToast("Dokumen SOP berhasil disimpan!");
+    }
 
-      levels.forEach(lvl => {
+    function deleteSop(id) {
+      if (confirm("Hapus dokumen SOP ini?")) {
+        const target = getSops().find(s => String(s.id) === String(id));
+        if (sbClient && target) sbClient.from('dokumen_sop').delete().eq('kode_sop', target.code);
+        setSops(getSops().filter(s => String(s.id) !== String(id)));
+        renderApp();
+        showToast("SOP terhapus.");
+      }
+    }
+
+    function openRequestDocModal() {
+      const sops = getSops();
+      document.getElementById('req-sop-id').innerHTML = sops.map(s => `<option value="${s.id}">${s.code} - ${s.title}</option>`).join('');
+      openModal('req-doc-modal');
+    }
+
+    function submitDocRequest(e) {
+      e.preventDefault();
+      const sopId = document.getElementById('req-sop-id').value;
+      const targetSop = getSops().find(s => String(s.id) === String(sopId));
+      const reqCode = `REQ-DOC-${String(getDocRequests().length + 1).padStart(3, '0')}`;
+      const rec = {
+        id: 'doc-req-' + Date.now(),
+        reqCode: reqCode,
+        sopId: sopId,
+        sopTitle: targetSop ? targetSop.title : 'Dokumen SOP',
+        requester: currentUser.userName,
+        dept: currentUser.department,
+        purpose: document.getElementById('req-doc-purpose').value,
+        date: new Date().toISOString().split('T')[0],
+        status: 'Menunggu Persetujuan'
+      };
+      if (sbClient) {
+        sbClient.from('permintaan_dokumen').insert([{
+          req_code: rec.reqCode, requester: rec.requester, department: rec.dept, tujuan_penggunaan: rec.purpose, tanggal_pengajuan: rec.date, status: rec.status
+        }]);
+      }
+      setDocRequests([rec, ...getDocRequests()]);
+      closeModal('req-doc-modal');
+      renderApp();
+      showToast("Permintaan dokumen berhasil diajukan!");
+    }
+
+    function approveDocRequest(id, ok) {
+      const newStatus = ok ? 'Disetujui' : 'Ditolak';
+      if (sbClient && !String(id).startsWith('doc-req-')) {
+        sbClient.from('permintaan_dokumen').update({ status: newStatus, diproses_oleh: currentUser.userName }).eq('id', id);
+      }
+      setDocRequests(getDocRequests().map(r => String(r.id) === String(id) ? { ...r, status: newStatus } : r));
+      renderApp();
+      showToast(`Permintaan dokumen ${ok ? 'DISETUJUI' : 'DITOLAK'}.`);
+    }
+
+    function handleKaryawanApdSubmit(e) {
+      e.preventDefault();
+      const checkboxes = document.querySelectorAll('input[name="apd_item"]:checked');
+      const items = Array.from(checkboxes).map(x => x.value);
+      if (!items.length) return alert("Pilih minimal 1 item APD!");
+      const reqCode = `REQ-APD-${String(getApdRequests().length + 1).padStart(3, '0')}`;
+      const rec = {
+        id: 'apd-' + Date.now(),
+        reqCode: reqCode,
+        requester: document.getElementById('apd-form-name').value,
+        nip: document.getElementById('apd-form-nip').value,
+        dept: document.getElementById('apd-form-dept').value,
+        duration: parseInt(document.getElementById('apd-form-duration').value) || 1,
+        items: items,
+        purpose: document.getElementById('apd-form-purpose').value,
+        date: new Date().toISOString().split('T')[0],
+        status: 'Menunggu Persetujuan'
+      };
+      if (sbClient) {
+        sbClient.from('peminjaman_apd').insert([{
+          req_code: rec.reqCode, requester: rec.requester, nip: rec.nip, department: rec.dept, durasi_hari: rec.duration, items: items, keperluan: rec.purpose, tanggal_pengajuan: rec.date, approval_status: 'Menunggu Persetujuan'
+        }]);
+      }
+      setApdRequests([rec, ...getApdRequests()]);
+      showToast("Pengajuan peminjaman APD berhasil dikirim!");
+      renderApp();
+    }
+
+    function approveApdRequest(id, ok) {
+      const newStatus = ok ? 'Disetujui' : 'Ditolak';
+      if (sbClient && !String(id).startsWith('apd-')) {
+        sbClient.from('peminjaman_apd').update({ approval_status: newStatus, diproses_oleh: currentUser.userName }).eq('id', id);
+      }
+      setApdRequests(getApdRequests().map(r => String(r.id) === String(id) ? { ...r, status: newStatus } : r));
+      renderApp();
+      showToast(`Peminjaman APD ${ok ? 'DISETUJUI' : 'DITOLAK'}.`);
+    }
+
+    function openHiradcModal() {
+      document.getElementById('hiradc-form').reset();
+      document.getElementById('hiradc-id').value = '';
+      document.getElementById('hiradc-code').value = `HRA-2024-${String(getHiradc().length + 1).padStart(3, '0')}`;
+      document.getElementById('hiradc-level').value = 'Rendah';
+      openModal('hiradc-modal');
+      updateHiradcGuideHighlight('Rendah');
+    }
+
+    function updateHiradcGuideHighlight(level) {
+      ['Rendah', 'Sedang', 'Tinggi', 'Ekstrem'].forEach(lvl => {
         const el = document.getElementById(`guide-hiradc-${lvl}`);
         if (!el) return;
-        if (lvl === level) {
-          el.className = `p-2.5 rounded-lg border transition-all duration-200 flex items-start space-x-2 bg-white shadow-2xs ${borderColors[lvl]}`;
-        } else {
-          el.className = 'p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2 bg-transparent opacity-75';
-        }
+        el.className = (lvl === level) ? 'p-2.5 rounded-lg border border-blue-500 bg-white shadow-2xs flex items-start space-x-2' : 'p-2.5 rounded-lg border border-transparent flex items-start space-x-2 bg-transparent opacity-75';
       });
     }
 
-    function renderHsseManageHiradc(container) {
-      const hiradc = getHiradc();
-      container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div><h3 class="font-bold text-navy-900">Manajemen Dokumen HIRADC (${hiradc.length} Aktivitas)</h3><p class="text-xs text-slate-500">Tersimpan di tabel PostgreSQL: <code class="text-blue-600">hiradc</code></p></div>
-            <button onclick="openHiradcModal()" class="inline-flex items-center space-x-2 bg-navy-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-800 transition"><i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Aktivitas HIRADC</span></button>
-          </div>
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">Kode</th><th class="p-3">Aktivitas Pekerjaan</th><th class="p-3">Potensi Bahaya</th><th class="p-3 text-center">Tingkat Risiko</th><th class="p-3">Pengendalian</th><th class="p-3 text-center">Aksi</th></tr></thead>
-            <tbody class="divide-y divide-slate-100">${hiradc.map(h => `
-              <tr>
-                <td class="p-3 font-mono font-semibold text-slate-700">${h.code}</td><td class="p-3 font-semibold text-slate-900">${h.activity}</td><td class="p-3 text-slate-600">${h.hazard}</td>
-                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded text-[10px] font-bold ${h.level==='Ekstrem'?'bg-red-100 text-red-800 border border-red-200':h.level==='Tinggi'?'bg-amber-100 text-amber-800 border border-amber-200':h.level==='Sedang'?'bg-blue-100 text-blue-800 border border-blue-200':'bg-emerald-100 text-emerald-800 border border-emerald-200'}">${h.level}</span></td>
-                <td class="p-3 text-slate-600">${h.control || '-'}</td>
-                <td class="p-3 text-center"><button onclick="editHiradc('${h.id}')" class="text-blue-600 hover:underline mr-2">Edit</button><button onclick="deleteHiradc('${h.id}')" class="text-red-600 hover:underline">Hapus</button></td>
-              </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-      lucide.createIcons();
-    }
-
-    function openHiradcModal(id = null) {
-      document.getElementById('hiradc-form').reset();
-      document.getElementById('hiradc-id').value = id || '';
-      
-      let currentLevel = 'Rendah';
-      if (id) {
-        const item = getHiradc().find(h => String(h.id) === String(id));
-        if (item) {
-          document.getElementById('hiradc-modal-title').innerText = 'Edit Penilaian HIRADC';
-          document.getElementById('hiradc-code').value = item.code;
-          document.getElementById('hiradc-activity').value = item.activity;
-          document.getElementById('hiradc-hazard').value = item.hazard;
-          document.getElementById('hiradc-level').value = item.level;
-          document.getElementById('hiradc-control').value = item.control || '';
-          currentLevel = item.level;
-        }
-      } else {
-        document.getElementById('hiradc-modal-title').innerText = 'Tambah Penilaian HIRADC';
-        document.getElementById('hiradc-code').value = `HRA-2024-${String(getHiradc().length + 1).padStart(3, '0')}`;
-        document.getElementById('hiradc-level').value = 'Rendah';
-      }
-
-      openModal('hiradc-modal');
-      updateHiradcGuideHighlight(currentLevel);
-    }
-
-    function editHiradc(id) { openHiradcModal(id); }
-
     function saveHiradc(e) {
       e.preventDefault();
-      const id = document.getElementById('hiradc-id').value;
       const rec = {
+        id: 'hiradc-' + Date.now(),
         code: document.getElementById('hiradc-code').value,
         activity: document.getElementById('hiradc-activity').value,
         hazard: document.getElementById('hiradc-hazard').value,
@@ -1535,136 +1795,47 @@
         control: document.getElementById('hiradc-control').value,
         date: new Date().toISOString().split('T')[0]
       };
-
       if (sbClient) {
-        const pgData = {
-          kode_hiradc: rec.code,
-          aktivitas: rec.activity,
-          potensi_bahaya: rec.hazard,
-          tingkat_risiko: rec.level,
-          pengendalian: rec.control
-        };
-        if (id && !String(id).startsWith('hiradc-')) {
-          sbClient.from('hiradc').update(pgData).eq('id', id);
-        } else {
-          sbClient.from('hiradc').insert([pgData]);
-        }
+        sbClient.from('hiradc').insert([{
+          kode_hiradc: rec.code, aktivitas: rec.activity, potensi_bahaya: rec.hazard, tingkat_risiko: rec.level, pengendalian: rec.control
+        }]);
       }
-
-      let list = getHiradc();
-      rec.id = id || 'hiradc-' + Date.now();
-      list = id ? list.map(h => String(h.id) === String(id) ? rec : h) : [rec, ...list];
-      setHiradc(list);
+      setHiradc([rec, ...getHiradc()]);
       closeModal('hiradc-modal');
       renderApp();
-      showToast("Penilaian HIRADC berhasil disimpan!");
+      showToast("Aktivitas HIRADC berhasil disimpan!");
     }
 
     function deleteHiradc(id) {
       if (confirm("Hapus baris HIRADC ini?")) {
-        if (sbClient && !String(id).startsWith('hiradc-')) {
-          sbClient.from('hiradc').delete().eq('id', id);
-        }
+        if (sbClient && !String(id).startsWith('hiradc-')) sbClient.from('hiradc').delete().eq('id', id);
         setHiradc(getHiradc().filter(h => String(h.id) !== String(id)));
         renderApp();
         showToast("Data HIRADC terhapus.");
       }
     }
 
-    // CRUD RCA
-    function updateRcaGuideHighlight(sev) {
-      const severities = ['1', '2', '3', '4'];
-      const borderColors = {
-        '1': 'border-[#10B981] ring-1 ring-[#10B981]/20',
-        '2': 'border-[#2563EB] ring-1 ring-[#2563EB]/20',
-        '3': 'border-[#F59E0B] ring-1 ring-[#F59E0B]/20',
-        '4': 'border-[#EF4444] ring-1 ring-[#EF4444]/20'
-      };
+    function openRcaModal() {
+      document.getElementById('rca-form').reset();
+      document.getElementById('rca-id').value = '';
+      document.getElementById('rca-caseno').value = `RCA-SEN-2024-${String(getRca().length + 1).padStart(3, '0')}`;
+      document.getElementById('rca-severity').value = '1';
+      openModal('rca-modal');
+      updateRcaGuideHighlight('1');
+    }
 
-      severities.forEach(s => {
+    function updateRcaGuideHighlight(sev) {
+      ['1', '2', '3', '4'].forEach(s => {
         const el = document.getElementById(`guide-rca-${s}`);
         if (!el) return;
-        if (String(s) === String(sev)) {
-          el.className = `p-2.5 rounded-lg border transition-all duration-200 flex items-start space-x-2 bg-white shadow-2xs ${borderColors[s]}`;
-        } else {
-          el.className = 'p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2 bg-transparent opacity-75';
-        }
+        el.className = (String(s) === String(sev)) ? 'p-2.5 rounded-lg border border-blue-500 bg-white shadow-2xs flex items-start space-x-2' : 'p-2.5 rounded-lg border border-transparent flex items-start space-x-2 bg-transparent opacity-75';
       });
     }
 
-    function renderHsseManageRca(container) {
-      const rcaList = getRca();
-      container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div><h3 class="font-bold text-navy-900">Manajemen Root Cause Analysis (${rcaList.length} Kasus)</h3><p class="text-xs text-slate-500">Tersimpan di tabel PostgreSQL: <code class="text-blue-600">rca</code></p></div>
-            <button onclick="openRcaModal()" class="inline-flex items-center space-x-2 bg-navy-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-800 transition"><i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Data RCA Baru</span></button>
-          </div>
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">No. Kasus</th><th class="p-3">Temuan & Akar Masalah</th><th class="p-3 text-center">Severity</th><th class="p-3">Rencana Tindakan</th><th class="p-3">PIC</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Aksi</th></tr></thead>
-            <tbody class="divide-y divide-slate-100">${rcaList.map(r => `
-              <tr>
-                <td class="p-3 font-mono font-semibold">${r.caseNo}</td>
-                <td class="p-3 max-w-xs"><div class="font-semibold text-slate-900 truncate">${r.finding}</div><div class="text-[11px] text-slate-500 truncate">Penyebab: ${r.rootCause}</div></td>
-                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 border text-slate-700">${/^\d+$/.test(r.severity) ? 'Severity ' + r.severity : r.severity}</span></td>
-                <td class="p-3 text-slate-600 max-w-xs truncate">${r.action || '-'}</td><td class="p-3 font-medium">${r.pic || '-'}</td>
-                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${r.status==='Closed'?'bg-emerald-50 text-emerald-700':r.status==='In Progress'?'bg-amber-50 text-amber-700':'bg-rose-50 text-rose-700'}">${r.status || 'Open'}</span></td>
-                <td class="p-3 text-center"><button onclick="editRca('${r.id}')" class="p-1.5 hover:bg-slate-100 rounded text-blue-600 mr-1"><i data-lucide="edit-2" class="w-4 h-4"></i></button><button onclick="deleteRca('${r.id}')" class="p-1.5 hover:bg-slate-100 rounded text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
-              </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-      lucide.createIcons();
-    }
-
-    function openRcaModal(id = null, sourceFinding = null) {
-      document.getElementById('rca-form').reset();
-      document.getElementById('rca-id').value = id || '';
-      
-      let currentSev = '1';
-      if (id) {
-        const item = getRca().find(r => String(r.id) === String(id));
-        if (item) {
-          document.getElementById('rca-modal-title').innerText = 'Edit Root Cause Analysis (RCA)';
-          document.getElementById('rca-caseno').value = item.caseNo;
-          document.getElementById('rca-finding').value = item.finding;
-          document.getElementById('rca-severity').value = item.severity;
-          document.getElementById('rca-rootcause').value = item.rootCause || '';
-          document.getElementById('rca-action').value = item.action || '';
-          document.getElementById('rca-pic').value = item.pic || '';
-          document.getElementById('rca-status').value = item.status || 'Open';
-          document.getElementById('rca-location').value = item.location || '';
-          document.getElementById('rca-reporter').value = item.reporter || '';
-          currentSev = item.severity || '1';
-        }
-      } else if (sourceFinding) {
-        document.getElementById('rca-modal-title').innerText = `Eskalasi RCA dari ${sourceFinding.code}`;
-        document.getElementById('rca-caseno').value = `RCA-SEN-2024-${String(getRca().length + 1).padStart(3, '0')}`;
-        document.getElementById('rca-finding').value = `[${sourceFinding.location}] ${sourceFinding.description}`;
-        document.getElementById('rca-action').value = sourceFinding.recommendation;
-        document.getElementById('rca-severity').value = '3';
-        document.getElementById('rca-status').value = 'In Progress';
-        document.getElementById('rca-location').value = sourceFinding.location || '';
-        document.getElementById('rca-reporter').value = sourceFinding.reporter || '';
-        currentSev = '3';
-      } else {
-        document.getElementById('rca-modal-title').innerText = 'Tambah Data RCA Baru';
-        document.getElementById('rca-caseno').value = `RCA-SEN-2024-${String(getRca().length + 1).padStart(3, '0')}`;
-        document.getElementById('rca-severity').value = '1';
-        currentSev = '1';
-      }
-
-      openModal('rca-modal');
-      updateRcaGuideHighlight(currentSev);
-    }
-
-    function editRca(id) { openRcaModal(id); }
-
     function saveRca(e) {
       e.preventDefault();
-      const id = document.getElementById('rca-id').value;
       const rec = {
+        id: 'rca-' + Date.now(),
         caseNo: document.getElementById('rca-caseno').value,
         finding: document.getElementById('rca-finding').value,
         severity: document.getElementById('rca-severity').value,
@@ -1677,31 +1848,12 @@
         date: new Date().toISOString().split('T')[0],
         isValidated: true
       };
-
       if (sbClient) {
-        const pgData = {
-          case_no: rec.caseNo,
-          finding: rec.finding,
-          severity: rec.severity,
-          root_cause: rec.rootCause,
-          action: rec.action,
-          pic_dept: rec.pic,
-          status: rec.status,
-          location: rec.location,
-          reporter: rec.reporter,
-          tanggal: rec.date
-        };
-        if (id && !String(id).startsWith('rca-')) {
-          sbClient.from('rca').update(pgData).eq('id', id);
-        } else {
-          sbClient.from('rca').insert([pgData]);
-        }
+        sbClient.from('rca').insert([{
+          case_no: rec.caseNo, finding: rec.finding, severity: rec.severity, root_cause: rec.rootCause, action: rec.action, pic_dept: rec.pic, status: rec.status, location: rec.location, reporter: rec.reporter, tanggal: rec.date
+        }]);
       }
-
-      let list = getRca();
-      rec.id = id || 'rca-' + Date.now();
-      list = id ? list.map(r => String(r.id) === String(id) ? rec : r) : [rec, ...list];
-      setRca(list);
+      setRca([rec, ...getRca()]);
       closeModal('rca-modal');
       renderApp();
       showToast("Data RCA berhasil disimpan!");
@@ -1709,39 +1861,67 @@
 
     function deleteRca(id) {
       if (confirm("Hapus data RCA ini?")) {
-        if (sbClient && !String(id).startsWith('rca-')) {
-          sbClient.from('rca').delete().eq('id', id);
-        }
+        if (sbClient && !String(id).startsWith('rca-')) sbClient.from('rca').delete().eq('id', id);
         setRca(getRca().filter(r => String(r.id) !== String(id)));
         renderApp();
         showToast("Data RCA berhasil dihapus.");
       }
     }
 
-    // REKAP LAPORAN
-    function renderRekapLaporan(container) {
-      container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 p-2 shadow-xs flex space-x-2">
-          <button onclick="rekapActiveTab='rca'; renderApp();" class="flex-1 py-2.5 px-4 text-xs font-bold rounded-lg transition ${rekapActiveTab === 'rca' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">Tab A: Rekap Temuan RCA</button>
-          <button onclick="rekapActiveTab='hiradc'; renderApp();" class="flex-1 py-2.5 px-4 text-xs font-bold rounded-lg transition ${rekapActiveTab === 'hiradc' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">Tab B: Rekap Matriks HIRADC</button>
-        </div>
+    async function handleKaryawanFindingSubmit(event) {
+      event.preventDefault();
+      const code = `LAP-K3L-${String(getFindings().length + 1).padStart(3, '0')}`;
+      const rec = {
+        id: 'find-' + Date.now(),
+        code: code,
+        date: document.getElementById('find-form-date').value,
+        location: document.getElementById('find-form-location').value,
+        reporter: currentUser.userName,
+        dept: currentUser.department,
+        description: document.getElementById('find-form-desc').value,
+        recommendation: document.getElementById('find-form-recom').value,
+        photo: '',
+        status: 'Menunggu Validasi',
+        feedback: ''
+      };
+      if (sbClient) {
+        sbClient.from('laporan_temuan').insert([{
+          kode_laporan: code, tanggal: rec.date, lokasi: rec.location, reporter: rec.reporter, department: rec.dept, deskripsi: rec.description, rekomendasi: rec.recommendation, status: 'Menunggu Validasi'
+        }]);
+      }
+      setFindings([rec, ...getFindings()]);
+      showToast("Laporan temuan berhasil dikirim ke Supabase!");
+      renderApp();
+    }
 
-        <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-xs space-y-4">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-slate-100">
-            <div><h4 class="font-bold text-navy-900 text-sm">Rekapitulasi Data (${rekapActiveTab.toUpperCase()})</h4><p class="text-xs text-slate-500">Unduh data resmi ke format spreadsheet Microsoft Excel (.xlsx)</p></div>
-            <button onclick="${rekapActiveTab==='rca'?'exportRcaExcel()':'exportHiradcExcel()'}" class="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow-sm"><i data-lucide="download" class="w-4 h-4"></i><span>Download Excel (.xlsx)</span></button>
-          </div>
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-50 border-b text-slate-600 uppercase">
-              ${rekapActiveTab==='rca' ? '<tr><th class="p-3">No. Kasus</th><th class="p-3">Tanggal</th><th class="p-3">Lokasi</th><th class="p-3">Temuan</th><th class="p-3 text-center">Severity</th><th class="p-3">PIC</th><th class="p-3 text-center">Status</th></tr>' : '<tr><th class="p-3">Kode</th><th class="p-3">Aktivitas</th><th class="p-3">Potensi Bahaya</th><th class="p-3 text-center">Risiko</th><th class="p-3">Pengendalian</th></tr>'}
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-              ${rekapActiveTab==='rca' ? getRca().map(r => `<tr><td class="p-3 font-mono font-bold">${r.caseNo}</td><td class="p-3">${r.date}</td><td class="p-3">${r.location}</td><td class="p-3 truncate max-w-xs">${r.finding}</td><td class="p-3 text-center font-bold">Severity ${r.severity}</td><td class="p-3">${r.pic}</td><td class="p-3 text-center font-bold">${r.status}</td></tr>`).join('') : getHiradc().map(h => `<tr><td class="p-3 font-mono font-bold">${h.code}</td><td class="p-3 font-semibold">${h.activity}</td><td class="p-3">${h.hazard}</td><td class="p-3 text-center font-bold">${h.level}</td><td class="p-3">${h.control}</td></tr>`).join('')}
-            </tbody>
-          </table>
+    function viewFindingDetail(id) {
+      const f = getFindings().find(x => String(x.id) === String(id));
+      if (!f) return;
+      document.getElementById('validate-modal-content').innerHTML = `
+        <div class="bg-slate-50 p-3 rounded-lg border space-y-1">
+          <div><strong>Kode:</strong> ${f.code} | <strong>Pelapor:</strong> ${f.reporter} (${f.dept})</div>
+          <div><strong>Lokasi:</strong> ${f.location} • ${f.date}</div>
+        </div>
+        <div><strong>Deskripsi:</strong><p class="p-2.5 bg-slate-50 rounded border mt-1">${f.description}</p></div>
+        <div><strong>Usulan:</strong><p class="p-2.5 bg-slate-50 rounded border mt-1">${f.recommendation}</p></div>
+        <div><label class="font-bold block mb-1">Catatan HSSE:</label><input type="text" id="finding-feedback-input" value="${f.feedback || ''}" class="w-full px-3 py-2 border rounded-lg text-xs"></div>
+        <div class="flex justify-end gap-2 pt-3 border-t">
+          <button onclick="submitFindingDecision('${f.id}', 'Dikembalikan')" class="px-3.5 py-1.5 bg-red-600 text-white rounded-xl font-bold">Kembalikan</button>
+          <button onclick="submitFindingDecision('${f.id}', 'Tervalidasi')" class="px-3.5 py-1.5 bg-emerald-600 text-white rounded-xl font-bold">Validasi</button>
         </div>
       `;
-      lucide.createIcons();
+      openModal('validate-finding-modal');
+    }
+
+    function submitFindingDecision(id, decision) {
+      const fb = document.getElementById('finding-feedback-input').value;
+      if (sbClient && !String(id).startsWith('find-')) {
+        sbClient.from('laporan_temuan').update({ status: decision, catatan_hsse: fb }).eq('id', id);
+      }
+      setFindings(getFindings().map(f => String(f.id) === String(id) ? { ...f, status: decision, feedback: fb } : f));
+      closeModal('validate-finding-modal');
+      renderApp();
+      showToast(`Status laporan: ${decision}`);
     }
 
     function exportRcaExcel() {
@@ -1766,189 +1946,8 @@
       showToast("File Excel HIRADC berhasil diunduh!");
     }
 
-    // VALIDASI TEMUAN HSSE
-    function renderHsseValidateFindings(container) {
-      const findings = getFindings();
-      container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
-          <div class="mb-6"><h3 class="font-bold text-navy-900">Validasi & Verifikasi Temuan Lapangan Karyawan</h3><p class="text-xs text-slate-500">Tersinkronisasi dengan tabel: <code class="text-blue-600">laporan_temuan</code></p></div>
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">Kode</th><th class="p-3">Pelapor</th><th class="p-3">Tanggal & Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Foto</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Aksi HSSE</th></tr></thead>
-            <tbody class="divide-y divide-slate-100">${findings.map(f => `
-              <tr>
-                <td class="p-3 font-mono font-semibold">${f.code}</td><td class="p-3"><strong>${f.reporter}</strong><div class="text-[11px] text-slate-400">${f.dept}</div></td>
-                <td class="p-3">${f.location}<div class="text-[11px] text-slate-400">${f.date}</div></td><td class="p-3 max-w-xs truncate">${f.description}</td>
-                <td class="p-3 text-center">${f.photo ? `<button onclick="viewFindingDetail('${f.id}')" class="text-blue-600 hover:underline inline-flex items-center space-x-1"><i data-lucide="image" class="w-3.5 h-3.5"></i><span>Lihat</span></button>` : '<span class="text-slate-400">Tanpa Foto</span>'}</td>
-                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${f.status==='Tervalidasi'?'bg-emerald-50 text-emerald-700 border border-emerald-200':f.status==='Dikembalikan'?'bg-red-50 text-red-700 border border-red-200':'bg-amber-50 text-amber-700 border border-amber-200'}">${f.status}</span></td>
-                <td class="p-3 text-center"><button onclick="viewFindingDetail('${f.id}')" class="px-3 py-1.5 bg-navy-900 text-white rounded text-xs">Detail / Validasi</button></td>
-              </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-      lucide.createIcons();
-    }
-
-    function viewFindingDetail(id) {
-      const f = getFindings().find(x => String(x.id) === String(id));
-      if (!f) return;
-      document.getElementById('validate-modal-content').innerHTML = `
-        <div class="bg-slate-50 p-3 rounded-lg border space-y-1">
-          <div class="flex justify-between"><span class="text-slate-500">Kode Laporan:</span><span class="font-mono font-bold">${f.code}</span></div>
-          <div class="flex justify-between"><span class="text-slate-500">Pelapor:</span><strong>${f.reporter} (${f.dept})</strong></div>
-          <div class="flex justify-between"><span class="text-slate-500">Lokasi:</span><span>${f.location} • ${f.date}</span></div>
-        </div>
-        <div><span class="font-bold block mb-1">Deskripsi:</span><p class="p-2.5 bg-slate-50 rounded border">${f.description}</p></div>
-        <div><span class="font-bold block mb-1">Usulan:</span><p class="p-2.5 bg-slate-50 rounded border">${f.recommendation}</p></div>
-        ${f.photo ? `<div><span class="font-bold block mb-1">Foto Bukti Lapangan:</span><img src="${f.photo}" class="w-full max-h-56 object-contain rounded border bg-slate-100 p-1"></div>` : ''}
-        <div><label class="font-bold block mb-1">Catatan HSSE:</label><input type="text" id="finding-feedback-input" value="${f.feedback || ''}" class="w-full px-3 py-2 border rounded-lg text-xs"></div>
-        <div class="flex justify-end gap-2 pt-3 border-t">
-          <button onclick="submitFindingDecision('${f.id}', 'Dikembalikan')" class="px-3.5 py-1.5 bg-red-600 text-white rounded font-medium">Kembalikan</button>
-          <button onclick="submitFindingDecision('${f.id}', 'Tervalidasi')" class="px-3.5 py-1.5 bg-emerald-600 text-white rounded font-medium">Validasi</button>
-          <button onclick="promoteFindingToRca('${f.id}')" class="px-3.5 py-1.5 bg-blue-700 text-white rounded font-medium">+ Eskalasi ke RCA</button>
-        </div>
-      `;
-      openModal('validate-finding-modal');
-    }
-
-    function submitFindingDecision(id, decision) {
-      const fb = document.getElementById('finding-feedback-input').value;
-      if (sbClient && !String(id).startsWith('find-')) {
-        sbClient.from('laporan_temuan').update({ status: decision, catatan_hsse: fb }).eq('id', id);
-      }
-      setFindings(getFindings().map(f => String(f.id) === String(id) ? { ...f, status: decision, feedback: fb } : f));
-      closeModal('validate-finding-modal');
-      renderApp();
-      showToast(`Status laporan: ${decision}`);
-    }
-
-    function promoteFindingToRca(id) {
-      const f = getFindings().find(x => String(x.id) === String(id));
-      closeModal('validate-finding-modal');
-      openRcaModal(null, f);
-    }
-
-    // FORM LAPOR TEMUAN KARYAWAN
-    function renderKaryawanLaporTemuan(container) {
-      const today = new Date().toISOString().split('T')[0];
-      const myFindings = getFindings().filter(f => f.reporter.toLowerCase() === currentUser.userName.toLowerCase());
-
-      container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-7">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100 mb-6">
-            <div>
-              <h2 class="text-xl font-bold text-slate-900 leading-tight">Formulir Pelaporan Temuan K3L</h2>
-              <p class="text-xs text-slate-500 mt-1">Tersimpan di tabel PostgreSQL: <code class="text-blue-600">laporan_temuan</code></p>
-            </div>
-            <span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200">
-              Pelapor: ${currentUser.userName}
-            </span>
-          </div>
-
-          <form onsubmit="handleKaryawanFindingSubmit(event)" class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Temuan</label>
-                <input type="date" id="find-form-date" required value="${today}" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Lokasi Temuan Lapangan</label>
-                <input type="text" id="find-form-location" required placeholder="Contoh: Gedung Turbin Lantai 2 / Workshop Fabrikasi" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600">
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Temuan Bahaya</label>
-              <textarea id="find-form-desc" rows="3" required placeholder="Jelaskan secara rinci kondisi atau tindakan tidak aman..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Usulan Tindakan Perbaikan</label>
-              <textarea id="find-form-recom" rows="2" required placeholder="Usulkan tindakan perbaikan..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Unggah Foto Dokumentasi Temuan</label>
-              <input type="file" id="find-form-photo" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-800">
-            </div>
-            <div class="flex justify-end pt-2">
-              <button type="submit" class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition shadow-sm">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                <span>Kirim Laporan Temuan</span>
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mt-6">
-          <h3 class="font-bold text-navy-900 mb-1">Riwayat Pelaporan Temuan Anda</h3>
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-50 border-b"><tr><th class="p-3">Kode Laporan</th><th class="p-3">Tanggal</th><th class="p-3">Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Status</th><th class="p-3">Catatan HSSE</th></tr></thead>
-            <tbody class="divide-y divide-slate-100">${myFindings.map(f => `
-              <tr>
-                <td class="p-3 font-mono font-semibold text-slate-700">${f.code}</td><td class="p-3 text-slate-500">${f.date}</td>
-                <td class="p-3 font-medium text-slate-800">${f.location}</td><td class="p-3 text-slate-600 max-w-xs truncate" title="${f.description}">${f.description}</td>
-                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${f.status==='Tervalidasi'?'bg-emerald-50 text-emerald-700 border border-emerald-200':f.status==='Dikembalikan'?'bg-red-50 text-red-700 border border-red-200':'bg-amber-50 text-amber-700 border border-amber-200'}">${f.status}</span></td>
-                <td class="p-3 text-slate-500 italic">${f.feedback || '-'}</td>
-              </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-      lucide.createIcons();
-    }
-
-    async function handleKaryawanFindingSubmit(event) {
-      event.preventDefault();
-      const photoInput = document.getElementById('find-form-photo');
-      let photoBase64 = '';
-      if (photoInput.files.length > 0) {
-        photoBase64 = await new Promise(resolve => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.readAsDataURL(photoInput.files[0]);
-        });
-      }
-
-      const code = `LAP-K3L-${String(getFindings().length + 1).padStart(3, '0')}`;
-      const date = document.getElementById('find-form-date').value;
-      const location = document.getElementById('find-form-location').value;
-      const description = document.getElementById('find-form-desc').value;
-      const recommendation = document.getElementById('find-form-recom').value;
-
-      if (sbClient) {
-        sbClient.from('laporan_temuan').insert([{
-          kode_laporan: code,
-          tanggal: date,
-          lokasi: location,
-          reporter: currentUser.userName,
-          department: currentUser.department,
-          deskripsi: description,
-          rekomendasi: recommendation,
-          foto: photoBase64,
-          status: 'Menunggu Validasi'
-        }]);
-      }
-
-      const findings = getFindings();
-      findings.unshift({
-        id: 'find-' + Date.now(),
-        code: code,
-        date: date,
-        location: location,
-        reporter: currentUser.userName,
-        dept: currentUser.department,
-        description: description,
-        recommendation: recommendation,
-        photo: photoBase64,
-        status: 'Menunggu Validasi',
-        feedback: ''
-      });
-      setFindings(findings);
-      showToast("Laporan temuan berhasil dikirim ke Supabase!");
-      renderApp();
-    }
-
-    // INISIALISASI INSTAN (0 MILIDETIK) + BACKGROUND SYNC PARALEL
+    // INISIALISASI INSTAN (0 MILIDETIK) + BACKGROUND SYNC
     window.addEventListener('DOMContentLoaded', () => {
-      // 1. Tampilkan UI secara instan dari cache lokal (tanpa menunggu koneksi network)
       if (!currentUser) {
         document.getElementById('login-modal').classList.remove('hidden');
       } else {
@@ -1956,8 +1955,6 @@
         renderApp();
       }
       lucide.createIcons();
-
-      // 2. Lakukan sinkronisasi Supabase di background secara paralel
       setTimeout(syncWithSupabase, 80);
     });
   </script>
