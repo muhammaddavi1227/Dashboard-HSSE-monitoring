@@ -25,27 +25,31 @@
     .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
     
-    /* POLA LATAR BELAKANG HALAMAN LOGIN PORTAL */
+    /* Background Portal Split-Screen */
     .bg-portal-pattern {
-      background-color: #07172C;
+      background-color: #0B1F3A;
       background-image: 
-        radial-gradient(at 10% 20%, rgba(35, 94, 122, 0.35) 0px, transparent 50%),
-        radial-gradient(at 90% 80%, rgba(0, 82, 155, 0.25) 0px, transparent 50%);
+        radial-gradient(at 10% 20%, rgba(35, 94, 122, 0.45) 0px, transparent 50%),
+        radial-gradient(at 90% 80%, rgba(0, 82, 155, 0.35) 0px, transparent 50%);
+    }
+
+    /* Sidebar Smooth Collapse Transitions */
+    .sidebar-transition {
+      transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
   <!-- NOTIFIKASI TOAST -->
-  <div id="toast" class="fixed top-5 right-5 z-50 transform transition-all duration-300 translate-y-[-150%] opacity-0 bg-white border-l-4 border-emerald-600 shadow-xl rounded-md p-4 flex items-center space-x-3 text-slate-800">
+  <div id="toast" class="fixed top-5 right-5 z-50 transform transition-all duration-300 translate-y-[-150%] opacity-0 bg-white border-l-4 border-emerald-600 shadow-xl rounded-xl p-4 flex items-center space-x-3 text-slate-800">
     <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>
-    <span id="toast-msg" class="text-sm font-medium">Operasi berhasil!</span>
+    <span id="toast-msg" class="text-xs font-semibold">Operasi berhasil dilakukan!</span>
   </div>
 
-  <!-- ==================== HALAMAN LOGIN FULL-SCREEN (SPLIT-SCREEN 2 KOLOM KORPORAT) ==================== -->
+  <!-- ==================== HALAMAN LOGIN SPLIT-SCREEN CORPORATE ==================== -->
   <div id="login-modal" class="fixed inset-0 z-50 bg-portal-pattern flex items-center justify-center p-4 lg:p-12 overflow-y-auto">
-    
-    <!-- Pola Garis Gelombang Abstrak Tipis -->
+    <!-- Garis Gelombang Abstrak Tipis -->
     <div class="absolute inset-0 pointer-events-none opacity-20 overflow-hidden">
       <svg class="w-full h-full" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M-100 200 C 300 100, 600 400, 1540 100" stroke="#28698A" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -55,15 +59,12 @@
       </svg>
     </div>
 
-    <!-- CONTAINER SPLIT-SCREEN -->
     <div class="relative w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 z-10 py-6">
       
-      <!-- KOLOM KIRI: BRANDING PERUSAHAAN (LEBAR ~50-55%) -->
+      <!-- KOLOM KIRI (BRANDING ~50-55%) -->
       <div class="w-full lg:w-7/12 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
         <div class="flex flex-col items-center lg:items-start space-y-4">
-          
-          <!-- Logo SENA Sedang-Besar dengan Lingkaran Glow Elegan -->
-          <div class="relative p-5 bg-[#0C2444]/90 rounded-3xl border border-blue-500/30 shadow-[0_0_50px_rgba(35,94,122,0.4)] backdrop-blur-sm">
+          <div class="p-5 bg-[#0C2444]/90 rounded-3xl border border-blue-500/30 shadow-[0_0_50px_rgba(35,94,122,0.4)] backdrop-blur-sm">
             <svg viewBox="0 0 100 100" class="w-24 h-24 lg:w-28 lg:h-28 shrink-0">
               <path d="M 28 32 C 48 10, 82 14, 88 42 C 78 24, 48 20, 28 32 Z" fill="#F28522"/>
               <path d="M 88 46 C 80 75, 45 80, 26 58 C 45 74, 75 68, 88 46 Z" fill="#8DC63F"/>
@@ -72,18 +73,16 @@
             </svg>
           </div>
 
-          <!-- Judul Utama & Subjudul Korporat -->
           <div>
             <h1 class="text-2xl lg:text-3xl font-black text-white tracking-wide uppercase leading-tight">
               PT SOLUSI ENERGY NUSANTARA
             </h1>
-            <p class="text-slate-200 text-sm lg:text-base font-medium mt-1 tracking-normal">
+            <p class="text-slate-200 text-sm lg:text-base font-medium mt-1">
               HSSE Compliance & Risk Monitoring System
             </p>
           </div>
         </div>
 
-        <!-- Teks Keterangan Bawah -->
         <div class="pt-6 border-t border-slate-700/60 w-full max-w-lg">
           <p class="text-slate-300 text-xs lg:text-sm font-normal leading-relaxed">
             Sistem Informasi Manajemen Risiko & Kepatuhan K3L Berbasis Business Intelligence
@@ -91,12 +90,10 @@
         </div>
       </div>
 
-      <!-- KOLOM KANAN: KARTU LOGIN PUTIH BERSIH (LEBAR ~45-50%) -->
+      <!-- KOLOM KANAN (KARTU LOGIN ~45-50%) -->
       <div class="w-full lg:w-5/12 max-w-md">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
-          
           <div class="p-8 pb-6">
-            <!-- Logo SENA Kecil di Tengah Atas Kartu -->
             <div class="text-center mb-6">
               <div class="inline-flex p-2 bg-slate-50 rounded-2xl mb-2.5 border border-slate-100 shadow-inner">
                 <svg viewBox="0 0 100 100" class="w-12 h-12 shrink-0">
@@ -110,15 +107,12 @@
               <p class="text-xs text-slate-500 mt-1">Akses Sistem Monitoring K3L & Kepatuhan PT SENA</p>
             </div>
 
-            <!-- Pesan Error Login -->
             <div id="login-error" class="hidden mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-center space-x-2">
               <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
               <span id="login-error-text">Username atau password tidak sesuai.</span>
             </div>
 
-            <!-- Form Login -->
             <form onsubmit="handleAuthSubmit(event)" class="space-y-4 text-xs">
-              <!-- Input Username dengan Ikon User -->
               <div>
                 <label class="block font-semibold text-slate-700 mb-1.5">Username / ID Pengguna</label>
                 <div class="relative">
@@ -129,7 +123,6 @@
                 </div>
               </div>
 
-              <!-- Input Password dengan Ikon Gembok & Tombol Show/Hide -->
               <div>
                 <label class="block font-semibold text-slate-700 mb-1.5">Password</label>
                 <div class="relative">
@@ -143,19 +136,16 @@
                 </div>
               </div>
 
-              <!-- Tombol Utama Corporate Blue -->
               <button type="submit" class="w-full bg-[#00529B] hover:bg-[#003F7A] text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-blue-900/20 active:scale-[0.99] mt-2">
                 Masuk ke Sistem
               </button>
             </form>
           </div>
 
-          <!-- BAGIAN PANDUAN KREDENSIAL LOGIN (INTERAKTIF AUTO-FILL) -->
+          <!-- PANDUAN KREDENSIAL LOGIN DENGAN AUTO-FILL -->
           <div class="p-6 bg-[#F8FAFC] border-t border-[#E2E8F0]">
             <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2.5">PANDUAN KREDENSIAL LOGIN:</p>
             <div class="space-y-2 text-xs">
-              
-              <!-- Baris 1: Unit HSSE -->
               <div onclick="fillLogin('HSSEADMIN', 'hsse123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-red-300 hover:bg-red-50/20 transition shadow-2xs" title="Klik untuk isi otomatis form">
                 <div class="flex items-center space-x-2">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">Unit HSSE</span>
@@ -164,7 +154,6 @@
                 <span class="text-slate-500 font-mono text-[11px]">Pass: hsse123</span>
               </div>
 
-              <!-- Baris 2: Manajemen -->
               <div onclick="fillLogin('manajemen', 'manajemen123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-amber-300 hover:bg-amber-50/20 transition shadow-2xs" title="Klik untuk isi otomatis form">
                 <div class="flex items-center space-x-2">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Manajemen</span>
@@ -173,57 +162,57 @@
                 <span class="text-slate-500 font-mono text-[11px]">Pass: manajemen123</span>
               </div>
 
-              <!-- Baris 3: Karyawan -->
               <div onclick="fillLogin('karyawan', 'hsse123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-300 hover:bg-emerald-50/20 transition shadow-2xs" title="Klik untuk isi otomatis form">
                 <div class="flex items-center space-x-2">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Karyawan</span>
-                  <span class="text-slate-600 text-[11px]">Akuan: <em class="text-slate-700">Nama Bebas</em></span>
+                  <span class="text-slate-600 text-[11px]">Akuan: <em class="text-slate-700 font-semibold">Nama Bebas</em></span>
                 </div>
                 <span class="text-slate-500 font-mono text-[11px]">Pass: hsse123</span>
               </div>
-
             </div>
           </div>
-
         </div>
       </div>
-
     </div>
   </div>
 
-  <!-- ==================== STRUKTUR APLIKASI UTAMA (DASHBOARD & HALAMAN DALAM) ==================== -->
+  <!-- ==================== STRUKTUR APLIKASI UTAMA (DASHBOARD & SIDEBAR) ==================== -->
   <div class="flex flex-1 min-h-screen overflow-hidden">
-    <!-- SIDEBAR -->
-    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0">
-      <div class="overflow-y-auto custom-scrollbar flex-1">
-        
-        <!-- Brand Header Sidebar dengan Logo SENA -->
-        <div class="h-16 flex items-center px-5 border-b border-slate-200 space-x-3 sticky top-0 bg-white z-10">
-          <div class="p-1 bg-slate-50 border border-slate-100 rounded-lg shrink-0">
-            <svg viewBox="0 0 100 100" class="w-9 h-9">
-              <path d="M 28 32 C 48 10, 82 14, 88 42 C 78 24, 48 20, 28 32 Z" fill="#F28522"/>
-              <path d="M 88 46 C 80 75, 45 80, 26 58 C 45 74, 75 68, 88 46 Z" fill="#8DC63F"/>
-              <path d="M 50 10 C 20 20, 10 50, 24 78 C 34 94, 60 98, 72 94 C 40 94, 20 70, 25 45 C 30 25, 45 15, 50 10 Z" fill="#28698A"/>
-              <text x="56" y="55" font-family="'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#1C4E72" text-anchor="middle">sena</text>
-            </svg>
-          </div>
-          <div class="truncate">
-            <h2 class="text-sm font-bold text-navy-900 leading-tight">PT SENA</h2>
-            <p class="text-[11px] text-slate-500 font-medium">HSSE System</p>
-          </div>
+    
+    <!-- SIDEBAR COLLAPSIBLE DENGAN TINGGI TERKUNCI (H-SCREEN) & TOMBOL LOGOUT FIXED -->
+    <aside id="app-sidebar" class="sidebar-transition w-64 bg-white border-r border-slate-200/90 flex flex-col h-screen sticky top-0 shrink-0 z-30">
+      
+      <!-- Brand Header Sidebar PT SENA -->
+      <div class="h-16 flex items-center px-5 border-b border-slate-200 space-x-3 shrink-0 bg-white">
+        <div class="p-1 bg-slate-50 border border-slate-100 rounded-lg shrink-0">
+          <svg viewBox="0 0 100 100" class="w-9 h-9">
+            <path d="M 28 32 C 48 10, 82 14, 88 42 C 78 24, 48 20, 28 32 Z" fill="#F28522"/>
+            <path d="M 88 46 C 80 75, 45 80, 26 58 C 45 74, 75 68, 88 46 Z" fill="#8DC63F"/>
+            <path d="M 50 10 C 20 20, 10 50, 24 78 C 34 94, 60 98, 72 94 C 40 94, 20 70, 25 45 C 30 25, 45 15, 50 10 Z" fill="#28698A"/>
+            <text x="56" y="55" font-family="'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#1C4E72" text-anchor="middle">sena</text>
+          </svg>
         </div>
-
-        <div class="p-4 mx-3 my-3 bg-slate-50 border border-slate-200 rounded-lg">
-          <div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold mb-1">Peran Aktif:</div>
-          <div id="sidebar-role-label" class="text-sm font-semibold text-navy-900 flex items-center space-x-2">
-            <span>Unit HSSE</span>
-          </div>
+        <div class="truncate">
+          <h2 class="text-sm font-bold text-navy-900 leading-tight">PT SENA</h2>
+          <p class="text-[11px] text-slate-500 font-medium">HSSE System</p>
         </div>
-
-        <nav id="sidebar-menu" class="px-3 space-y-1 pb-4"></nav>
       </div>
 
-      <div class="p-4 border-t border-slate-200 bg-white">
+      <!-- Badge Peran Aktif -->
+      <div class="p-4 mx-3 my-3 bg-slate-50 border border-slate-200 rounded-lg shrink-0">
+        <div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold mb-1">Peran Aktif:</div>
+        <div id="sidebar-role-label" class="text-sm font-semibold text-navy-900 flex items-center space-x-2">
+          <span>Unit HSSE</span>
+        </div>
+      </div>
+
+      <!-- Container Navigasi Scrollable Mandiri -->
+      <div class="flex-1 overflow-y-auto custom-scrollbar px-3 space-y-1 pb-4">
+        <nav id="sidebar-menu" class="space-y-1"></nav>
+      </div>
+
+      <!-- Tombol Keluar / Ganti Akun TERKUNCI FIX DI BAWAH (SHRINK-0) -->
+      <div class="p-4 border-t border-slate-200 bg-white shrink-0 sticky bottom-0">
         <button onclick="handleLogout()" class="w-full flex items-center justify-center space-x-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg font-medium transition">
           <i data-lucide="log-out" class="w-4 h-4"></i>
           <span>Keluar / Ganti Akun</span>
@@ -231,16 +220,21 @@
       </div>
     </aside>
 
-    <!-- KONTEN HALAMAN -->
-    <main class="flex-1 flex flex-col bg-slate-50 overflow-y-auto">
+    <!-- KONTEN UTAMA DENGAN HAMBURGER TOGGLE -->
+    <main class="flex-1 flex flex-col bg-slate-50 overflow-y-auto min-w-0 transition-all duration-300">
+      
+      <!-- Top Header dengan Tombol Hamburger -->
       <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-xs">
-        <!-- Aksen Garis Gradien Korporat SENA -->
         <div class="h-1 bg-gradient-to-r from-[#235E7A] via-[#F28522] to-[#8DC63F] w-full"></div>
 
-        <div class="h-16 px-8 flex items-center justify-between">
+        <div class="h-16 px-6 lg:px-8 flex items-center justify-between">
           <div class="flex items-center space-x-3">
+            <!-- Tombol Hamburger Menu (☰) untuk Membuka/Menutup Sidebar -->
+            <button onclick="toggleSidebar()" class="p-2 -ml-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition focus:outline-none" title="Buka/Tutup Sidebar">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
             <div>
-              <h1 id="page-title" class="text-lg font-bold text-navy-900">Dashboard</h1>
+              <h1 id="page-title" class="text-base lg:text-lg font-bold text-navy-900">Dashboard</h1>
               <p id="page-subtitle" class="text-xs text-slate-500">Ringkasan operasional HSSE terintegrasi</p>
             </div>
             <span class="hidden md:inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 ml-2">
@@ -252,7 +246,7 @@
           <div class="flex items-center space-x-4">
             <div class="text-right">
               <div id="user-display-name" class="text-xs font-semibold text-slate-800">Admin HSSE</div>
-              <div id="user-display-dept" class="text-[11px] text-slate-500">Divisi K3 & Lingkungan</div>
+              <div id="user-display-dept" class="text-[11px] text-slate-500">Divisi K3 & Lingkungan PT SENA</div>
             </div>
             <div class="w-9 h-9 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold text-xs shadow-sm">
               <span id="user-avatar">AD</span>
@@ -261,7 +255,7 @@
         </div>
       </header>
 
-      <div id="main-content" class="p-8 max-w-7xl w-full mx-auto space-y-6"></div>
+      <div id="main-content" class="p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"></div>
     </main>
   </div>
 
@@ -377,12 +371,12 @@
     </div>
   </div>
 
-  <!-- MODAL SOP LENGKAP -->
+  <!-- MODAL SOP -->
   <div id="sop-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 id="sop-modal-title" class="font-bold text-navy-900">Tambah Dokumen SOP</h3>
-        <button type="button" onclick="closeModal('sop-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('sop-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="sop-form" onsubmit="saveSop(event)" class="mt-4 space-y-4 text-xs">
         <input type="hidden" id="sop-id">
@@ -421,7 +415,7 @@
     <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 class="font-bold text-navy-900">Form Permintaan Salinan Dokumen SOP</h3>
-        <button type="button" onclick="closeModal('req-doc-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('req-doc-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="req-doc-form" onsubmit="submitDocRequest(event)" class="mt-4 space-y-4 text-xs">
         <div>
@@ -445,7 +439,7 @@
     <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 id="hiradc-modal-title" class="font-bold text-navy-900">Tambah Penilaian HIRADC</h3>
-        <button type="button" onclick="closeModal('hiradc-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('hiradc-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="hiradc-form" onsubmit="saveHiradc(event)" class="mt-4 space-y-4 text-xs">
         <input type="hidden" id="hiradc-id">
@@ -489,7 +483,7 @@
     <div class="bg-white rounded-xl shadow-xl max-w-xl w-full p-6 border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 id="rca-modal-title" class="font-bold text-navy-900">Kelola Data Root Cause Analysis (RCA)</h3>
-        <button type="button" onclick="closeModal('rca-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('rca-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="rca-form" onsubmit="saveRca(event)" class="mt-4 space-y-3 text-xs">
         <input type="hidden" id="rca-id">
@@ -499,10 +493,30 @@
             <input type="text" id="rca-caseno" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Tingkat Severity (Sesuai Kolom Database)</label>
-            <input type="text" id="rca-severity" required placeholder="Contoh: 1, 2, 3, atau 4" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+            <label class="block font-semibold text-slate-600 mb-1">Tingkat Severity (Skala Numerik)</label>
+            <select id="rca-severity" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+              <option value="1">Severity 1</option>
+              <option value="2">Severity 2</option>
+              <option value="3">Severity 3</option>
+              <option value="4">Severity 4</option>
+            </select>
           </div>
         </div>
+
+        <!-- Panduan Pengisian Severity RCA -->
+        <div class="p-2.5 bg-blue-50 border border-blue-200 rounded-lg text-[11px] text-blue-900 space-y-1">
+          <div class="font-bold flex items-center space-x-1">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-blue-700"></i>
+            <span>Panduan Matriks Severity Unit HSSE PT SENA:</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-2 text-[10px] text-slate-600">
+            <div>• <strong>Severity 1:</strong> Dampak Rendah (First Aid / Minor).</div>
+            <div>• <strong>Severity 2:</strong> Dampak Sedang (Medical Treatment).</div>
+            <div>• <strong>Severity 3:</strong> Dampak Signifikan (Lost Time Incident / LTI).</div>
+            <div>• <strong>Severity 4:</strong> Dampak Kritis (Fatality / Kerusakan Katastropik).</div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Lokasi Temuan</label>
@@ -552,7 +566,7 @@
     <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 class="font-bold text-navy-900">Detail & Validasi Laporan Temuan K3L</h3>
-        <button type="button" onclick="closeModal('validate-finding-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('validate-finding-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="validate-modal-content" class="mt-4 space-y-3.5 text-xs"></div>
     </div>
@@ -637,6 +651,18 @@
     let currentActiveMenu = 'dashboard';
     let rekapActiveTab = 'rca';
     let biFilterPeriod = 'semua';
+    let isSidebarOpen = true;
+
+    // FUNGSI TOGGLE SIDEBAR (HAMBURGER ☰)
+    function toggleSidebar() {
+      const sidebar = document.getElementById('app-sidebar');
+      if (isSidebarOpen) {
+        sidebar.classList.add('-ml-64');
+      } else {
+        sidebar.classList.remove('-ml-64');
+      }
+      isSidebarOpen = !isSidebarOpen;
+    }
 
     function getSops() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.SOPS)) || []; }
     function setSops(d) { localStorage.setItem(STORAGE_KEYS.SOPS, JSON.stringify(d)); }
@@ -663,9 +689,9 @@
       errorBox.classList.add('hidden');
 
       if (u === 'HSSEADMIN' && p === 'hsse123') {
-        currentUser = { role: 'hsse', userName: 'Unit HSSE (Admin)', department: 'Divisi K3 & Lingkungan PT SEN', avatar: 'HS' };
+        currentUser = { role: 'hsse', userName: 'Unit HSSE (Admin)', department: 'Divisi K3 & Lingkungan PT SENA', avatar: 'HS' };
       } else if (u === 'manajemen' && p === 'manajemen123') {
-        currentUser = { role: 'manajemen', userName: 'Direksi Manajemen PT SEN', department: 'Executive Management', avatar: 'MG' };
+        currentUser = { role: 'manajemen', userName: 'Direksi Manajemen PT SENA', department: 'Executive Management', avatar: 'MG' };
       } else if (p === 'hsse123' && u.length > 0 && u !== 'HSSEADMIN') {
         currentUser = { role: 'karyawan', userName: u, department: 'Engineering & Design', avatar: u.substring(0, 2).toUpperCase() };
       } else {
@@ -693,7 +719,7 @@
       setTimeout(() => toast.classList.add('translate-y-[-150%]', 'opacity-0'), 3000);
     }
 
-    // FUNGSI MODAL
+    // MODAL HELPERS
     function closeModal(id) { 
       const el = document.getElementById(id);
       if (el) {
@@ -711,7 +737,6 @@
       }
     }
 
-    // FUNGSI KHUSUS BUKA MODAL SOP (MEMPERBAIKI TOMBOL YANG TIDAK BISA DIKLIK)
     function openSopModal() {
       const f = document.getElementById('sop-form');
       if (f) f.reset();
@@ -720,7 +745,6 @@
       openModal('sop-modal');
     }
 
-    // FITUR TOGGLE PASSWORD & AUTO-FILL KREDENSIAL LOGIN
     function togglePasswordVisibility() {
       const pwdInput = document.getElementById('login-password');
       const icon = document.getElementById('toggle-pwd-icon');
@@ -862,8 +886,8 @@
         'dashboard': [currentUser.role === 'manajemen' ? 'Dashboard Monitoring Eksekutif' : 'Dashboard Operasional', 'Sistem Informasi HSSE & Manajemen Risiko'],
         'rekap-laporan': ['Rekap Laporan & Ekspor Data Excel', 'Pusat rekapitulasi data temuan RCA dan penilaian risiko HIRADC'],
         'inspeksi-apar': ['Pemeriksaan Alat Pemadam Api Ringan (APAR)', 'Pencatatan dan riwayat inspeksi kelaikan APAR berkala PT Solusi Energy Nusantara'],
-        'inspeksi-kendaraan': ['Pemeriksaan Kendaraan Operasional', 'Pencatatan kondisi kelaikan jalan armada mobil operasional PT SEN'],
-        'dokumen-sop': ['Katalog Dokumen SOP K3L', 'Standar operasional prosedur resmi PT SEN'],
+        'inspeksi-kendaraan': ['Pemeriksaan Kendaraan Operasional', 'Pencatatan kondisi kelaikan jalan armada mobil operasional PT SENA'],
+        'dokumen-sop': ['Katalog Dokumen SOP K3L', 'Standar operasional prosedur resmi PT Solusi Energy Nusantara'],
         'permintaan-dokumen': ['Permintaan Dokumen SOP', 'Pengajuan salinan resmi ke Unit HSSE'],
         'peminjaman-apd': ['Peminjaman Alat Pelindung Diri (APD)', 'Formulir digital peminjaman peralatan keselamatan'],
         'lapor-temuan': ['Pelaporan Temuan Bahaya & Kondisi K3L', 'Laporkan potensi bahaya di area kerja secara real-time'],
@@ -898,7 +922,7 @@
       lucide.createIcons();
     }
 
-    // DASHBOARD ADMIN UNIT HSSE
+    // ==================== DASHBOARD ADMIN UNIT HSSE ====================
     function renderHsseDashboard(container) {
       const sops = getSops();
       const findings = getFindings();
@@ -908,58 +932,61 @@
       const kdrList = getKendaraan();
 
       container.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <!-- 4 KARTU OPERASIONAL UMUM (GAYA BERSIH & SERAGAM) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
             <span class="text-xs font-semibold text-slate-500 uppercase">Total SOP K3L</span>
-            <div class="text-2xl font-extrabold text-navy-900 mt-1">${sops.length}</div>
-            <span class="text-[11px] text-emerald-600 font-medium">Tersedia online</span>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">${sops.length}</div>
+            <span class="text-[11px] text-emerald-600 font-medium mt-1 block">Tersedia online</span>
           </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
             <span class="text-xs font-semibold text-slate-500 uppercase">Validasi Temuan</span>
-            <div class="text-2xl font-extrabold text-navy-900 mt-1">${findings.length}</div>
-            <span class="text-[11px] text-amber-600 font-medium">${findings.filter(f => f.status === 'Menunggu Validasi').length} butuh validasi</span>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">${findings.length}</div>
+            <span class="text-[11px] text-amber-600 font-medium mt-1 block">${findings.filter(f => f.status === 'Menunggu Validasi').length} butuh validasi</span>
           </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
             <span class="text-xs font-semibold text-slate-500 uppercase">Permintaan Dokumen</span>
-            <div class="text-2xl font-extrabold text-navy-900 mt-1">${docReqs.length}</div>
-            <span class="text-[11px] text-amber-600 font-medium">${docReqs.filter(d => d.status === 'Menunggu Persetujuan').length} baru</span>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">${docReqs.length}</div>
+            <span class="text-[11px] text-amber-600 font-medium mt-1 block">${docReqs.filter(d => d.status === 'Menunggu Persetujuan').length} baru</span>
           </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
             <span class="text-xs font-semibold text-slate-500 uppercase">Peminjaman APD</span>
-            <div class="text-2xl font-extrabold text-navy-900 mt-1">${apdReqs.length}</div>
-            <span class="text-[11px] text-amber-600 font-medium">${apdReqs.filter(a => a.status === 'Menunggu Persetujuan').length} butuh tindakan</span>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">${apdReqs.length}</div>
+            <span class="text-[11px] text-amber-600 font-medium mt-1 block">${apdReqs.filter(a => a.status === 'Menunggu Persetujuan').length} butuh tindakan</span>
           </div>
         </div>
 
+        <!-- 4 KARTU RINGKASAN HASIL INSPEKSI LAPANGAN (SERAGAM, HAPUS BORDER WARNA KIRI) -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold text-navy-900 uppercase tracking-wider">Ringkasan Hasil Inspeksi Lapangan (APAR & Armada)</h3>
             <span class="text-[11px] text-slate-400">Data riil terhitung dari database</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white p-5 rounded-xl border-l-4 border-blue-600 border border-slate-200 shadow-sm">
+            <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
               <div class="text-xs font-semibold text-slate-500 uppercase">Total Pemeriksaan APAR</div>
-              <div class="text-3xl font-extrabold text-navy-900 mt-2">${aparList.length}</div>
+              <div class="text-3xl font-extrabold text-slate-900 mt-2">${aparList.length}</div>
               <div class="text-[11px] text-slate-400 mt-1">Catatan riwayat pemeriksaan</div>
             </div>
-            <div class="bg-white p-5 rounded-xl border-l-4 border-red-500 border border-slate-200 shadow-sm">
+            <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
               <div class="text-xs font-semibold text-slate-500 uppercase">APAR Tidak Baik</div>
               <div class="text-3xl font-extrabold text-red-600 mt-2">${aparList.filter(a => a.condition === 'Tidak Baik').length}</div>
-              <div class="text-[11px] text-slate-400 mt-1">Perlu perbaikan / isi ulang</div>
+              <div class="text-[11px] text-red-500/80 font-medium mt-1">Perlu perbaikan / isi ulang</div>
             </div>
-            <div class="bg-white p-5 rounded-xl border-l-4 border-indigo-600 border border-slate-200 shadow-sm">
+            <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
               <div class="text-xs font-semibold text-slate-500 uppercase">Total Pemeriksaan Kendaraan</div>
-              <div class="text-3xl font-extrabold text-navy-900 mt-2">${kdrList.length}</div>
+              <div class="text-3xl font-extrabold text-slate-900 mt-2">${kdrList.length}</div>
               <div class="text-[11px] text-slate-400 mt-1">Catatan riwayat pemeriksaan</div>
             </div>
-            <div class="bg-white p-5 rounded-xl border-l-4 border-amber-500 border border-slate-200 shadow-sm">
+            <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
               <div class="text-xs font-semibold text-slate-500 uppercase">Kendaraan Tidak Baik</div>
               <div class="text-3xl font-extrabold text-amber-600 mt-2">${kdrList.filter(k => k.condition === 'Tidak Baik').length}</div>
-              <div class="text-[11px] text-slate-400 mt-1">Perlu servis armada</div>
+              <div class="text-[11px] text-amber-600/80 font-medium mt-1">Perlu servis armada</div>
             </div>
           </div>
         </div>
 
+        <!-- BAGIAN BI DENGAN 3 GRAFIK PROFESIONAL & SUBJUDUL ELEGAN -->
         <div class="space-y-4 pt-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-200">
             <div>
@@ -968,7 +995,7 @@
             </div>
             <div class="flex items-center space-x-2">
               <label class="text-xs font-semibold text-slate-600 whitespace-nowrap">Filter Periode:</label>
-              <select id="bi-period-select" onchange="handleBiPeriodChange(this.value)" class="text-xs font-medium px-3 py-1.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-navy-900 shadow-sm">
+              <select id="bi-period-select" onchange="handleBiPeriodChange(this.value)" class="text-xs font-medium px-3 py-1.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-navy-900 shadow-xs">
                 <option value="semua" ${biFilterPeriod === 'semua' ? 'selected' : ''}>Semua Data</option>
                 <option value="bulan_ini" ${biFilterPeriod === 'bulan_ini' ? 'selected' : ''}>Bulan Ini</option>
                 <option value="tahun_ini" ${biFilterPeriod === 'tahun_ini' ? 'selected' : ''}>Tahun Ini</option>
@@ -976,40 +1003,44 @@
             </div>
           </div>
 
+          <!-- 3 GRAFIK BI DALAM SATU BARIS HORIZONTAL DI DESKTOP -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <!-- GRAFIK A: HIRADC BAR CHART -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex flex-col justify-between">
               <div class="flex items-center justify-between mb-4">
                 <div>
-                  <h4 class="font-bold text-xs text-navy-900 uppercase">Distribusi Risiko HIRADC</h4>
-                  <p class="text-[11px] text-slate-400">Grafik Batang (Sumbu X: Tingkat Risiko)</p>
+                  <h4 class="font-bold text-xs text-navy-900 uppercase">DISTRIBUSI RISIKO HIRADC</h4>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Sebaran tingkat risiko berdasarkan hasil identifikasi bahaya</p>
                 </div>
-                <span class="p-1.5 bg-blue-50 text-blue-800 rounded"><i data-lucide="bar-chart-2" class="w-4 h-4"></i></span>
+                <span class="p-1.5 bg-blue-50 text-blue-800 rounded-lg"><i data-lucide="bar-chart-2" class="w-4 h-4"></i></span>
               </div>
               <div id="chart-container-hiradc" class="h-64 flex items-center justify-center">
                 <canvas id="hsseHiradcChart"></canvas>
               </div>
             </div>
 
-            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <!-- GRAFIK B: RCA SEVERITY DOUGHNUT CHART -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex flex-col justify-between">
               <div class="flex items-center justify-between mb-4">
                 <div>
-                  <h4 class="font-bold text-xs text-navy-900 uppercase">Distribusi Severity RCA</h4>
-                  <p class="text-[11px] text-slate-400">Grafik Donat (Kategori Nilai Kolom Database)</p>
+                  <h4 class="font-bold text-xs text-navy-900 uppercase">DISTRIBUSI SEVERITY RCA</h4>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Proporsi tingkat keparahan temuan Root Cause Analysis</p>
                 </div>
-                <span class="p-1.5 bg-blue-50 text-blue-800 rounded"><i data-lucide="pie-chart" class="w-4 h-4"></i></span>
+                <span class="p-1.5 bg-blue-50 text-blue-800 rounded-lg"><i data-lucide="pie-chart" class="w-4 h-4"></i></span>
               </div>
               <div id="chart-container-rca-sev" class="h-64 flex items-center justify-center">
                 <canvas id="hsseRcaSeverityChart"></canvas>
               </div>
             </div>
 
-            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <!-- GRAFIK C: STATUS TINDAK LANJUT DOUGHNUT CHART -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex flex-col justify-between">
               <div class="flex items-center justify-between mb-4">
                 <div>
-                  <h4 class="font-bold text-xs text-navy-900 uppercase">Status Tindak Lanjut</h4>
-                  <p class="text-[11px] text-slate-400">Open (Merah), In Progress (Oranye), Closed (Hijau)</p>
+                  <h4 class="font-bold text-xs text-navy-900 uppercase">STATUS TINDAK LANJUT</h4>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Progres penyelesaian tindakan korektif temuan K3L</p>
                 </div>
-                <span class="p-1.5 bg-blue-50 text-blue-800 rounded"><i data-lucide="check-circle" class="w-4 h-4"></i></span>
+                <span class="p-1.5 bg-blue-50 text-blue-800 rounded-lg"><i data-lucide="check-circle" class="w-4 h-4"></i></span>
               </div>
               <div id="chart-container-rca-status" class="h-64 flex items-center justify-center">
                 <canvas id="hsseRcaStatusChart"></canvas>
@@ -1018,7 +1049,8 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <!-- DAFTAR TINDAKAN PENDING OPERASIONAL -->
+        <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-xs">
           <div class="flex items-center justify-between mb-4">
             <div>
               <h3 class="font-bold text-navy-900">Perlu Tindakan Persetujuan & Validasi Segera</h3>
@@ -1069,14 +1101,6 @@
                 <button onclick="switchMenu('permintaan-dokumen')" class="text-xs font-semibold text-blue-700 hover:underline">Tinjau Dokumen →</button>
               </div>
             `).join('')}
-
-            ${findings.filter(f => f.status === 'Menunggu Validasi').length === 0 &&
-              apdReqs.filter(a => a.status === 'Menunggu Persetujuan').length === 0 &&
-              docReqs.filter(d => d.status === 'Menunggu Persetujuan').length === 0 ? `
-              <div class="text-center py-6 text-slate-400 text-xs bg-slate-50 rounded-lg border border-dashed">
-                Semua laporan dan permohonan telah selesai diverifikasi.
-              </div>
-            ` : ''}
           </div>
         </div>
       `;
@@ -1089,12 +1113,29 @@
       renderHsseBiCharts();
     }
 
-    function renderHsseBiCharts() {
-      const rawHiradc = getHiradc();
-      const filteredHiradc = filterBiDataByPeriod(rawHiradc, 'date');
+    // PLUGIN CHART.JS: TEKS TOTAL ANGKA DINAMIS DI TENGAH LINGKARAN DONAT
+    const centerDonutTextPlugin = {
+      id: 'centerDonutText',
+      afterDraw(chart) {
+        if (chart.config.type !== 'doughnut') return;
+        const { ctx, chartArea: { top, bottom, left, right, width, height } } = chart;
+        ctx.save();
+        const total = chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+        ctx.font = 'bold 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto';
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(total, left + width / 2, top + height / 2 - 8);
+        ctx.font = '500 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto';
+        ctx.fillStyle = '#64748b';
+        ctx.fillText('Total Kasus', left + width / 2, top + height / 2 + 12);
+        ctx.restore();
+      }
+    };
 
-      const rawRca = getRca();
-      const filteredRca = filterBiDataByPeriod(rawRca, 'date');
+    function renderHsseBiCharts() {
+      const filteredHiradc = filterBiDataByPeriod(getHiradc(), 'date');
+      const filteredRca = filterBiDataByPeriod(getRca(), 'date');
 
       Chart.getChart("hsseHiradcChart")?.destroy();
       Chart.getChart("hsseRcaSeverityChart")?.destroy();
@@ -1104,33 +1145,46 @@
       const containerRcaSev = document.getElementById('chart-container-rca-sev');
       const containerRcaStatus = document.getElementById('chart-container-rca-status');
 
+      // 1. HIRADC BAR CHART
       if (filteredHiradc.length === 0) {
         containerHiradc.innerHTML = `<div class="text-xs text-slate-400 font-medium text-center py-8">Belum ada data pada periode yang dipilih.</div>`;
       } else {
         containerHiradc.innerHTML = `<canvas id="hsseHiradcChart"></canvas>`;
-        const levelOrder = ['Rendah', 'Sedang', 'Tinggi', 'Ekstrem'];
-        const existingLevels = [...new Set(filteredHiradc.map(h => h.level || 'Lainnya'))];
-        const sortedLabels = levelOrder.filter(l => existingLevels.includes(l)).concat(existingLevels.filter(l => !levelOrder.includes(l)));
-
-        const counts = sortedLabels.map(lvl => filteredHiradc.filter(h => (h.level || 'Lainnya') === lvl).length);
-        const colorMap = { 'Rendah': '#10b981', 'Sedang': '#3b82f6', 'Tinggi': '#f59e0b', 'Ekstrem': '#ef4444', 'Lainnya': '#64748b' };
-        const bgColors = sortedLabels.map(l => colorMap[l] || '#3b82f6');
+        const levels = ['Rendah', 'Sedang', 'Tinggi', 'Ekstrem'];
+        const counts = levels.map(lvl => filteredHiradc.filter(h => (h.level || '') === lvl).length);
+        const bgColors = ['#10B981', '#2563EB', '#F59E0B', '#EF4444'];
 
         new Chart(document.getElementById('hsseHiradcChart'), {
           type: 'bar',
           data: {
-            labels: sortedLabels,
-            datasets: [{ label: 'Jumlah Aktivitas', data: counts, backgroundColor: bgColors, borderRadius: 6 }]
+            labels: levels,
+            datasets: [{
+              label: 'Jumlah Aktivitas',
+              data: counts,
+              backgroundColor: bgColors,
+              borderRadius: 6,
+              barThickness: 28
+            }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
-            scales: { y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 } }, x: { grid: { display: false } } }
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { stepSize: 1, precision: 0 },
+                grid: { color: '#F1F5F9', borderDash: [4, 4], drawBorder: false }
+              },
+              x: {
+                grid: { display: false }
+              }
+            }
           }
         });
       }
 
+      // 2. RCA SEVERITY DOUGHNUT CHART (SLIMMER CUTOUT + TOTAL DI TENGAH)
       if (filteredRca.length === 0) {
         containerRcaSev.innerHTML = `<div class="text-xs text-slate-400 font-medium text-center py-8">Belum ada data pada periode yang dipilih.</div>`;
       } else {
@@ -1146,24 +1200,36 @@
 
         const sevLabels = Object.keys(severityCounts).sort();
         const sevData = sevLabels.map(l => severityCounts[l]);
-        const palette = ['#3b82f6', '#f59e0b', '#ef4444', '#10b981', '#8b5cf6', '#ec4899', '#06b6d4'];
+        const palette = ['#3B82F6', '#F59E0B', '#EF4444', '#10B981', '#8B5CF6'];
         const sevColors = sevLabels.map((_, idx) => palette[idx % palette.length]);
 
         new Chart(document.getElementById('hsseRcaSeverityChart'), {
           type: 'doughnut',
           data: {
             labels: sevLabels,
-            datasets: [{ data: sevData, backgroundColor: sevColors, borderWidth: 2, borderColor: '#ffffff' }]
+            datasets: [{
+              data: sevData,
+              backgroundColor: sevColors,
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
-            cutout: '65%'
-          }
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { boxWidth: 12, font: { size: 11 }, padding: 14 }
+              }
+            },
+            cutout: '70%'
+          },
+          plugins: [centerDonutTextPlugin]
         });
       }
 
+      // 3. STATUS TINDAK LANJUT DOUGHNUT CHART (SLIMMER CUTOUT + TOTAL DI TENGAH)
       if (filteredRca.length === 0) {
         containerRcaStatus.innerHTML = `<div class="text-xs text-slate-400 font-medium text-center py-8">Belum ada data pada periode yang dipilih.</div>`;
       } else {
@@ -1178,20 +1244,31 @@
           type: 'doughnut',
           data: {
             labels: ['Open', 'In Progress', 'Closed'],
-            datasets: [{ data: [statusMap['Open'], statusMap['In Progress'], statusMap['Closed']], backgroundColor: ['#ef4444', '#f59e0b', '#10b981'], borderWidth: 2, borderColor: '#ffffff' }]
+            datasets: [{
+              data: [statusMap['Open'], statusMap['In Progress'], statusMap['Closed']],
+              backgroundColor: ['#EF4444', '#F59E0B', '#10B981'],
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
-            cutout: '65%'
-          }
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { boxWidth: 12, font: { size: 11 }, padding: 14 }
+              }
+            },
+            cutout: '70%'
+          },
+          plugins: [centerDonutTextPlugin]
         });
       }
       lucide.createIcons();
     }
 
-    // DASHBOARD MANAJEMEN
+    // ==================== DASHBOARD MANAJEMEN ====================
     function renderManajemenDashboard(container) {
       const hiradc = getHiradc();
       const rca = getRca().filter(r => r.isValidated !== false);
@@ -1199,40 +1276,44 @@
       const kdrList = getKendaraan();
 
       container.innerHTML = `
+        <!-- 4 KARTU BERSIH SERAGAM (TANPA BORDER WARNA-WARNI KIRI) -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="bg-white p-4 rounded-xl border-l-4 border-blue-600 shadow-sm border border-slate-200">
-            <span class="text-xs text-slate-500 font-medium">Total Pemeriksaan APAR</span>
-            <div class="text-2xl font-bold text-navy-900 mt-1">${aparList.length}</div>
-            <span class="text-[10px] text-slate-400">Tercatat di sistem</span>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
+            <span class="text-xs text-slate-500 font-semibold uppercase">Total Pemeriksaan APAR</span>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">${aparList.length}</div>
+            <span class="text-[10px] text-slate-400 mt-1 block">Tercatat di sistem</span>
           </div>
-          <div class="bg-white p-4 rounded-xl border-l-4 border-red-500 shadow-sm border border-slate-200">
-            <span class="text-xs text-red-600 font-medium">APAR Tidak Baik</span>
-            <div class="text-2xl font-bold text-red-600 mt-1">${aparList.filter(a => a.condition === 'Tidak Baik').length}</div>
-            <span class="text-[10px] text-slate-400">Butuh tindak lanjut</span>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
+            <span class="text-xs text-slate-500 font-semibold uppercase">APAR Tidak Baik</span>
+            <div class="text-3xl font-extrabold text-red-600 mt-2">${aparList.filter(a => a.condition === 'Tidak Baik').length}</div>
+            <span class="text-[10px] text-red-500/80 font-medium mt-1 block">Butuh tindak lanjut</span>
           </div>
-          <div class="bg-white p-4 rounded-xl border-l-4 border-indigo-600 shadow-sm border border-slate-200">
-            <span class="text-xs text-slate-500 font-medium">Total Pemeriksaan Kendaraan</span>
-            <div class="text-2xl font-bold text-navy-900 mt-1">${kdrList.length}</div>
-            <span class="text-[10px] text-slate-400">Tercatat di sistem</span>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
+            <span class="text-xs text-slate-500 font-semibold uppercase">Total Pemeriksaan Kendaraan</span>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">${kdrList.length}</div>
+            <span class="text-[10px] text-slate-400 mt-1 block">Tercatat di sistem</span>
           </div>
-          <div class="bg-white p-4 rounded-xl border-l-4 border-amber-500 shadow-sm border border-slate-200">
-            <span class="text-xs text-amber-600 font-medium">Kendaraan Tidak Baik</span>
-            <div class="text-2xl font-bold text-amber-600 mt-1">${kdrList.filter(k => k.condition === 'Tidak Baik').length}</div>
-            <span class="text-[10px] text-slate-400">Perlu perawatan</span>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
+            <span class="text-xs text-slate-500 font-semibold uppercase">Kendaraan Tidak Baik</span>
+            <div class="text-3xl font-extrabold text-amber-600 mt-2">${kdrList.filter(k => k.condition === 'Tidak Baik').length}</div>
+            <span class="text-[10px] text-amber-600/80 font-medium mt-1 block">Perlu perawatan</span>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-            <h4 class="font-bold text-sm text-navy-900 mb-3">Distribusi Risiko HIRADC</h4>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
+            <h4 class="font-bold text-xs text-navy-900 uppercase">DISTRIBUSI RISIKO HIRADC</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5 mb-3">Sebaran tingkat risiko berdasarkan hasil identifikasi bahaya</p>
             <div class="h-60"><canvas id="mgmtHiradcChart"></canvas></div>
           </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-            <h4 class="font-bold text-sm text-navy-900 mb-3">Distribusi Severity RCA</h4>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
+            <h4 class="font-bold text-xs text-navy-900 uppercase">DISTRIBUSI SEVERITY RCA</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5 mb-3">Proporsi tingkat keparahan temuan Root Cause Analysis</p>
             <div class="h-60"><canvas id="mgmtRcaSeverityChart"></canvas></div>
           </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-            <h4 class="font-bold text-sm text-navy-900 mb-3">Status Tindak Lanjut</h4>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
+            <h4 class="font-bold text-xs text-navy-900 uppercase">STATUS TINDAK LANJUT</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5 mb-3">Progres penyelesaian tindakan korektif temuan K3L</p>
             <div class="h-60"><canvas id="mgmtRcaStatusChart"></canvas></div>
           </div>
         </div>
@@ -1246,11 +1327,20 @@
             labels: hLevels,
             datasets: [{
               data: hLevels.map(l => hiradc.filter(h => (h.level || '') === l).length),
-              backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'],
-              borderRadius: 4
+              backgroundColor: ['#10B981', '#2563EB', '#F59E0B', '#EF4444'],
+              borderRadius: 6,
+              barThickness: 28
             }]
           },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#F1F5F9', borderDash: [4, 4], drawBorder: false } },
+              x: { grid: { display: false } }
+            }
+          }
         });
 
         const sevMap = {};
@@ -1261,7 +1351,7 @@
           sevMap[lbl] = (sevMap[lbl] || 0) + 1;
         });
         const sevLabels = Object.keys(sevMap).sort();
-        const palette = ['#3b82f6', '#f59e0b', '#ef4444', '#10b981', '#8b5cf6'];
+        const palette = ['#3B82F6', '#F59E0B', '#EF4444', '#10B981', '#8B5CF6'];
 
         new Chart(document.getElementById('mgmtRcaSeverityChart'), {
           type: 'doughnut',
@@ -1272,7 +1362,13 @@
               backgroundColor: sevLabels.map((_, i) => palette[i % palette.length])
             }]
           },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, cutout: '65%' }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, padding: 14 } } },
+            cutout: '70%'
+          },
+          plugins: [centerDonutTextPlugin]
         });
 
         const rStatus = ['Open', 'In Progress', 'Closed'];
@@ -1282,15 +1378,79 @@
             labels: rStatus,
             datasets: [{
               data: rStatus.map(st => rca.filter(r => (r.status || 'Open') === st).length),
-              backgroundColor: ['#ef4444', '#f59e0b', '#10b981']
+              backgroundColor: ['#EF4444', '#F59E0B', '#10B981']
             }]
           },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, cutout: '65%' }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, padding: 14 } } },
+            cutout: '70%'
+          },
+          plugins: [centerDonutTextPlugin]
         });
       }, 50);
     }
 
-    // PEMERIKSAAN APAR
+    // ==================== DASHBOARD KARYAWAN ====================
+    function renderKaryawanDashboard(c) {
+      const docReqs = getDocRequests().filter(r => r.requester.toLowerCase() === currentUser.userName.toLowerCase());
+      const apdReqs = getApdRequests().filter(a => a.requester.toLowerCase() === currentUser.userName.toLowerCase());
+      const findings = getFindings().filter(f => f.reporter.toLowerCase() === currentUser.userName.toLowerCase());
+
+      c.innerHTML = `
+        <!-- 3 KARTU KARYAWAN SERAGAM (BERSIH) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500 uppercase">Laporan Temuan Saya</span>
+              <div class="text-3xl font-extrabold text-navy-900 mt-1">${findings.length} Laporan</div>
+              <span class="text-[11px] text-emerald-600 font-medium">${findings.filter(f => f.status === 'Tervalidasi').length} tervalidasi</span>
+            </div>
+            <button onclick="switchMenu('lapor-temuan')" class="px-3 py-2 bg-blue-50 text-navy-900 rounded-lg text-xs font-semibold hover:bg-blue-100">Lapor Baru</button>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500 uppercase">Peminjaman APD</span>
+              <div class="text-3xl font-extrabold text-navy-900 mt-1">${apdReqs.length} Pengajuan</div>
+              <span class="text-[11px] text-emerald-600 font-medium">${apdReqs.filter(a => a.status === 'Disetujui').length} disetujui</span>
+            </div>
+            <button onclick="switchMenu('peminjaman-apd')" class="px-3 py-2 bg-blue-50 text-navy-900 rounded-lg text-xs font-semibold hover:bg-blue-100">Buka Form</button>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500 uppercase">Permintaan Dokumen</span>
+              <div class="text-3xl font-extrabold text-navy-900 mt-1">${docReqs.length} Pengajuan</div>
+              <span class="text-[11px] text-emerald-600 font-medium">${docReqs.filter(d => d.status === 'Disetujui').length} disetujui</span>
+            </div>
+            <button onclick="switchMenu('permintaan-dokumen')" class="px-3 py-2 bg-blue-50 text-navy-900 rounded-lg text-xs font-semibold hover:bg-blue-100">Lihat Status</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-xs">
+          <h3 class="font-bold text-navy-900 mb-1">Aksi Cepat Karyawan</h3>
+          <p class="text-xs text-slate-500 mb-4">Laporkan bahaya K3L, ajukan peminjaman APD, atau akses perpustakaan dokumen SOP</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <button onclick="switchMenu('lapor-temuan')" class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50/30 transition text-left">
+              <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-900 flex items-center justify-center mr-3"><i data-lucide="camera" class="w-5 h-5"></i></div>
+              <div><div class="text-sm font-bold text-navy-900">Lapor Temuan Bahaya</div><div class="text-xs text-slate-500">Unggah foto & usulan perbaikan</div></div>
+            </button>
+            <button onclick="switchMenu('peminjaman-apd')" class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50/30 transition text-left">
+              <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center mr-3"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
+              <div><div class="text-sm font-bold text-navy-900">Form Peminjaman APD</div><div class="text-xs text-slate-500">Alur digital realtime 1-hari</div></div>
+            </button>
+            <button onclick="switchMenu('dokumen-sop')" class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50/30 transition text-left">
+              <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-900 flex items-center justify-center mr-3"><i data-lucide="download" class="w-5 h-5"></i></div>
+              <div><div class="text-sm font-bold text-navy-900">Katalog SOP K3L</div><div class="text-xs text-slate-500">Unduh berkas resmi</div></div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== HALAMAN PEMERIKSAAN APAR ====================
     let searchAparTxt = '', filterAparTgl = '';
     function renderHsseApar(container) {
       const data = getApar().filter(a => {
@@ -1300,7 +1460,7 @@
       });
 
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
           <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
             <div>
               <h3 class="font-bold text-navy-900 text-base">Riwayat Pemeriksaan APAR</h3>
@@ -1330,8 +1490,8 @@
                     <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 border">${a.status}</span></td>
                     <td class="p-3 font-medium text-slate-800">${a.inspector}</td><td class="p-3 text-slate-500 max-w-xs truncate">${a.notes || '-'}</td>
                     <td class="p-3 text-center space-x-2">
-                      <button onclick="editApar('${a.id}')" class="text-blue-600">Edit</button>
-                      <button onclick="deleteApar('${a.id}')" class="text-red-600">Hapus</button>
+                      <button onclick="editApar('${a.id}')" class="text-blue-600 hover:underline">Edit</button>
+                      <button onclick="deleteApar('${a.id}')" class="text-red-600 hover:underline">Hapus</button>
                     </td>
                   </tr>`).join('')}
               </tbody>
@@ -1345,7 +1505,6 @@
       document.getElementById('apar-form').reset();
       document.getElementById('apar-id').value = id || '';
       document.getElementById('apar-date').value = new Date().toISOString().split('T')[0];
-      
       if (id) {
         const a = getApar().find(x => x.id === id);
         if (a) {
@@ -1386,7 +1545,7 @@
       if (confirm("Hapus catatan pemeriksaan APAR ini?")) { setApar(getApar().filter(x => x.id !== id)); renderApp(); showToast("Data terhapus."); }
     }
 
-    // PEMERIKSAAN KENDARAAN
+    // ==================== HALAMAN PEMERIKSAAN KENDARAAN ====================
     let searchKdrTxt = '', filterKdrTgl = '';
     function renderHsseKendaraan(container) {
       const data = getKendaraan().filter(k => {
@@ -1396,9 +1555,12 @@
       });
 
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
           <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-            <div><h3 class="font-bold text-navy-900 text-base">Riwayat Pemeriksaan Kendaraan</h3><p class="text-xs text-slate-500">Pencatatan kelaikan fisik armada operasional PT SEN</p></div>
+            <div>
+              <h3 class="font-bold text-navy-900 text-base">Riwayat Pemeriksaan Kendaraan</h3>
+              <p class="text-xs text-slate-500">Pencatatan kelaikan fisik armada operasional PT SENA</p>
+            </div>
             <button onclick="openKendaraanModal()" class="bg-navy-900 text-white px-4 py-2 rounded-lg text-xs font-semibold">+ Tambah Kendaraan</button>
           </div>
 
@@ -1423,8 +1585,8 @@
                     <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 border">${k.status}</span></td>
                     <td class="p-3 font-medium text-slate-800">${k.inspector}</td><td class="p-3 text-slate-500 max-w-xs truncate">${k.notes || '-'}</td>
                     <td class="p-3 text-center space-x-2">
-                      <button onclick="editKendaraan('${k.id}')" class="text-blue-600">Edit</button>
-                      <button onclick="deleteKendaraan('${k.id}')" class="text-red-600">Hapus</button>
+                      <button onclick="editKendaraan('${k.id}')" class="text-blue-600 hover:underline">Edit</button>
+                      <button onclick="deleteKendaraan('${k.id}')" class="text-red-600 hover:underline">Hapus</button>
                     </td>
                   </tr>`).join('')}
               </tbody>
@@ -1438,7 +1600,6 @@
       document.getElementById('kendaraan-form').reset();
       document.getElementById('kendaraan-id').value = id || '';
       document.getElementById('kendaraan-date').value = new Date().toISOString().split('T')[0];
-      
       if (id) {
         const k = getKendaraan().find(x => x.id === id);
         if (k) {
@@ -1479,13 +1640,13 @@
       if (confirm("Hapus pemeriksaan kendaraan ini?")) { setKendaraan(getKendaraan().filter(x => x.id !== id)); renderApp(); showToast("Data terhapus."); }
     }
 
-    // FORM LAPOR TEMUAN BAHAYA
+    // ==================== FORM PELAPORAN TEMUAN K3L ====================
     function renderKaryawanLaporTemuan(container) {
       const today = new Date().toISOString().split('T')[0];
       const myFindings = getFindings().filter(f => f.reporter.toLowerCase() === currentUser.userName.toLowerCase());
 
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-7">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-7">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100 mb-6">
             <div>
               <h2 class="text-xl font-bold text-slate-900 leading-tight">Formulir Pelaporan Temuan K3L</h2>
@@ -1528,7 +1689,7 @@
           </form>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mt-6">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 mt-6">
           <h3 class="font-bold text-navy-900 mb-1">Riwayat Pelaporan Temuan Anda</h3>
           <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-50 border-b"><tr><th class="p-3">Kode Laporan</th><th class="p-3">Tanggal</th><th class="p-3">Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Status</th><th class="p-3">Catatan HSSE</th></tr></thead>
@@ -1575,14 +1736,14 @@
       renderApp();
     }
 
-    // VALIDASI TEMUAN HSSE
+    // ==================== VALIDASI TEMUAN HSSE ====================
     function renderHsseValidateFindings(container) {
       const findings = getFindings();
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
           <div class="mb-6"><h3 class="font-bold text-navy-900">Validasi & Verifikasi Temuan Lapangan Karyawan</h3><p class="text-xs text-slate-500">Periksa bukti foto, tentukan validitas laporan, atau eskalasi ke tindakan investigasi RCA.</p></div>
           <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-50 border-b"><tr><th class="p-3">Kode</th><th class="p-3">Pelapor</th><th class="p-3">Tanggal & Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Foto</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Aksi HSSE</th></tr></thead>
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">Kode</th><th class="p-3">Pelapor</th><th class="p-3">Tanggal & Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Foto</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Aksi HSSE</th></tr></thead>
             <tbody class="divide-y divide-slate-100">${findings.map(f => `
               <tr>
                 <td class="p-3 font-mono font-semibold">${f.code}</td><td class="p-3"><strong>${f.reporter}</strong><div class="text-[11px] text-slate-400">${f.dept}</div></td>
@@ -1633,12 +1794,12 @@
       openRcaModal(null, f);
     }
 
-    // FORM PEMINJAMAN APD
+    // ==================== FORM PEMINJAMAN APD ====================
     function renderKaryawanApdForm(container) {
       const myRequests = getApdRequests().filter(r => r.requester.toLowerCase() === currentUser.userName.toLowerCase());
 
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-7">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-7">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100 mb-6">
             <div>
               <h2 class="text-xl font-bold text-slate-900 leading-tight">Formulir Peminjaman Alat Pelindung Diri (APD)</h2>
@@ -1725,7 +1886,7 @@
           </form>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mt-6">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 mt-6">
           <h3 class="font-bold text-navy-900 mb-1">Riwayat Status Pengajuan APD Anda</h3>
           <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-50 border-b">
@@ -1767,7 +1928,7 @@
     function renderHsseApdReq(container) {
       const requests = getApdRequests();
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
           <div class="mb-6"><h3 class="font-bold text-navy-900">Verifikasi & Persetujuan Peminjaman APD</h3><p class="text-xs text-slate-500">Permohonan peminjaman APD realtime dari karyawan divisi lain</p></div>
           <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">Kode Pinjam</th><th class="p-3">Pemohon</th><th class="p-3">Item APD Diminta</th><th class="p-3">Durasi</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Keputusan HSSE</th></tr></thead>
@@ -1792,13 +1953,13 @@
       showToast(`Peminjaman APD berhasil ${ok ? 'DISETUJUI' : 'DITOLAK'}.`);
     }
 
-    // MODUL DOKUMEN SOP
+    // ==================== MODUL DOKUMEN SOP ====================
     function renderHsseSop(container) {
       const sops = getSops();
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div><h3 class="font-bold text-navy-900">Database Dokumen SOP K3L (${sops.length} Dokumen)</h3><p class="text-xs text-slate-500">Kelola dan unggah berkas resmi K3L PT SEN</p></div>
+            <div><h3 class="font-bold text-navy-900">Database Dokumen SOP K3L (${sops.length} Dokumen)</h3><p class="text-xs text-slate-500">Kelola dan unggah berkas resmi K3L PT SENA</p></div>
             <button type="button" onclick="openSopModal()" class="inline-flex items-center space-x-2 bg-navy-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-800 transition shadow-sm cursor-pointer z-10">
               <i data-lucide="plus" class="w-4 h-4"></i><span>+ Tambah SOP</span>
             </button>
@@ -1847,9 +2008,9 @@
     function renderKaryawanSop(container) {
       const sops = getSops();
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div><h3 class="font-bold text-navy-900">Katalog Dokumen SOP K3L (${sops.length} Dokumen)</h3><p class="text-xs text-slate-500">Cari dan unduh berkas prosedur keselamatan kerja resmi PT SEN</p></div>
+            <div><h3 class="font-bold text-navy-900">Katalog Dokumen SOP K3L (${sops.length} Dokumen)</h3><p class="text-xs text-slate-500">Cari dan unduh berkas prosedur keselamatan kerja resmi PT SENA</p></div>
           </div>
           <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">No. Dokumen</th><th class="p-3">Judul SOP</th><th class="p-3">Kategori</th><th class="p-3">Revisi</th><th class="p-3">Tanggal</th><th class="p-3 text-center">Akses Unduh</th></tr></thead>
@@ -1867,7 +2028,7 @@
     function renderKaryawanDocReq(container) {
       const myRequests = getDocRequests().filter(r => r.requester.toLowerCase() === currentUser.userName.toLowerCase());
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div><h3 class="font-bold text-navy-900">Permintaan Salinan Dokumen SOP</h3><p class="text-xs text-slate-500">Ajukan permohonan salinan resmi ke Unit HSSE</p></div>
             <button onclick="openRequestDocModal()" class="inline-flex items-center space-x-2 bg-navy-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-800 transition"><i data-lucide="plus" class="w-4 h-4"></i><span>Ajukan Permintaan Dokumen</span></button>
@@ -1888,7 +2049,7 @@
     function renderHsseDocReq(container) {
       const requests = getDocRequests();
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
           <div class="mb-6"><h3 class="font-bold text-navy-900">Persetujuan Permintaan Dokumen SOP</h3><p class="text-xs text-slate-500">Persetujuan salinan resmi SOP untuk keperluan audit dan pekerjaan</p></div>
           <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">Kode</th><th class="p-3">Pemohon</th><th class="p-3">Dokumen Diminta</th><th class="p-3">Keperluan</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Keputusan</th></tr></thead>
@@ -1941,11 +2102,11 @@
       showToast(`Permintaan dokumen berhasil ${ok ? 'DISETUJUI' : 'DITOLAK'}.`);
     }
 
-    // PENGELOLAAN HIRADC
+    // ==================== PENGELOLAAN HIRADC ====================
     function renderHsseManageHiradc(container) {
       const hiradc = getHiradc();
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div><h3 class="font-bold text-navy-900">Manajemen Dokumen HIRADC (${hiradc.length} Aktivitas)</h3><p class="text-xs text-slate-500">Identifikasi bahaya, penilaian risiko K3L, dan hierarki pengendalian perusahaan</p></div>
             <button onclick="openHiradcModal()" class="inline-flex items-center space-x-2 bg-navy-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-800 transition"><i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Aktivitas HIRADC</span></button>
@@ -1954,7 +2115,7 @@
             <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">Kode</th><th class="p-3">Aktivitas Pekerjaan</th><th class="p-3">Potensi Bahaya</th><th class="p-3 text-center">Tingkat Risiko</th><th class="p-3">Pengendalian</th><th class="p-3 text-center">Aksi</th></tr></thead>
             <tbody class="divide-y divide-slate-100">${hiradc.map(h => `
               <tr>
-                <td class="p-3 font-mono font-semibold">${h.code}</td><td class="p-3 font-semibold text-slate-900">${h.activity}</td><td class="p-3 text-slate-600">${h.hazard}</td>
+                <td class="p-3 font-mono font-semibold">${h.code}</td><td class="p-3 font-semibold text-slate-900">${h.activity}</td><td class="p-3">${h.hazard}</td>
                 <td class="p-3 text-center"><span class="px-2.5 py-1 rounded text-[10px] font-bold ${h.level==='Ekstrem'?'bg-red-100 text-red-800':h.level==='Tinggi'?'bg-amber-100 text-amber-800':h.level==='Sedang'?'bg-blue-100 text-blue-800':'bg-emerald-100 text-emerald-800'}">${h.level}</span></td>
                 <td class="p-3 text-slate-600">${h.control || '-'}</td>
                 <td class="p-3 text-center"><button onclick="deleteHiradc('${h.id}')" class="p-1.5 hover:bg-slate-100 rounded text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
@@ -1998,11 +2159,11 @@
       }
     }
 
-    // PENGELOLAAN RCA
+    // ==================== PENGELOLAAN RCA ====================
     function renderHsseManageRca(container) {
       const rcaList = getRca();
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div><h3 class="font-bold text-navy-900">Manajemen Root Cause Analysis (${rcaList.length} Kasus)</h3><p class="text-xs text-slate-500">Kelola investigasi akar penyebab temuan, PIC perbaikan, dan status tindak lanjut</p></div>
             <button onclick="openRcaModal()" class="inline-flex items-center space-x-2 bg-navy-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-800 transition"><i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Data RCA Baru</span></button>
@@ -2015,7 +2176,7 @@
                 <td class="p-3 max-w-xs"><div class="font-semibold text-slate-900 truncate">${r.finding}</div><div class="text-[11px] text-slate-500 truncate">Penyebab: ${r.rootCause}</div></td>
                 <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 border text-slate-700">${/^\d+$/.test(r.severity) ? 'Severity ' + r.severity : r.severity}</span></td>
                 <td class="p-3 text-slate-600 max-w-xs truncate">${r.action || '-'}</td><td class="p-3 font-medium">${r.pic || '-'}</td>
-                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${r.status==='Closed'?'bg-emerald-50 text-emerald-700 border border-emerald-200':r.status==='In Progress'?'bg-amber-50 text-amber-700 border border-amber-200':'bg-rose-50 text-rose-700 border border-rose-200'}">${r.status || 'Open'}</span></td>
+                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${r.status==='Closed'?'bg-emerald-50 text-emerald-700':r.status==='In Progress'?'bg-amber-50 text-amber-700':'bg-rose-50 text-rose-700'}">${r.status || 'Open'}</span></td>
                 <td class="p-3 text-center"><button onclick="editRca('${r.id}')" class="p-1.5 hover:bg-slate-100 rounded text-blue-600 mr-1"><i data-lucide="edit-2" class="w-4 h-4"></i></button><button onclick="deleteRca('${r.id}')" class="p-1.5 hover:bg-slate-100 rounded text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
               </tr>`).join('')}
             </tbody>
@@ -2093,15 +2254,15 @@
       }
     }
 
-    // REKAP LAPORAN EXCEL
+    // ==================== REKAP LAPORAN EXCEL ====================
     function renderRekapLaporan(container) {
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 p-2 shadow-sm flex space-x-2">
+        <div class="bg-white rounded-xl border border-slate-200/90 p-2 shadow-xs flex space-x-2">
           <button onclick="rekapActiveTab='rca'; renderApp();" class="flex-1 py-2.5 px-4 text-xs font-bold rounded-lg transition ${rekapActiveTab === 'rca' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">Tab A: Rekap Temuan RCA</button>
           <button onclick="rekapActiveTab='hiradc'; renderApp();" class="flex-1 py-2.5 px-4 text-xs font-bold rounded-lg transition ${rekapActiveTab === 'hiradc' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">Tab B: Rekap Matriks HIRADC</button>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-xs space-y-4">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-slate-100">
             <div><h4 class="font-bold text-navy-900 text-sm">Rekapitulasi Data (${rekapActiveTab.toUpperCase()})</h4><p class="text-xs text-slate-500">Unduh data resmi ke format spreadsheet Microsoft Excel (.xlsx)</p></div>
             <button onclick="${rekapActiveTab==='rca'?'exportRcaExcel()':'exportHiradcExcel()'}" class="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow-sm"><i data-lucide="download" class="w-4 h-4"></i><span>Download Excel (.xlsx)</span></button>
@@ -2120,7 +2281,7 @@
 
     function exportRcaExcel() {
       const data = getRca();
-      const rows = [["PT SOLUSI ENERGY NUSANTARA"], ["REKAPITULASI ROOT CAUSE ANALYSIS (RCA) - K3L"], [], ["No", "No. Kasus", "Tanggal", "Lokasi", "Pelapor", "PIC", "Temuan", "Severity", "Akar Masalah", "Tindakan Perbaikan", "Status"]];
+      const rows = [["PT SOLUSI ENERGY NUSANTARA"], ["REKAPITULASI DATA ROOT CAUSE ANALYSIS (RCA) - K3L"], [], ["No", "No. Kasus", "Tanggal", "Lokasi", "Pelapor", "PIC", "Temuan", "Severity", "Akar Masalah", "Tindakan Perbaikan", "Status"]];
       data.forEach((r, i) => rows.push([i + 1, r.caseNo, r.date, r.location, r.reporter, r.pic, r.finding, `Severity ${r.severity}`, r.rootCause, r.action, r.status]));
       const ws = XLSX.utils.aoa_to_sheet(rows);
       const wb = XLSX.utils.book_new();
@@ -2140,64 +2301,7 @@
       showToast("File Excel HIRADC berhasil diunduh!");
     }
 
-    // DASHBOARD KARYAWAN LENGKAP
-    function renderKaryawanDashboard(c) {
-      const docReqs = getDocRequests().filter(r => r.requester.toLowerCase() === currentUser.userName.toLowerCase());
-      const apdReqs = getApdRequests().filter(a => a.requester.toLowerCase() === currentUser.userName.toLowerCase());
-      const findings = getFindings().filter(f => f.reporter.toLowerCase() === currentUser.userName.toLowerCase());
-
-      c.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
-            <div>
-              <span class="text-xs font-semibold text-slate-500 uppercase">Laporan Temuan Saya</span>
-              <div class="text-3xl font-extrabold text-navy-900 mt-1">${findings.length} Laporan</div>
-              <span class="text-[11px] text-emerald-600 font-medium">${findings.filter(f => f.status === 'Tervalidasi').length} tervalidasi</span>
-            </div>
-            <button onclick="switchMenu('lapor-temuan')" class="px-3 py-2 bg-blue-50 text-navy-900 rounded-lg text-xs font-semibold hover:bg-blue-100">Lapor Baru</button>
-          </div>
-
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
-            <div>
-              <span class="text-xs font-semibold text-slate-500 uppercase">Peminjaman APD</span>
-              <div class="text-3xl font-extrabold text-navy-900 mt-1">${apdReqs.length} Pengajuan</div>
-              <span class="text-[11px] text-emerald-600 font-medium">${apdReqs.filter(a => a.status === 'Disetujui').length} disetujui</span>
-            </div>
-            <button onclick="switchMenu('peminjaman-apd')" class="px-3 py-2 bg-blue-50 text-navy-900 rounded-lg text-xs font-semibold hover:bg-blue-100">Buka Form</button>
-          </div>
-
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
-            <div>
-              <span class="text-xs font-semibold text-slate-500 uppercase">Permintaan Dokumen</span>
-              <div class="text-3xl font-extrabold text-navy-900 mt-1">${docReqs.length} Pengajuan</div>
-              <span class="text-[11px] text-emerald-600 font-medium">${docReqs.filter(d => d.status === 'Disetujui').length} disetujui</span>
-            </div>
-            <button onclick="switchMenu('permintaan-dokumen')" class="px-3 py-2 bg-blue-50 text-navy-900 rounded-lg text-xs font-semibold hover:bg-blue-100">Lihat Status</button>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-          <h3 class="font-bold text-navy-900 mb-1">Aksi Cepat Karyawan</h3>
-          <p class="text-xs text-slate-500 mb-4">Laporkan bahaya K3L, ajukan peminjaman APD, atau akses perpustakaan dokumen SOP</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <button onclick="switchMenu('lapor-temuan')" class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50/30 transition text-left">
-              <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-900 flex items-center justify-center mr-3"><i data-lucide="camera" class="w-5 h-5"></i></div>
-              <div><div class="text-sm font-bold text-navy-900">Lapor Temuan Bahaya</div><div class="text-xs text-slate-500">Unggah foto & usulan perbaikan</div></div>
-            </button>
-            <button onclick="switchMenu('peminjaman-apd')" class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50/30 transition text-left">
-              <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center mr-3"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
-              <div><div class="text-sm font-bold text-navy-900">Form Peminjaman APD</div><div class="text-xs text-slate-500">Alur digital realtime 1-hari</div></div>
-            </button>
-            <button onclick="switchMenu('dokumen-sop')" class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50/30 transition text-left">
-              <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-900 flex items-center justify-center mr-3"><i data-lucide="download" class="w-5 h-5"></i></div>
-              <div><div class="text-sm font-bold text-navy-900">Katalog SOP K3L</div><div class="text-xs text-slate-500">Unduh berkas resmi</div></div>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    // INISIALISASI SISTEM
+    // INISIALISASI AWAL SISTEM
     window.addEventListener('DOMContentLoaded', () => {
       if (!currentUser) document.getElementById('login-modal').classList.remove('hidden');
       else { document.getElementById('login-modal').classList.add('hidden'); renderApp(); }
