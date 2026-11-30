@@ -835,7 +835,7 @@
       }
 
       if (currentActiveMenu === 'dashboard') {
-        if (currentUser.role === 'manajemen') renderManajemenDashboard(content);
+        if (currentUser.role === 'manajemen') renderHsseDashboard(content);
         else if (currentUser.role === 'hsse') renderHsseDashboard(content);
         else renderKaryawanDashboard(content);
       } else if (currentActiveMenu === 'inspeksi-apar') {
@@ -863,7 +863,7 @@
       lucide.createIcons();
     }
 
-    // DASHBOARD ADMIN UNIT HSSE
+    // DASHBOARD ADMIN UNIT HSSE & MONITORING MANAJEMEN
     function renderHsseDashboard(container) {
       const sops = getSops();
       const findings = getFindings();
@@ -1112,36 +1112,7 @@
 
     // DASHBOARD MANAJEMEN
     function renderManajemenDashboard(container) {
-      const hiradc = getHiradc();
-      const rca = getRca().filter(r => r.isValidated !== false);
-      const aparList = getApar();
-      const kdrList = getKendaraan();
-
-      container.innerHTML = `
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
-            <span class="text-xs text-slate-500 font-semibold uppercase">Total Pemeriksaan APAR</span>
-            <div class="text-3xl font-extrabold text-slate-900 mt-2">${aparList.length}</div>
-            <span class="text-[10px] text-slate-400 mt-1 block">Tercatat di Supabase</span>
-          </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
-            <span class="text-xs text-slate-500 font-semibold uppercase">APAR Tidak Baik</span>
-            <div class="text-3xl font-extrabold text-red-600 mt-2">${aparList.filter(a => (a.condition || a.kondisi) === 'Tidak Baik').length}</div>
-            <span class="text-[10px] text-red-500/80 font-medium mt-1 block">Butuh tindak lanjut</span>
-          </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
-            <span class="text-xs text-slate-500 font-semibold uppercase">Total Pemeriksaan Kendaraan</span>
-            <div class="text-3xl font-extrabold text-slate-900 mt-2">${kdrList.length}</div>
-            <span class="text-[10px] text-slate-400 mt-1 block">Tercatat di Supabase</span>
-          </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
-            <span class="text-xs text-amber-600 font-semibold uppercase">Kendaraan Tidak Baik</span>
-            <div class="text-3xl font-extrabold text-amber-600 mt-2">${kdrList.filter(k => (k.condition || k.kondisi) === 'Tidak Baik').length}</div>
-            <span class="text-[10px] text-amber-600/80 font-medium mt-1 block">Perlu perawatan</span>
-          </div>
-        </div>
-      `;
-      lucide.createIcons();
+      renderHsseDashboard(container);
     }
 
     // DASHBOARD KARYAWAN
