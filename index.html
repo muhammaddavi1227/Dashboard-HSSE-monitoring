@@ -524,6 +524,13 @@
       return [];
     }
 
+    function normalizeRole(rawRole) {
+      const val = String(rawRole || '').trim().toLowerCase();
+      if (val.includes('hsse') || val.includes('admin')) return 'hsse';
+      if (val.includes('manajemen') || val.includes('manager') || val.includes('direksi')) return 'manajemen';
+      return 'karyawan';
+    }
+
     async function syncWithSupabase(shouldRender = true) {
       if (!sbClient) return;
       try {
@@ -694,10 +701,13 @@
     function setKendaraan(d) { localStorage.setItem(STORAGE_KEYS.KENDARAAN, JSON.stringify(d)); }
 
     let currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER)) || null;
+    if (currentUser && currentUser.role) {
+      currentUser.role = normalizeRole(currentUser.role);
+    }
     let currentActiveMenu = 'dashboard';
     let rekapActiveTab = 'rca';
     let biFilterPeriod = 'semua';
-    let isSidebarOpen = true;
+    let isSidebarOpen = window.innerWidth >= 768;
 
     function toggleSidebar() {
       const sidebar = document.getElementById('app-sidebar');
@@ -728,7 +738,7 @@
             .limit(1);
           if (!error && userRows && userRows.length > 0) {
             loggedUser = {
-              role: userRows[0].role,
+              role: normalizeRole(userRows[0].role),
               userName: userRows[0].nama,
               department: userRows[0].department || 'PT Solusi Energy Nusantara',
               avatar: (userRows[0].nama || u).substring(0, 2).toUpperCase()
@@ -904,6 +914,9 @@
         return showToast("Akses ditolak: Menu ini khusus Admin Unit HSSE.");
       }
       currentActiveMenu = menuId;
+      if (window.innerWidth < 768 && isSidebarOpen) {
+        toggleSidebar();
+      }
       renderApp();
       if (sbClient) {
         await syncWithSupabase(true);
@@ -2229,6 +2242,9 @@
 
     // INISIALISASI INSTAN + BACKGROUND SYNC
     window.addEventListener('DOMContentLoaded', () => {
+      if (!isSidebarOpen) {
+        document.getElementById('app-sidebar')?.classList.add('-ml-64');
+      }
       if (!currentUser) {
         document.getElementById('login-modal').classList.remove('hidden');
       } else {
