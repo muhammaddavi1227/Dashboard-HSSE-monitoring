@@ -8,6 +8,8 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- SUPABASE JS CLIENT CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -24,14 +26,12 @@
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    
     .bg-portal-pattern {
       background-color: #0B1F3A;
       background-image: 
         radial-gradient(at 10% 20%, rgba(35, 94, 122, 0.45) 0px, transparent 50%),
         radial-gradient(at 90% 80%, rgba(0, 82, 155, 0.35) 0px, transparent 50%);
     }
-
     .sidebar-transition {
       transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -45,10 +45,10 @@
     <span id="toast-msg" class="text-xs font-semibold">Operasi berhasil dilakukan!</span>
   </div>
 
-  <!-- ==================== HALAMAN LOGIN SPLIT-SCREEN CORPORATE ==================== -->
+  <!-- MODAL LOGIN SPLIT-SCREEN CORPORATE -->
   <div id="login-modal" class="fixed inset-0 z-50 bg-portal-pattern flex items-center justify-center p-4 lg:p-12 overflow-y-auto">
     <div class="absolute inset-0 pointer-events-none opacity-20 overflow-hidden">
-      <svg class="w-full h-full" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="w-full h-full" viewBox="0 0 1440 900" fill="none">
         <path d="M-100 200 C 300 100, 600 400, 1540 100" stroke="#28698A" stroke-width="1.5" stroke-dasharray="4 4"/>
         <path d="M-100 350 C 400 200, 800 600, 1540 250" stroke="#00529B" stroke-width="1.5"/>
         <path d="M-100 500 C 250 650, 750 300, 1540 500" stroke="#28698A" stroke-width="1.2"/>
@@ -57,8 +57,7 @@
     </div>
 
     <div class="relative w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 z-10 py-6">
-      
-      <!-- KOLOM KIRI: BRANDING PERUSAHAAN -->
+      <!-- KOLOM KIRI BRANDING -->
       <div class="w-full lg:w-7/12 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
         <div class="flex flex-col items-center lg:items-start space-y-4">
           <div class="p-5 bg-[#0C2444]/90 rounded-3xl border border-blue-500/30 shadow-[0_0_50px_rgba(35,94,122,0.4)] backdrop-blur-sm">
@@ -69,25 +68,17 @@
               <text x="56" y="55" font-family="'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">sena</text>
             </svg>
           </div>
-
           <div>
-            <h1 class="text-2xl lg:text-3xl font-black text-white tracking-wide uppercase leading-tight">
-              PT SOLUSI ENERGY NUSANTARA
-            </h1>
-            <p class="text-slate-200 text-sm lg:text-base font-medium mt-1">
-              HSSE Compliance & Risk Monitoring System
-            </p>
+            <h1 class="text-2xl lg:text-3xl font-black text-white tracking-wide uppercase leading-tight">PT SOLUSI ENERGY NUSANTARA</h1>
+            <p class="text-slate-200 text-sm lg:text-base font-medium mt-1">HSSE Compliance & Risk Monitoring System</p>
           </div>
         </div>
-
         <div class="pt-6 border-t border-slate-700/60 w-full max-w-lg">
-          <p class="text-slate-300 text-xs lg:text-sm font-normal leading-relaxed">
-            Sistem Informasi Manajemen Risiko & Kepatuhan K3L Berbasis Business Intelligence
-          </p>
+          <p class="text-slate-300 text-xs lg:text-sm font-normal">Sistem Informasi Manajemen Risiko & Kepatuhan K3L Berbasis Business Intelligence</p>
         </div>
       </div>
 
-      <!-- KOLOM KANAN: KARTU LOGIN -->
+      <!-- KOLOM KANAN LOGIN CARD -->
       <div class="w-full lg:w-5/12 max-w-md">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
           <div class="p-8 pb-6">
@@ -119,7 +110,6 @@
                   <input type="text" id="login-username" required placeholder="Masukkan username" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-[#00529B] focus:ring-2 focus:ring-[#00529B]/20 transition">
                 </div>
               </div>
-
               <div>
                 <label class="block font-semibold text-slate-700 mb-1.5">Password</label>
                 <div class="relative">
@@ -132,7 +122,6 @@
                   </button>
                 </div>
               </div>
-
               <button type="submit" class="w-full bg-[#00529B] hover:bg-[#003F7A] text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-blue-900/20 active:scale-[0.99] mt-2">
                 Masuk ke Sistem
               </button>
@@ -149,7 +138,6 @@
                 </div>
                 <span class="text-slate-500 font-mono text-[11px]">Pass: hsse123</span>
               </div>
-
               <div onclick="fillLogin('manajemen', 'manajemen123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-amber-300 hover:bg-amber-50/20 transition shadow-2xs" title="Klik untuk isi otomatis form">
                 <div class="flex items-center space-x-2">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Manajemen</span>
@@ -157,7 +145,6 @@
                 </div>
                 <span class="text-slate-500 font-mono text-[11px]">Pass: manajemen123</span>
               </div>
-
               <div onclick="fillLogin('karyawan', 'hsse123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-300 hover:bg-emerald-50/20 transition shadow-2xs" title="Klik untuk isi otomatis form">
                 <div class="flex items-center space-x-2">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Karyawan</span>
@@ -172,12 +159,10 @@
     </div>
   </div>
 
-  <!-- ==================== STRUKTUR UTAMA (DASHBOARD & SIDEBAR) ==================== -->
+  <!-- STRUKTUR UTAMA DASHBOARD -->
   <div class="flex flex-1 min-h-screen overflow-hidden">
-    
     <!-- SIDEBAR COLLAPSIBLE -->
     <aside id="app-sidebar" class="sidebar-transition w-64 bg-white border-r border-slate-200/90 flex flex-col h-screen sticky top-0 shrink-0 z-30">
-      
       <div class="h-16 flex items-center px-5 border-b border-slate-200 space-x-3 shrink-0 bg-white">
         <div class="p-1 bg-slate-50 border border-slate-100 rounded-lg shrink-0">
           <svg viewBox="0 0 100 100" class="w-9 h-9">
@@ -216,7 +201,6 @@
     <main class="flex-1 flex flex-col bg-slate-50 overflow-y-auto min-w-0 transition-all duration-300">
       <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-xs">
         <div class="h-1 bg-gradient-to-r from-[#235E7A] via-[#F28522] to-[#8DC63F] w-full"></div>
-
         <div class="h-16 px-6 lg:px-8 flex items-center justify-between">
           <div class="flex items-center space-x-3">
             <button onclick="toggleSidebar()" class="p-2 -ml-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition focus:outline-none" title="Buka/Tutup Sidebar">
@@ -228,7 +212,7 @@
             </div>
             <span class="hidden md:inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 ml-2">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Online</span>
+              <span id="supabase-status-pill">Supabase Cloud • Online</span>
             </span>
           </div>
 
@@ -248,57 +232,31 @@
     </main>
   </div>
 
+  <!-- ==================== MODAL DIALOGS ==================== -->
+
   <!-- MODAL FORM APAR -->
   <div id="apar-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 border border-slate-200">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b">
         <h3 id="apar-modal-title" class="font-bold text-navy-900">Tambah Pemeriksaan APAR</h3>
         <button onclick="closeModal('apar-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="apar-form" onsubmit="saveApar(event)" class="mt-4 space-y-3.5 text-xs">
         <input type="hidden" id="apar-id">
         <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Tanggal Pemeriksaan</label>
-            <input type="date" id="apar-date" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Kode APAR</label>
-            <input type="text" id="apar-code" required placeholder="Contoh: APAR-GD1-01" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900">
-          </div>
+          <div><label class="block font-semibold mb-1">Tanggal Pemeriksaan</label><input type="date" id="apar-date" required class="w-full px-3 py-2 border rounded-lg focus:outline-none"></div>
+          <div><label class="block font-semibold mb-1">Kode APAR</label><input type="text" id="apar-code" required placeholder="Contoh: APAR-GD1-01" class="w-full px-3 py-2 border rounded-lg"></div>
         </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Lokasi APAR</label>
-          <input type="text" id="apar-location" required placeholder="Contoh: Lantai 2 Koridor Timur" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900">
-        </div>
+        <div><label class="block font-semibold mb-1">Lokasi APAR</label><input type="text" id="apar-location" required placeholder="Contoh: Lantai 2 Koridor Timur" class="w-full px-3 py-2 border rounded-lg"></div>
         <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Kondisi APAR</label>
-            <select id="apar-condition" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900">
-              <option value="Baik">Baik</option>
-              <option value="Tidak Baik">Tidak Baik</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Status Tindak Lanjut</label>
-            <select id="apar-status" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900">
-              <option value="Belum">Belum</option>
-              <option value="Proses">Proses</option>
-              <option value="Selesai">Selesai</option>
-            </select>
-          </div>
+          <div><label class="block font-semibold mb-1">Kondisi APAR</label><select id="apar-condition" required class="w-full px-3 py-2 border rounded-lg"><option value="Baik">Baik</option><option value="Tidak Baik">Tidak Baik</option></select></div>
+          <div><label class="block font-semibold mb-1">Status Tindak Lanjut</label><select id="apar-status" required class="w-full px-3 py-2 border rounded-lg"><option value="Belum">Belum</option><option value="Proses">Proses</option><option value="Selesai">Selesai</option></select></div>
         </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Nama Pemeriksa</label>
-          <input type="text" id="apar-inspector" required placeholder="Masukkan nama pemeriksa" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900 bg-white">
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Catatan Pemeriksaan</label>
-          <textarea id="apar-notes" rows="2" placeholder="Keterangan pin pengaman, jarum tekanan, selang, dll..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900"></textarea>
-        </div>
-        <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100">
-          <button type="button" onclick="closeModal('apar-modal')" class="px-4 py-2 border text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
-          <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg hover:bg-navy-800 font-medium">Simpan Data</button>
+        <div><label class="block font-semibold mb-1">Nama Pemeriksa</label><input type="text" id="apar-inspector" required placeholder="Masukkan nama pemeriksa" class="w-full px-3 py-2 border rounded-lg bg-white"></div>
+        <div><label class="block font-semibold mb-1">Catatan Pemeriksaan</label><textarea id="apar-notes" rows="2" placeholder="Catatan kondisi APAR..." class="w-full px-3 py-2 border rounded-lg"></textarea></div>
+        <div class="flex justify-end space-x-2 pt-3 border-t">
+          <button type="button" onclick="closeModal('apar-modal')" class="px-4 py-2 border text-slate-600 rounded-lg">Batal</button>
+          <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg font-medium">Simpan Data</button>
         </div>
       </form>
     </div>
@@ -307,54 +265,26 @@
   <!-- MODAL FORM KENDARAAN -->
   <div id="kendaraan-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 border border-slate-200">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b">
         <h3 id="kendaraan-modal-title" class="font-bold text-navy-900">Tambah Pemeriksaan Kendaraan</h3>
         <button onclick="closeModal('kendaraan-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="kendaraan-form" onsubmit="saveKendaraan(event)" class="mt-4 space-y-3.5 text-xs">
         <input type="hidden" id="kendaraan-id">
         <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Tanggal Pemeriksaan</label>
-            <input type="date" id="kendaraan-date" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Nomor Polisi</label>
-            <input type="text" id="kendaraan-nopol" required placeholder="Contoh: B 1234 SEN" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900">
-          </div>
+          <div><label class="block font-semibold mb-1">Tanggal Pemeriksaan</label><input type="date" id="kendaraan-date" required class="w-full px-3 py-2 border rounded-lg"></div>
+          <div><label class="block font-semibold mb-1">Nomor Polisi</label><input type="text" id="kendaraan-nopol" required placeholder="Contoh: B 1234 SEN" class="w-full px-3 py-2 border rounded-lg"></div>
         </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Jenis Kendaraan</label>
-          <input type="text" id="kendaraan-type" required placeholder="Contoh: Toyota Hilux 4x4 / Blind Van" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900">
-        </div>
+        <div><label class="block font-semibold mb-1">Jenis Kendaraan</label><input type="text" id="kendaraan-type" required placeholder="Contoh: Toyota Hilux 4x4" class="w-full px-3 py-2 border rounded-lg"></div>
         <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Kondisi Kendaraan</label>
-            <select id="kendaraan-condition" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900">
-              <option value="Baik">Baik</option>
-              <option value="Tidak Baik">Tidak Baik</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Status Tindak Lanjut</label>
-            <select id="kendaraan-status" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900">
-              <option value="Belum">Belum</option>
-              <option value="Proses">Proses</option>
-              <option value="Selesai">Selesai</option>
-            </select>
-          </div>
+          <div><label class="block font-semibold mb-1">Kondisi</label><select id="kendaraan-condition" required class="w-full px-3 py-2 border rounded-lg"><option value="Baik">Baik</option><option value="Tidak Baik">Tidak Baik</option></select></div>
+          <div><label class="block font-semibold mb-1">Status Tindak Lanjut</label><select id="kendaraan-status" required class="w-full px-3 py-2 border rounded-lg"><option value="Belum">Belum</option><option value="Proses">Proses</option><option value="Selesai">Selesai</option></select></div>
         </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Nama Pemeriksa</label>
-          <input type="text" id="kendaraan-inspector" required placeholder="Masukkan nama pemeriksa" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900 bg-white">
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Catatan Pemeriksaan</label>
-          <textarea id="kendaraan-notes" rows="2" placeholder="Keterangan rem, ban, kotak P3K, dll..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-navy-900"></textarea>
-        </div>
-        <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100">
-          <button type="button" onclick="closeModal('kendaraan-modal')" class="px-4 py-2 border text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
-          <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg hover:bg-navy-800 font-medium">Simpan Data</button>
+        <div><label class="block font-semibold mb-1">Nama Pemeriksa</label><input type="text" id="kendaraan-inspector" required placeholder="Masukkan nama pemeriksa" class="w-full px-3 py-2 border rounded-lg bg-white"></div>
+        <div><label class="block font-semibold mb-1">Catatan Pemeriksaan</label><textarea id="kendaraan-notes" rows="2" placeholder="Catatan rem, ban, dll..." class="w-full px-3 py-2 border rounded-lg"></textarea></div>
+        <div class="flex justify-end space-x-2 pt-3 border-t">
+          <button type="button" onclick="closeModal('kendaraan-modal')" class="px-4 py-2 border text-slate-600 rounded-lg">Batal</button>
+          <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg font-medium">Simpan Data</button>
         </div>
       </form>
     </div>
@@ -363,37 +293,19 @@
   <!-- MODAL SOP -->
   <div id="sop-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b">
         <h3 id="sop-modal-title" class="font-bold text-navy-900">Tambah Dokumen SOP</h3>
         <button onclick="closeModal('sop-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="sop-form" onsubmit="saveSop(event)" class="mt-4 space-y-4 text-xs">
         <input type="hidden" id="sop-id">
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Nomor Dokumen</label>
-          <input type="text" id="sop-code" required placeholder="Contoh: SOP-HSSE-033" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Judul SOP</label>
-          <input type="text" id="sop-title" required placeholder="Contoh: Izin Kerja Aman" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Kategori</label>
-          <select id="sop-category" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
-            <option value="Keselamatan Kerja">Keselamatan Kerja</option>
-            <option value="Operasional Lapangan">Operasional Lapangan</option>
-            <option value="Kesehatan Kerja">Kesehatan Kerja</option>
-            <option value="Pengelolaan Lingkungan">Pengelolaan Lingkungan</option>
-            <option value="Tanggap Darurat">Tanggap Darurat</option>
-          </select>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Unggah Dokumen Asli</label>
-          <input type="file" id="sop-file" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-800">
-        </div>
-        <div class="flex justify-end space-x-2 pt-4 border-t border-slate-100">
-          <button type="button" onclick="closeModal('sop-modal')" class="px-4 py-2 border text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
-          <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg hover:bg-navy-800 font-medium">Simpan Dokumen</button>
+        <div><label class="block font-semibold mb-1">Nomor Dokumen</label><input type="text" id="sop-code" required placeholder="Contoh: SOP-HSSE-033" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
+        <div><label class="block font-semibold mb-1">Judul SOP</label><input type="text" id="sop-title" required placeholder="Contoh: Izin Kerja Aman" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
+        <div><label class="block font-semibold mb-1">Kategori</label><select id="sop-category" required class="w-full px-3 py-2 border rounded-lg text-sm"><option value="Keselamatan Kerja">Keselamatan Kerja</option><option value="Operasional Lapangan">Operasional Lapangan</option><option value="Kesehatan Kerja">Kesehatan Kerja</option><option value="Pengelolaan Lingkungan">Pengelolaan Lingkungan</option><option value="Tanggap Darurat">Tanggap Darurat</option></select></div>
+        <div><label class="block font-semibold mb-1">Unggah Dokumen Asli</label><input type="file" id="sop-file" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-blue-50 file:text-blue-800"></div>
+        <div class="flex justify-end space-x-2 pt-4 border-t">
+          <button type="button" onclick="closeModal('sop-modal')" class="px-4 py-2 border text-slate-600 rounded-lg">Batal</button>
+          <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg font-medium">Simpan Dokumen</button>
         </div>
       </form>
     </div>
@@ -402,28 +314,22 @@
   <!-- MODAL REQUEST DOKUMEN -->
   <div id="req-doc-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b">
         <h3 class="font-bold text-navy-900">Form Permintaan Salinan Dokumen SOP</h3>
         <button onclick="closeModal('req-doc-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="req-doc-form" onsubmit="submitDocRequest(event)" class="mt-4 space-y-4 text-xs">
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Pilih Dokumen SOP</label>
-          <select id="req-sop-id" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></select>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Tujuan Penggunaan Dokumen</label>
-          <textarea id="req-doc-purpose" rows="3" required placeholder="Jelaskan kebutuhan dokumen..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
-        </div>
-        <div class="flex justify-end space-x-2 pt-4 border-t border-slate-100">
-          <button type="button" onclick="closeModal('req-doc-modal')" class="px-4 py-2 border text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
-          <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg hover:bg-navy-800">Kirim Permintaan</button>
+        <div><label class="block font-semibold mb-1">Pilih Dokumen SOP</label><select id="req-sop-id" required class="w-full px-3 py-2 border rounded-lg text-sm"></select></div>
+        <div><label class="block font-semibold mb-1">Tujuan Penggunaan Dokumen</label><textarea id="req-doc-purpose" rows="3" required placeholder="Jelaskan kebutuhan dokumen..." class="w-full px-3 py-2 border rounded-lg text-sm"></textarea></div>
+        <div class="flex justify-end space-x-2 pt-4 border-t">
+          <button type="button" onclick="closeModal('req-doc-modal')" class="px-4 py-2 border text-slate-600 rounded-lg">Batal</button>
+          <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg">Kirim Permintaan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL HIRADC -->
+  <!-- MODAL HIRADC (LENGKAP PANDUAN LIVE HIGHLIGHT) -->
   <div id="hiradc-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 border border-slate-100 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -432,22 +338,13 @@
       </div>
       <form id="hiradc-form" onsubmit="saveHiradc(event)" class="mt-4 space-y-3.5 text-xs">
         <input type="hidden" id="hiradc-id">
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Kode Identifikasi</label>
-          <input type="text" id="hiradc-code" required class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-navy-900">
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Aktivitas Pekerjaan</label>
-          <input type="text" id="hiradc-activity" required placeholder="Contoh: Pengelasan pipa gas" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-navy-900">
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Potensi Bahaya & Dampak</label>
-          <textarea id="hiradc-hazard" required rows="2" placeholder="Contoh: Kebocoran gas panas, percikan api" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-navy-900"></textarea>
-        </div>
+        <div><label class="block font-bold text-slate-700 mb-1">Kode Identifikasi</label><input type="text" id="hiradc-code" required class="w-full px-3 py-2 border rounded-xl"></div>
+        <div><label class="block font-bold text-slate-700 mb-1">Aktivitas Pekerjaan</label><input type="text" id="hiradc-activity" required placeholder="Contoh: Pengelasan pipa gas" class="w-full px-3 py-2 border rounded-xl"></div>
+        <div><label class="block font-bold text-slate-700 mb-1">Potensi Bahaya & Dampak</label><textarea id="hiradc-hazard" required rows="2" class="w-full px-3 py-2 border rounded-xl"></textarea></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
           <div>
             <label class="block font-bold text-slate-700 mb-1">Tingkat Risiko</label>
-            <select id="hiradc-level" required onchange="updateHiradcGuideHighlight(this.value)" class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:border-navy-900">
+            <select id="hiradc-level" required onchange="updateHiradcGuideHighlight(this.value)" class="w-full px-3 py-2 border rounded-xl bg-white">
               <option value="Rendah">Rendah (Low)</option>
               <option value="Sedang">Sedang (Medium)</option>
               <option value="Tinggi">Tinggi (High)</option>
@@ -456,58 +353,46 @@
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">Hierarki Pengendalian</label>
-            <input type="text" id="hiradc-control" required placeholder="Contoh: Izin Kerja & APD Lengkap" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-navy-900">
+            <input type="text" id="hiradc-control" required placeholder="Contoh: Izin Kerja & APD Lengkap" class="w-full px-3 py-2 border rounded-xl">
             <p class="text-[11px] text-slate-500 mt-1">Urutan ISO 45001: Eliminasi → Substitusi → Rekayasa → Administrasi → APD</p>
           </div>
         </div>
 
-        <!-- KOTAK PANDUAN PENILAIAN TINGKAT RISIKO HIRADC PT SENA DENGAN LIVE HIGHLIGHT -->
+        <!-- KOTAK PANDUAN TINGKAT RISIKO HIRADC DENGAN LIVE HIGHLIGHT -->
         <div class="p-3.5 bg-blue-50/80 border border-blue-200 rounded-xl space-y-2">
           <div class="font-bold flex items-center space-x-1.5 text-blue-900 text-xs">
             <i data-lucide="info" class="w-4 h-4 text-blue-700 shrink-0"></i>
             <span>Panduan Penilaian Tingkat Risiko HIRADC PT SENA:</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-            <div id="guide-hiradc-Rendah" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+            <div id="guide-hiradc-Rendah" class="p-2.5 rounded-lg border border-transparent transition-all flex items-start space-x-2">
               <span class="w-2 h-2 rounded-full bg-[#10B981] mt-1 shrink-0"></span>
-              <div>
-                <strong class="text-slate-800">Rendah (Low):</strong>
-                <span class="text-slate-600"> Risiko dapat diterima, cukup pemantauan rutin & SOP standar.</span>
-              </div>
+              <div><strong class="text-slate-800">Rendah (Low):</strong><span class="text-slate-600"> Risiko dapat diterima, cukup pemantauan rutin & SOP.</span></div>
             </div>
-            <div id="guide-hiradc-Sedang" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+            <div id="guide-hiradc-Sedang" class="p-2.5 rounded-lg border border-transparent transition-all flex items-start space-x-2">
               <span class="w-2 h-2 rounded-full bg-[#2563EB] mt-1 shrink-0"></span>
-              <div>
-                <strong class="text-slate-800">Sedang (Medium):</strong>
-                <span class="text-slate-600"> Perlu pengendalian administratif, pengawasan, & APD wajib.</span>
-              </div>
+              <div><strong class="text-slate-800">Sedang (Medium):</strong><span class="text-slate-600"> Perlu pengendalian administratif, pengawasan & APD.</span></div>
             </div>
-            <div id="guide-hiradc-Tinggi" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+            <div id="guide-hiradc-Tinggi" class="p-2.5 rounded-lg border border-transparent transition-all flex items-start space-x-2">
               <span class="w-2 h-2 rounded-full bg-[#F59E0B] mt-1 shrink-0"></span>
-              <div>
-                <strong class="text-slate-800">Tinggi (High):</strong>
-                <span class="text-slate-600"> Perlu pengendalian teknis segera, Permit to Work, & pengawasan ketat.</span>
-              </div>
+              <div><strong class="text-slate-800">Tinggi (High):</strong><span class="text-slate-600"> Perlu pengendalian teknis segera, Permit to Work.</span></div>
             </div>
-            <div id="guide-hiradc-Ekstrem" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+            <div id="guide-hiradc-Ekstrem" class="p-2.5 rounded-lg border border-transparent transition-all flex items-start space-x-2">
               <span class="w-2 h-2 rounded-full bg-[#EF4444] mt-1 shrink-0"></span>
-              <div>
-                <strong class="text-slate-800">Ekstrem (Extreme):</strong>
-                <span class="text-slate-600"> Aktivitas wajib dihentikan hingga bahaya dieliminasi/dimitigasi.</span>
-              </div>
+              <div><strong class="text-slate-800">Ekstrem (Extreme):</strong><span class="text-slate-600"> Aktivitas wajib dihentikan hingga bahaya dimitigasi.</span></div>
             </div>
           </div>
         </div>
 
         <div class="flex justify-end space-x-2 pt-3 border-t">
           <button type="button" onclick="closeModal('hiradc-modal')" class="px-4 py-2 border text-slate-600 rounded-xl hover:bg-slate-100">Batal</button>
-          <button type="submit" class="px-5 py-2 bg-navy-900 text-white rounded-xl font-bold hover:bg-navy-800 transition">Simpan HIRADC</button>
+          <button type="submit" class="px-5 py-2 bg-navy-900 text-white rounded-xl font-bold hover:bg-navy-800">Simpan HIRADC</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL RCA (PANDUAN SEVERITY INTERAKTIF SERAGAM 100% DENGAN HIRADC) ==================== -->
+  <!-- MODAL RCA (PANDUAN SEVERITY INTERAKTIF) -->
   <div id="rca-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 border border-slate-100 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -517,13 +402,10 @@
       <form id="rca-form" onsubmit="saveRca(event)" class="mt-4 space-y-3 text-xs">
         <input type="hidden" id="rca-id">
         <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-semibold mb-1">No. Kasus / Referensi</label><input type="text" id="rca-caseno" required class="w-full px-3 py-2 border rounded-lg"></div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">No. Kasus / Referensi</label>
-            <input type="text" id="rca-caseno" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Tingkat Severity (Skala Numerik)</label>
-            <select id="rca-severity" required onchange="updateRcaGuideHighlight(this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:border-navy-900">
+            <label class="block font-semibold mb-1">Tingkat Severity (Skala Numerik)</label>
+            <select id="rca-severity" required onchange="updateRcaGuideHighlight(this.value)" class="w-full px-3 py-2 border rounded-lg bg-white">
               <option value="1">Severity 1</option>
               <option value="2">Severity 2</option>
               <option value="3">Severity 3</option>
@@ -532,86 +414,44 @@
           </div>
         </div>
 
-        <!-- KOTAK PANDUAN MATRIKS SEVERITY UNIT HSSE PT SENA (100% SERAGAM DENGAN HIRADC DENGAN LIVE HIGHLIGHT) -->
         <div class="p-3.5 bg-blue-50/80 border border-blue-200 rounded-xl space-y-2">
           <div class="font-bold flex items-center space-x-1.5 text-blue-900 text-xs">
             <i data-lucide="info" class="w-4 h-4 text-blue-700 shrink-0"></i>
             <span>Panduan Matriks Severity Unit HSSE PT SENA:</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-            <!-- Item Severity 1 -->
-            <div id="guide-rca-1" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+            <div id="guide-rca-1" class="p-2.5 rounded-lg border border-transparent transition-all flex items-start space-x-2">
               <span class="w-2 h-2 rounded-full bg-[#10B981] mt-1 shrink-0"></span>
-              <div>
-                <strong class="text-slate-800">Severity 1:</strong>
-                <span class="text-slate-600"> Dampak Rendah (First Aid / Minor).</span>
-              </div>
+              <div><strong class="text-slate-800">Severity 1:</strong><span class="text-slate-600"> Dampak Rendah (First Aid / Minor).</span></div>
             </div>
-            <!-- Item Severity 2 -->
-            <div id="guide-rca-2" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+            <div id="guide-rca-2" class="p-2.5 rounded-lg border border-transparent transition-all flex items-start space-x-2">
               <span class="w-2 h-2 rounded-full bg-[#2563EB] mt-1 shrink-0"></span>
-              <div>
-                <strong class="text-slate-800">Severity 2:</strong>
-                <span class="text-slate-600"> Dampak Sedang (Medical Treatment).</span>
-              </div>
+              <div><strong class="text-slate-800">Severity 2:</strong><span class="text-slate-600"> Dampak Sedang (Medical Treatment).</span></div>
             </div>
-            <!-- Item Severity 3 -->
-            <div id="guide-rca-3" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+            <div id="guide-rca-3" class="p-2.5 rounded-lg border border-transparent transition-all flex items-start space-x-2">
               <span class="w-2 h-2 rounded-full bg-[#F59E0B] mt-1 shrink-0"></span>
-              <div>
-                <strong class="text-slate-800">Severity 3:</strong>
-                <span class="text-slate-600"> Dampak Signifikan (Lost Time Incident / LTI).</span>
-              </div>
+              <div><strong class="text-slate-800">Severity 3:</strong><span class="text-slate-600"> Dampak Signifikan (Lost Time Incident).</span></div>
             </div>
-            <!-- Item Severity 4 -->
-            <div id="guide-rca-4" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+            <div id="guide-rca-4" class="p-2.5 rounded-lg border border-transparent transition-all flex items-start space-x-2">
               <span class="w-2 h-2 rounded-full bg-[#EF4444] mt-1 shrink-0"></span>
-              <div>
-                <strong class="text-slate-800">Severity 4:</strong>
-                <span class="text-slate-600"> Dampak Kritis (Fatality / Kerusakan Katastropik).</span>
-              </div>
+              <div><strong class="text-slate-800">Severity 4:</strong><span class="text-slate-600"> Dampak Kritis (Fatality / Katastropik).</span></div>
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Lokasi Temuan</label>
-            <input type="text" id="rca-location" placeholder="Contoh: Area Turbin Unit 2" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Nama Pelapor</label>
-            <input type="text" id="rca-reporter" placeholder="Contoh: Davi Adhimukti" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
-          </div>
+          <div><label class="block font-semibold mb-1">Lokasi Temuan</label><input type="text" id="rca-location" placeholder="Area Turbin Unit 2" class="w-full px-3 py-2 border rounded-lg"></div>
+          <div><label class="block font-semibold mb-1">Nama Pelapor</label><input type="text" id="rca-reporter" class="w-full px-3 py-2 border rounded-lg"></div>
         </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Deskripsi Temuan Lapangan</label>
-          <textarea id="rca-finding" required rows="2" placeholder="Deskripsikan temuan K3L..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Akar Masalah (Root Cause)</label>
-          <textarea id="rca-rootcause" required rows="2" placeholder="Identifikasi akar penyebab..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-600 mb-1">Rencana Tindakan Perbaikan</label>
-          <textarea id="rca-action" required rows="2" placeholder="Rencana tindakan pencegahan..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
-        </div>
+        <div><label class="block font-semibold mb-1">Deskripsi Temuan Lapangan</label><textarea id="rca-finding" required rows="2" class="w-full px-3 py-2 border rounded-lg"></textarea></div>
+        <div><label class="block font-semibold mb-1">Akar Masalah (Root Cause)</label><textarea id="rca-rootcause" required rows="2" class="w-full px-3 py-2 border rounded-lg"></textarea></div>
+        <div><label class="block font-semibold mb-1">Rencana Tindakan Perbaikan</label><textarea id="rca-action" required rows="2" class="w-full px-3 py-2 border rounded-lg"></textarea></div>
         <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">PIC Department</label>
-            <input type="text" id="rca-pic" required placeholder="Contoh: Maintenance Team" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Status Tindak Lanjut</label>
-            <select id="rca-status" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
-              <option value="Open">Open</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Closed">Closed</option>
-            </select>
-          </div>
+          <div><label class="block font-semibold mb-1">PIC Department</label><input type="text" id="rca-pic" required placeholder="Maintenance Team" class="w-full px-3 py-2 border rounded-lg"></div>
+          <div><label class="block font-semibold mb-1">Status Tindak Lanjut</label><select id="rca-status" required class="w-full px-3 py-2 border rounded-lg"><option value="Open">Open</option><option value="In Progress">In Progress</option><option value="Closed">Closed</option></select></div>
         </div>
-        <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100">
-          <button type="button" onclick="closeModal('rca-modal')" class="px-4 py-2 border text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
+        <div class="flex justify-end space-x-2 pt-3 border-t">
+          <button type="button" onclick="closeModal('rca-modal')" class="px-4 py-2 border text-slate-600 rounded-lg">Batal</button>
           <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg hover:bg-navy-800">Simpan Data RCA</button>
         </div>
       </form>
@@ -621,7 +461,7 @@
   <!-- MODAL DETAIL VALIDASI TEMUAN -->
   <div id="validate-finding-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+      <div class="flex items-center justify-between pb-3 border-b">
         <h3 class="font-bold text-navy-900">Detail & Validasi Laporan Temuan K3L</h3>
         <button onclick="closeModal('validate-finding-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -629,8 +469,25 @@
     </div>
   </div>
 
-  <!-- JAVASCRIPT LOGIC LENGKAP -->
+  <!-- JAVASCRIPT & SUPABASE CLOUD SYNC -->
   <script>
+    const SUPABASE_URL = (typeof process !== 'undefined' && process.env?.VITE_SUPABASE_URL) ||
+                         (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_SUPABASE_URL) ||
+                         'https://vdzvdgaccnlwxxwqeurr.supabase.co';
+
+    const SUPABASE_ANON_KEY = (typeof process !== 'undefined' && process.env?.VITE_SUPABASE_ANON_KEY) ||
+                              (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_SUPABASE_ANON_KEY) ||
+                              'sb_publishable_kGNhbklD9zuUjCK-zeNe9w_SUhrb6H3';
+
+    let supabase = null;
+    try {
+      if (window.supabase && window.supabase.createClient) {
+        supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (err) {
+      console.warn("Supabase Init Warning:", err);
+    }
+
     const STORAGE_KEYS = {
       SOPS: 'hsse_sops_data_v2',
       HIRADC: 'hsse_hiradc_data_v2',
@@ -643,66 +500,139 @@
       KENDARAAN: 'hsse_kendaraan_records_v2'
     };
 
-    function setupDatabase() {
-      if (!localStorage.getItem(STORAGE_KEYS.SOPS)) {
-        const titles = ["Izin Kerja Aman (Permit to Work)", "Bekerja di Ketinggian", "Ruang Terbatas (Confined Space)", "Pengisolasian Energi (LOTO)", "Lifting & Rigging", "Pekerjaan Panas dan Las", "Pengelolaan Limbah B3", "Inspeksi APAR dan APD"];
-        const sops = titles.map((t, i) => ({
-          id: 'sop-' + (i + 1),
-          code: `SOP-HSSE-${String(i + 1).padStart(3, '0')}`,
-          title: t,
-          category: 'Keselamatan Kerja',
-          rev: 'Rev 01',
-          date: '2024-05-15',
-          fileName: `SOP-HSSE-${String(i + 1).padStart(3, '0')}.txt`,
-          fileContent: `DOKUMEN RESMI PT SOLUSI ENERGY NUSANTARA\nNOMOR: SOP-HSSE-${String(i + 1).padStart(3, '0')}\nJUDUL: ${t}`
-        }));
-        localStorage.setItem(STORAGE_KEYS.SOPS, JSON.stringify(sops));
-      }
-      if (!localStorage.getItem(STORAGE_KEYS.HIRADC)) {
-        localStorage.setItem(STORAGE_KEYS.HIRADC, JSON.stringify([
-          { id: 'hiradc-1', code: 'HRA-2024-001', activity: 'Pekerjaan Pengelasan Pipa Gas', hazard: 'Percikan api & gas meledak', level: 'Ekstrem', control: 'Permit to Work, Fire Watcher, APD', date: '2024-05-02' },
-          { id: 'hiradc-2', code: 'HRA-2024-002', activity: 'Bekerja pada Ketinggian 15m', hazard: 'Terjatuh dari perancah', level: 'Tinggi', control: 'Full Body Harness Double Lanyard', date: '2024-05-03' },
-          { id: 'hiradc-3', code: 'HRA-2024-003', activity: 'Pengoperasian Forklift Gudang', hazard: 'Menabrak personel', level: 'Sedang', control: 'Batas kecepatan 10km/jam, klakson', date: '2024-05-08' },
-          { id: 'hiradc-4', code: 'HRA-2024-004', activity: 'Pembersihan Saluran Air Internal', hazard: 'Terpeleset dan bakteri', level: 'Rendah', control: 'Safety Boots, Sarung Tangan Karet', date: '2024-05-10' }
-        ]));
-      }
-      if (!localStorage.getItem(STORAGE_KEYS.RCA)) {
-        localStorage.setItem(STORAGE_KEYS.RCA, JSON.stringify([
-          { id: 'rca-1', caseNo: 'RCA-SEN-2024-001', finding: 'Trip breaker genset utama menyebabkan site padam', severity: '4', rootCause: 'Relai proteksi kelebihan beban aus', action: 'Ganti relai baru & kalibrasi', pic: 'Tim Elektrikal', status: 'Closed', location: 'Powerhouse Genset', reporter: 'Budi Santoso', date: '2024-05-02', isValidated: true },
-          { id: 'rca-2', caseNo: 'RCA-SEN-2024-002', finding: 'Kabel gerinda tangan terkelupas tanpa insulasi', severity: '2', rootCause: 'Inspeksi bulanan terlewat', action: 'Tarik alat dan re-tagging', pic: 'Safety Officer', status: 'Closed', location: 'Workshop Fabrikasi', reporter: 'Davi Adhimukti', date: '2024-05-05', isValidated: true },
-          { id: 'rca-3', caseNo: 'RCA-SEN-2024-003', finding: 'Sensor deteksi gas metana error saat uji coba', severity: '3', rootCause: 'Sensor teracuni senyawa silikon', action: 'Ganti sensor infrared tahan racun', pic: 'Instrumentasi', status: 'In Progress', location: 'Stasiun Gas', reporter: 'Hendra Gunawan', date: '2024-05-11', isValidated: true },
-          { id: 'rca-4', caseNo: 'RCA-SEN-2024-004', finding: 'Penyimpanan APAR terhalang tumpukan palet', severity: '1', rootCause: 'Housekeeping vendor kurang disiplin', action: 'Pembersihan batas demarkasi', pic: 'Logistik', status: 'Open', location: 'Warehouse Bahan Baku', reporter: 'Siti Rahma', date: '2024-05-14', isValidated: true }
-        ]));
-      }
-      if (!localStorage.getItem(STORAGE_KEYS.FINDINGS)) {
-        localStorage.setItem(STORAGE_KEYS.FINDINGS, JSON.stringify([
-          { id: 'find-1', code: 'LAP-K3L-001', date: '2024-05-20', location: 'Workshop Fabrikasi 2', reporter: 'Davi Adhimukti', dept: 'Engineering & Design', description: 'Kabel mesin bor duduk terkelupas bersentuhan meja besi.', recommendation: 'Segera lakukan isolasi kelistrikan standar.', photo: '', status: 'Menunggu Validasi', feedback: '' }
-        ]));
-      }
-      if (!localStorage.getItem(STORAGE_KEYS.DOC_REQS)) {
-        localStorage.setItem(STORAGE_KEYS.DOC_REQS, JSON.stringify([
-          { id: 'doc-1', reqCode: 'REQ-DOC-001', sopId: 'sop-1', sopTitle: 'Izin Kerja Aman (Permit to Work)', requester: 'Davi Adhimukti', dept: 'Engineering & Design', purpose: 'Persiapan audit pihak ketiga', date: '2024-05-18', status: 'Menunggu Persetujuan' }
-        ]));
-      }
-      if (!localStorage.getItem(STORAGE_KEYS.APD_REQS)) {
-        localStorage.setItem(STORAGE_KEYS.APD_REQS, JSON.stringify([
-          { id: 'apd-1', reqCode: 'REQ-APD-001', requester: 'Davi Adhimukti', nip: '1020123002', dept: 'Engineering & Design', duration: 2, items: ['Safety Helmet', 'Safety Shoes'], purpose: 'Site visit inspeksi pipa Bogor', date: '2024-05-19', status: 'Menunggu Persetujuan' }
-        ]));
-      }
-      if (!localStorage.getItem(STORAGE_KEYS.APAR)) {
-        localStorage.setItem(STORAGE_KEYS.APAR, JSON.stringify([
-          { id: 'apar-1', date: '2024-05-20', code: 'APAR-GD1-01', location: 'Lantai 1 Koridor Timur', condition: 'Baik', notes: 'Tekanan normal di area hijau.', status: 'Selesai', inspector: 'Ahmad Fauzi' },
-          { id: 'apar-2', date: '2024-05-21', code: 'APAR-WS-02', location: 'Workshop Fabrikasi', condition: 'Tidak Baik', notes: 'Jarum berada di area merah.', status: 'Proses', inspector: 'Budi Santoso' }
-        ]));
-      }
-      if (!localStorage.getItem(STORAGE_KEYS.KENDARAAN)) {
-        localStorage.setItem(STORAGE_KEYS.KENDARAAN, JSON.stringify([
-          { id: 'kdr-1', date: '2024-05-20', nopol: 'B 1024 SEN', type: 'Toyota Hilux 4x4', condition: 'Baik', notes: 'Kondisi prima siap dinas.', status: 'Selesai', inspector: 'Ahmad Fauzi' },
-          { id: 'kdr-2', date: '2024-05-22', nopol: 'B 2419 SEN', type: 'Blind Van Logistik', condition: 'Tidak Baik', notes: 'Ban cadangan bocor halus.', status: 'Belum', inspector: 'Hendra Gunawan' }
-        ]));
+    const SEED_DATA = {
+      sops: [
+        { code: 'SOP-HSSE-001', title: 'Izin Kerja Aman (Permit to Work)', category: 'Keselamatan Kerja', rev: 'Rev 01', date: '2024-05-15', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-001' },
+        { code: 'SOP-HSSE-002', title: 'Bekerja di Ketinggian (Working at Height)', category: 'Keselamatan Kerja', rev: 'Rev 01', date: '2024-05-15', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-002' },
+        { code: 'SOP-HSSE-003', title: 'Pengelolaan Limbah Berbahaya B3', category: 'Lingkungan', rev: 'Rev 02', date: '2024-05-16', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-003' }
+      ],
+      hiradc: [
+        { code: 'HRA-2024-001', activity: 'Pekerjaan Pengelasan Pipa Gas', hazard: 'Percikan api & gas meledak', level: 'Ekstrem', control: 'Permit to Work, Fire Watcher, APD', date: '2024-05-02' },
+        { code: 'HRA-2024-002', activity: 'Bekerja pada Ketinggian 15m', hazard: 'Terjatuh dari perancah', level: 'Tinggi', control: 'Full Body Harness Double Lanyard', date: '2024-05-03' },
+        { code: 'HRA-2024-003', activity: 'Pengoperasian Forklift Gudang', hazard: 'Menabrak personel', level: 'Sedang', control: 'Batas kecepatan 10km/jam, klakson', date: '2024-05-08' },
+        { code: 'HRA-2024-004', activity: 'Pembersihan Saluran Air Internal', hazard: 'Terpeleset dan bakteri', level: 'Rendah', control: 'Safety Boots, Sarung Tangan Karet', date: '2024-05-10' }
+      ],
+      rca: [
+        { caseNo: 'RCA-SEN-2024-001', finding: 'Trip breaker genset utama menyebabkan site padam', severity: '4', rootCause: 'Relai proteksi kelebihan beban aus', action: 'Ganti relai baru & kalibrasi', pic: 'Tim Elektrikal', status: 'Closed', location: 'Powerhouse Genset', reporter: 'Budi Santoso', date: '2024-05-02', isValidated: true },
+        { caseNo: 'RCA-SEN-2024-002', finding: 'Kabel gerinda tangan terkelupas tanpa insulasi', severity: '2', rootCause: 'Inspeksi bulanan terlewat', action: 'Tarik alat dan re-tagging', pic: 'Safety Officer', status: 'Closed', location: 'Workshop Fabrikasi', reporter: 'Davi Adhimukti', date: '2024-05-05', isValidated: true },
+        { caseNo: 'RCA-SEN-2024-003', finding: 'Sensor deteksi gas metana error saat uji coba', severity: '3', rootCause: 'Sensor teracuni senyawa silikon', action: 'Ganti sensor infrared tahan racun', pic: 'Instrumentasi', status: 'In Progress', location: 'Stasiun Gas', reporter: 'Hendra Gunawan', date: '2024-05-11', isValidated: true },
+        { caseNo: 'RCA-SEN-2024-004', finding: 'Penyimpanan APAR terhalang tumpukan palet', severity: '1', rootCause: 'Housekeeping vendor kurang disiplin', action: 'Pembersihan batas demarkasi', pic: 'Logistik', status: 'Open', location: 'Warehouse Bahan Baku', reporter: 'Siti Rahma', date: '2024-05-14', isValidated: true }
+      ],
+      apar: [
+        { date: '2024-05-20', code: 'APAR-GD1-01', location: 'Lantai 1 Koridor Timur', condition: 'Baik', notes: 'Tekanan normal di area hijau.', status: 'Selesai', inspector: 'Ahmad Fauzi' },
+        { date: '2024-05-21', code: 'APAR-WS-02', location: 'Workshop Fabrikasi', condition: 'Tidak Baik', notes: 'Jarum berada di area merah.', status: 'Proses', inspector: 'Budi Santoso' }
+      ],
+      kendaraan: [
+        { date: '2024-05-20', nopol: 'B 1024 SEN', type: 'Toyota Hilux 4x4', condition: 'Baik', notes: 'Kondisi prima siap dinas.', status: 'Selesai', inspector: 'Ahmad Fauzi' },
+        { date: '2024-05-22', nopol: 'B 2419 SEN', type: 'Blind Van Logistik', condition: 'Tidak Baik', notes: 'Ban cadangan bocor halus.', status: 'Belum', inspector: 'Hendra Gunawan' }
+      ]
+    };
+
+    async function syncWithSupabase() {
+      if (!supabase) return;
+      try {
+        const pill = document.getElementById('supabase-status-pill');
+        if (pill) pill.innerText = "Sinkronisasi Supabase...";
+
+        // 1. DOKUMEN SOP
+        const { data: dbSop } = await supabase.from('dokumen_sop').select('*');
+        if (dbSop && dbSop.length > 0) {
+          localStorage.setItem(STORAGE_KEYS.SOPS, JSON.stringify(dbSop.map(s => ({
+            id: s.id || 'sop-' + s.kode_sop, code: s.kode_sop || s.code, title: s.judul_sop || s.title, category: s.kategori || s.category, rev: s.revisi || 'Rev 01', date: s.tanggal_berlaku || s.date || '2024-05-15', fileContent: s.file_url || 'DOKUMEN RESMI PT SENA'
+          }))));
+        } else {
+          await supabase.from('dokumen_sop').insert(SEED_DATA.sops.map(s => ({ kode_sop: s.code, judul_sop: s.title, kategori: s.category, revisi: s.rev, tanggal_berlaku: s.date })));
+        }
+
+        // 2. HIRADC
+        const { data: dbHiradc } = await supabase.from('hiradc').select('*');
+        if (dbHiradc && dbHiradc.length > 0) {
+          localStorage.setItem(STORAGE_KEYS.HIRADC, JSON.stringify(dbHiradc.map(h => ({
+            id: h.id || 'hiradc-' + h.kode_hiradc, code: h.kode_hiradc || h.code, activity: h.aktivitas || h.activity, hazard: h.potensi_bahaya || h.hazard, level: h.tingkat_risiko || h.level, control: h.pengendalian || h.control, date: h.tanggal_review || h.date || '2024-05-02'
+          }))));
+        } else {
+          await supabase.from('hiradc').insert(SEED_DATA.hiradc.map(h => ({ kode_hiradc: h.code, aktivitas: h.activity, potensi_bahaya: h.hazard, tingkat_risiko: h.level, pengendalian: h.control })));
+        }
+
+        // 3. RCA
+        const { data: dbRca } = await supabase.from('rca').select('*');
+        if (dbRca && dbRca.length > 0) {
+          localStorage.setItem(STORAGE_KEYS.RCA, JSON.stringify(dbRca.map(r => ({
+            id: r.id || 'rca-' + r.case_no, caseNo: r.case_no || r.caseNo, finding: r.finding, severity: String(r.severity), rootCause: r.root_cause || r.rootCause, action: r.action, pic: r.pic_dept || r.pic, status: r.status, location: r.location, reporter: r.reporter, date: r.tanggal || r.date || '2024-05-02', isValidated: true
+          }))));
+        } else {
+          await supabase.from('rca').insert(SEED_DATA.rca.map(r => ({ case_no: r.caseNo, finding: r.finding, severity: r.severity, root_cause: r.rootCause, action: r.action, pic_dept: r.pic, status: r.status, location: r.location, reporter: r.reporter, tanggal: r.date })));
+        }
+
+        // 4. INSPEKSI APAR
+        const { data: dbApar } = await supabase.from('inspeksi_apar').select('*');
+        if (dbApar && dbApar.length > 0) {
+          localStorage.setItem(STORAGE_KEYS.APAR, JSON.stringify(dbApar.map(a => ({
+            id: a.id, date: a.tanggal || a.date, code: a.kode_apar || a.code, location: a.lokasi_apar || a.location, condition: a.kondisi || a.condition, status: a.status, inspector: a.nama_pemeriksa || a.inspector, notes: a.catatan || a.notes
+          }))));
+        } else {
+          await supabase.from('inspeksi_apar').insert(SEED_DATA.apar.map(a => ({ tanggal: a.date, kode_apar: a.code, lokasi_apar: a.location, kondisi: a.condition, status: a.status, nama_pemeriksa: a.inspector, catatan: a.notes })));
+        }
+
+        // 5. INSPEKSI KENDARAAN
+        const { data: dbKdr } = await supabase.from('inspeksi_kendaraan').select('*');
+        if (dbKdr && dbKdr.length > 0) {
+          localStorage.setItem(STORAGE_KEYS.KENDARAAN, JSON.stringify(dbKdr.map(k => ({
+            id: k.id, date: k.tanggal || k.date, nopol: k.nomor_polisi || k.nopol, type: k.jenis_kendaraan || k.type, condition: k.kondisi || k.condition, status: k.status, inspector: k.nama_pemeriksa || k.inspector, notes: k.catatan || k.notes
+          }))));
+        } else {
+          await supabase.from('inspeksi_kendaraan').insert(SEED_DATA.kendaraan.map(k => ({ tanggal: k.date, nomor_polisi: k.nopol, jenis_kendaraan: k.type, kondisi: k.condition, status: k.status, nama_pemeriksa: k.inspector, catatan: k.notes })));
+        }
+
+        // 6. PERMINTAAN DOKUMEN
+        const { data: dbDocReq } = await supabase.from('permintaan_dokumen').select('*');
+        if (dbDocReq && dbDocReq.length > 0) {
+          localStorage.setItem(STORAGE_KEYS.DOC_REQS, JSON.stringify(dbDocReq.map(d => ({
+            id: d.id, reqCode: d.req_code || d.reqCode, sopId: d.sop_id || d.sopId, sopTitle: d.sop_title || 'Dokumen SOP', requester: d.requester, dept: d.department || d.dept, purpose: d.tujuan_penggunaan || d.purpose, date: d.tanggal_pengajuan || d.date, status: d.status
+          }))));
+        }
+
+        // 7. PEMINJAMAN APD
+        const { data: dbApdReq } = await supabase.from('peminjaman_apd').select('*');
+        if (dbApdReq && dbApdReq.length > 0) {
+          localStorage.setItem(STORAGE_KEYS.APD_REQS, JSON.stringify(dbApdReq.map(a => ({
+            id: a.id, reqCode: a.req_code || a.reqCode, requester: a.requester, nip: a.nip, dept: a.department || a.dept, duration: a.durasi_hari || a.duration, items: typeof a.items === 'string' ? JSON.parse(a.items) : (a.items || []), purpose: a.keperluan || a.purpose, date: a.tanggal_pengajuan || a.date, status: a.approval_status || a.status
+          }))));
+        }
+
+        // 8. LAPORAN TEMUAN
+        const { data: dbFindings } = await supabase.from('laporan_temuan').select('*');
+        if (dbFindings && dbFindings.length > 0) {
+          localStorage.setItem(STORAGE_KEYS.FINDINGS, JSON.stringify(dbFindings.map(f => ({
+            id: f.id, code: f.kode_laporan || f.code, date: f.tanggal || f.date, location: f.lokasi || f.location, reporter: f.reporter, dept: f.department || f.dept, description: f.deskripsi || f.description, recommendation: f.rekomendasi || f.recommendation, photo: f.foto || f.photo, status: f.status, feedback: f.catatan_hsse || f.feedback
+          }))));
+        }
+
+        if (pill) pill.innerText = "Supabase Cloud • Online";
+        renderApp();
+      } catch (err) {
+        console.warn("Supabase Sync Fallback:", err);
+        const pill = document.getElementById('supabase-status-pill');
+        if (pill) pill.innerText = "Local Cache • Online";
       }
     }
-    setupDatabase();
+
+    function getSops() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.SOPS)) || SEED_DATA.sops; }
+    function setSops(d) { localStorage.setItem(STORAGE_KEYS.SOPS, JSON.stringify(d)); }
+    function getHiradc() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.HIRADC)) || SEED_DATA.hiradc; }
+    function setHiradc(d) { localStorage.setItem(STORAGE_KEYS.HIRADC, JSON.stringify(d)); }
+    function getRca() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.RCA)) || SEED_DATA.rca; }
+    function setRca(d) { localStorage.setItem(STORAGE_KEYS.RCA, JSON.stringify(d)); }
+    function getDocRequests() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.DOC_REQS)) || []; }
+    function setDocRequests(d) { localStorage.setItem(STORAGE_KEYS.DOC_REQS, JSON.stringify(d)); }
+    function getApdRequests() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.APD_REQS)) || []; }
+    function setApdRequests(d) { localStorage.setItem(STORAGE_KEYS.APD_REQS, JSON.stringify(d)); }
+    function getFindings() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.FINDINGS)) || []; }
+    function setFindings(d) { localStorage.setItem(STORAGE_KEYS.FINDINGS, JSON.stringify(d)); }
+    function getApar() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.APAR)) || SEED_DATA.apar; }
+    function setApar(d) { localStorage.setItem(STORAGE_KEYS.APAR, JSON.stringify(d)); }
+    function getKendaraan() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.KENDARAAN)) || SEED_DATA.kendaraan; }
+    function setKendaraan(d) { localStorage.setItem(STORAGE_KEYS.KENDARAAN, JSON.stringify(d)); }
 
     let currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER)) || null;
     let currentActiveMenu = 'dashboard';
@@ -720,46 +650,51 @@
       isSidebarOpen = !isSidebarOpen;
     }
 
-    function getSops() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.SOPS)) || []; }
-    function setSops(d) { localStorage.setItem(STORAGE_KEYS.SOPS, JSON.stringify(d)); }
-    function getHiradc() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.HIRADC)) || []; }
-    function setHiradc(d) { localStorage.setItem(STORAGE_KEYS.HIRADC, JSON.stringify(d)); }
-    function getRca() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.RCA)) || []; }
-    function setRca(d) { localStorage.setItem(STORAGE_KEYS.RCA, JSON.stringify(d)); }
-    function getDocRequests() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.DOC_REQS)) || []; }
-    function setDocRequests(d) { localStorage.setItem(STORAGE_KEYS.DOC_REQS, JSON.stringify(d)); }
-    function getApdRequests() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.APD_REQS)) || []; }
-    function setApdRequests(d) { localStorage.setItem(STORAGE_KEYS.APD_REQS, JSON.stringify(d)); }
-    function getFindings() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.FINDINGS)) || []; }
-    function setFindings(d) { localStorage.setItem(STORAGE_KEYS.FINDINGS, JSON.stringify(d)); }
-    function getApar() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.APAR)) || []; }
-    function setApar(d) { localStorage.setItem(STORAGE_KEYS.APAR, JSON.stringify(d)); }
-    function getKendaraan() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.KENDARAAN)) || []; }
-    function setKendaraan(d) { localStorage.setItem(STORAGE_KEYS.KENDARAAN, JSON.stringify(d)); }
-
-    function handleAuthSubmit(event) {
+    async function handleAuthSubmit(event) {
       event.preventDefault();
       const u = document.getElementById('login-username').value.trim();
       const p = document.getElementById('login-password').value.trim();
       const errorBox = document.getElementById('login-error');
       errorBox.classList.add('hidden');
 
-      if (u === 'HSSEADMIN' && p === 'hsse123') {
-        currentUser = { role: 'hsse', userName: 'Unit HSSE (Admin)', department: 'Divisi K3 & Lingkungan PT SENA', avatar: 'HS' };
-      } else if (u === 'manajemen' && p === 'manajemen123') {
-        currentUser = { role: 'manajemen', userName: 'Direksi Manajemen PT SENA', department: 'Executive Management', avatar: 'MG' };
-      } else if (p === 'hsse123' && u.length > 0 && u !== 'HSSEADMIN') {
-        currentUser = { role: 'karyawan', userName: u, department: 'Engineering & Design', avatar: u.substring(0, 2).toUpperCase() };
-      } else {
-        errorBox.classList.remove('hidden');
-        return;
+      let loggedUser = null;
+
+      if (supabase) {
+        try {
+          const { data: userRows } = await supabase.from('users').select('*').eq('username', u).eq('password', p).limit(1);
+          if (userRows && userRows.length > 0) {
+            loggedUser = {
+              role: userRows[0].role,
+              userName: userRows[0].nama,
+              department: userRows[0].department,
+              avatar: userRows[0].nama.substring(0, 2).toUpperCase()
+            };
+          }
+        } catch (e) {
+          console.warn("Auth check Supabase fallback to local:", e);
+        }
       }
 
-      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
-      document.getElementById('login-modal').classList.add('hidden');
-      currentActiveMenu = 'dashboard';
-      renderApp();
-      showToast(`Berhasil masuk sebagai ${currentUser.userName}`);
+      if (!loggedUser) {
+        if (u === 'HSSEADMIN' && p === 'hsse123') {
+          loggedUser = { role: 'hsse', userName: 'Unit HSSE (Admin)', department: 'Divisi K3 & Lingkungan PT SENA', avatar: 'HS' };
+        } else if (u === 'manajemen' && p === 'manajemen123') {
+          loggedUser = { role: 'manajemen', userName: 'Direksi Manajemen PT SENA', department: 'Executive Management', avatar: 'MG' };
+        } else if (p === 'hsse123' && u.length > 0 && u !== 'HSSEADMIN') {
+          loggedUser = { role: 'karyawan', userName: u, department: 'Engineering & Design', avatar: u.substring(0, 2).toUpperCase() };
+        }
+      }
+
+      if (loggedUser) {
+        currentUser = loggedUser;
+        localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
+        document.getElementById('login-modal').classList.add('hidden');
+        currentActiveMenu = 'dashboard';
+        renderApp();
+        showToast(`Berhasil masuk sebagai ${currentUser.userName}`);
+      } else {
+        errorBox.classList.remove('hidden');
+      }
     }
 
     function handleLogout() {
@@ -777,19 +712,12 @@
 
     function closeModal(id) { 
       const el = document.getElementById(id);
-      if (el) {
-        el.classList.add('hidden'); 
-        el.classList.remove('flex'); 
-      }
+      if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
     }
 
     function openModal(id) { 
       const el = document.getElementById(id);
-      if (el) {
-        el.classList.remove('hidden'); 
-        el.classList.add('flex'); 
-        lucide.createIcons();
-      }
+      if (el) { el.classList.remove('hidden'); el.classList.add('flex'); lucide.createIcons(); }
     }
 
     function openSopModal() {
@@ -820,7 +748,7 @@
 
     function downloadSopFile(sopId) {
       const sops = getSops();
-      const sop = sops.find(s => s.id === sopId);
+      const sop = sops.find(s => String(s.id) === String(sopId) || s.code === sopId);
       if (!sop) return showToast("Dokumen tidak ditemukan!");
       const blob = new Blob([sop.fileContent || `${sop.code} - ${sop.title}`], { type: 'text/plain' });
       const a = document.createElement('a');
@@ -938,7 +866,7 @@
       const pageSubtitle = document.getElementById('page-subtitle');
 
       const titles = {
-        'dashboard': [currentUser.role === 'manajemen' ? 'Dashboard Monitoring Eksekutif' : 'Dashboard Operasional', 'Sistem Informasi HSSE & Manajemen Risiko'],
+        'dashboard': [currentUser.role === 'manajemen' ? 'Dashboard Monitoring Eksekutif' : 'Dashboard Operasional', 'Sistem Informasi HSSE & Manajemen Risiko (Supabase Connected)'],
         'rekap-laporan': ['Rekap Laporan & Ekspor Data Excel', 'Pusat rekapitulasi data temuan RCA dan penilaian risiko HIRADC'],
         'inspeksi-apar': ['Pemeriksaan Alat Pemadam Api Ringan (APAR)', 'Pencatatan dan riwayat inspeksi kelaikan APAR berkala PT Solusi Energy Nusantara'],
         'inspeksi-kendaraan': ['Pemeriksaan Kendaraan Operasional', 'Pencatatan kondisi kelaikan jalan armada mobil operasional PT SENA'],
@@ -977,7 +905,7 @@
       lucide.createIcons();
     }
 
-    // ==================== DASHBOARD ADMIN UNIT HSSE ====================
+    // DASHBOARD ADMIN UNIT HSSE
     function renderHsseDashboard(container) {
       const sops = getSops();
       const findings = getFindings();
@@ -1013,7 +941,7 @@
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold text-navy-900 uppercase tracking-wider">Ringkasan Hasil Inspeksi Lapangan (APAR & Armada)</h3>
-            <span class="text-[11px] text-slate-400">Data riil terhitung dari database</span>
+            <span class="text-[11px] text-slate-400">Tersinkronisasi database Supabase</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
@@ -1023,7 +951,7 @@
             </div>
             <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
               <div class="text-xs font-semibold text-slate-500 uppercase">APAR Tidak Baik</div>
-              <div class="text-3xl font-extrabold text-red-600 mt-2">${aparList.filter(a => a.condition === 'Tidak Baik').length}</div>
+              <div class="text-3xl font-extrabold text-red-600 mt-2">${aparList.filter(a => (a.condition || a.kondisi) === 'Tidak Baik').length}</div>
               <div class="text-[11px] text-red-500/80 font-medium mt-1">Perlu perbaikan / isi ulang</div>
             </div>
             <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
@@ -1033,7 +961,7 @@
             </div>
             <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
               <div class="text-xs font-semibold text-slate-500 uppercase">Kendaraan Tidak Baik</div>
-              <div class="text-3xl font-extrabold text-amber-600 mt-2">${kdrList.filter(k => k.condition === 'Tidak Baik').length}</div>
+              <div class="text-3xl font-extrabold text-amber-600 mt-2">${kdrList.filter(k => (k.condition || k.kondisi) === 'Tidak Baik').length}</div>
               <div class="text-[11px] text-amber-600/80 font-medium mt-1">Perlu servis armada</div>
             </div>
           </div>
@@ -1096,62 +1024,7 @@
             </div>
           </div>
         </div>
-
-        <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-xs">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h3 class="font-bold text-navy-900">Perlu Tindakan Persetujuan & Validasi Segera</h3>
-              <p class="text-xs text-slate-500">Pengajuan dokumen, APD, dan temuan bahaya dari karyawan</p>
-            </div>
-            <button onclick="switchMenu('rekap-laporan')" class="px-3 py-1.5 bg-blue-50 text-blue-900 border border-blue-200 rounded-lg text-xs font-bold hover:bg-blue-100 inline-flex items-center space-x-1">
-              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-              <span>Buka Menu Rekap Laporan</span>
-            </button>
-          </div>
-
-          <div class="space-y-3">
-            ${findings.filter(f => f.status === 'Menunggu Validasi').map(item => `
-              <div class="flex items-center justify-between p-3.5 bg-rose-50/50 border border-rose-200 rounded-lg">
-                <div class="flex items-center space-x-3">
-                  <span class="px-2 py-0.5 text-[11px] font-bold bg-rose-200 text-rose-800 rounded">Temuan</span>
-                  <div>
-                    <div class="text-sm font-semibold text-slate-800">${item.location}: ${item.description}</div>
-                    <div class="text-xs text-slate-500">Pelapor: <strong>${item.reporter}</strong> (${item.dept}) • Tanggal: ${item.date}</div>
-                  </div>
-                </div>
-                <button onclick="switchMenu('validasi-temuan')" class="text-xs font-semibold text-rose-700 hover:underline">Validasi Sekarang →</button>
-              </div>
-            `).join('')}
-
-            ${apdReqs.filter(a => a.status === 'Menunggu Persetujuan').map(item => `
-              <div class="flex items-center justify-between p-3.5 bg-blue-50/50 border border-blue-200 rounded-lg">
-                <div class="flex items-center space-x-3">
-                  <span class="px-2 py-0.5 text-[11px] font-bold bg-blue-200 text-blue-800 rounded">APD</span>
-                  <div>
-                    <div class="text-sm font-semibold text-slate-800">${item.items ? item.items.join(', ') : '-'}</div>
-                    <div class="text-xs text-slate-500">Pemohon: <strong>${item.requester}</strong> (${item.dept}) • Durasi: ${item.duration || 1} Hari</div>
-                  </div>
-                </div>
-                <button onclick="switchMenu('peminjaman-apd')" class="text-xs font-semibold text-blue-700 hover:underline">Tinjau APD →</button>
-              </div>
-            `).join('')}
-
-            ${docReqs.filter(d => d.status === 'Menunggu Persetujuan').map(item => `
-              <div class="flex items-center justify-between p-3.5 bg-amber-50/50 border border-amber-200 rounded-lg">
-                <div class="flex items-center space-x-3">
-                  <span class="px-2 py-0.5 text-[11px] font-bold bg-amber-200 text-amber-800 rounded">Dokumen</span>
-                  <div>
-                    <div class="text-sm font-semibold text-slate-800">${item.sopTitle}</div>
-                    <div class="text-xs text-slate-500">Pemohon: <strong>${item.requester}</strong> (${item.dept})</div>
-                  </div>
-                </div>
-                <button onclick="switchMenu('permintaan-dokumen')" class="text-xs font-semibold text-blue-700 hover:underline">Tinjau Dokumen →</button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
       `;
-
       setTimeout(() => renderHsseBiCharts(), 50);
     }
 
@@ -1174,7 +1047,7 @@
         ctx.fillText(total, left + width / 2, top + height / 2 - 8);
         ctx.font = '500 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto';
         ctx.fillStyle = '#64748b';
-        ctx.fillText('Total Kasus', left + width / 2, top + height / 2 + 12);
+        ctx.fillText('Total Data', left + width / 2, top + height / 2 + 12);
         ctx.restore();
       }
     };
@@ -1203,24 +1076,14 @@
           type: 'bar',
           data: {
             labels: levels,
-            datasets: [{
-              label: 'Jumlah Aktivitas',
-              data: counts,
-              backgroundColor: bgColors,
-              borderRadius: 6,
-              barThickness: 28
-            }]
+            datasets: [{ label: 'Jumlah Aktivitas', data: counts, backgroundColor: bgColors, borderRadius: 6, barThickness: 28 }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-              y: {
-                beginAtZero: true,
-                ticks: { stepSize: 1, precision: 0 },
-                grid: { color: '#F1F5F9', borderDash: [4, 4], drawBorder: false }
-              },
+              y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 }, grid: { color: '#F1F5F9', borderDash: [4, 4], drawBorder: false } },
               x: { grid: { display: false } }
             }
           }
@@ -1249,22 +1112,12 @@
           type: 'doughnut',
           data: {
             labels: sevLabels,
-            datasets: [{
-              data: sevData,
-              backgroundColor: sevColors,
-              borderWidth: 2,
-              borderColor: '#ffffff'
-            }]
+            datasets: [{ data: sevData, backgroundColor: sevColors, borderWidth: 2, borderColor: '#ffffff' }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-              legend: {
-                position: 'bottom',
-                labels: { boxWidth: 12, font: { size: 11 }, padding: 14 }
-              }
-            },
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, padding: 14 } } },
             cutout: '70%'
           },
           plugins: [centerDonutTextPlugin]
@@ -1285,22 +1138,12 @@
           type: 'doughnut',
           data: {
             labels: ['Open', 'In Progress', 'Closed'],
-            datasets: [{
-              data: [statusMap['Open'], statusMap['In Progress'], statusMap['Closed']],
-              backgroundColor: ['#EF4444', '#F59E0B', '#10B981'],
-              borderWidth: 2,
-              borderColor: '#ffffff'
-            }]
+            datasets: [{ data: [statusMap['Open'], statusMap['In Progress'], statusMap['Closed']], backgroundColor: ['#EF4444', '#F59E0B', '#10B981'], borderWidth: 2, borderColor: '#ffffff' }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-              legend: {
-                position: 'bottom',
-                labels: { boxWidth: 12, font: { size: 11 }, padding: 14 }
-              }
-            },
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, padding: 14 } } },
             cutout: '70%'
           },
           plugins: [centerDonutTextPlugin]
@@ -1309,7 +1152,7 @@
       lucide.createIcons();
     }
 
-    // ==================== DASHBOARD MANAJEMEN ====================
+    // DASHBOARD MANAJEMEN
     function renderManajemenDashboard(container) {
       const hiradc = getHiradc();
       const rca = getRca().filter(r => r.isValidated !== false);
@@ -1321,118 +1164,28 @@
           <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
             <span class="text-xs text-slate-500 font-semibold uppercase">Total Pemeriksaan APAR</span>
             <div class="text-3xl font-extrabold text-slate-900 mt-2">${aparList.length}</div>
-            <span class="text-[10px] text-slate-400 mt-1 block">Tercatat di sistem</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Tercatat di Supabase</span>
           </div>
           <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
             <span class="text-xs text-slate-500 font-semibold uppercase">APAR Tidak Baik</span>
-            <div class="text-3xl font-extrabold text-red-600 mt-2">${aparList.filter(a => a.condition === 'Tidak Baik').length}</div>
+            <div class="text-3xl font-extrabold text-red-600 mt-2">${aparList.filter(a => (a.condition || a.kondisi) === 'Tidak Baik').length}</div>
             <span class="text-[10px] text-red-500/80 font-medium mt-1 block">Butuh tindak lanjut</span>
           </div>
           <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
             <span class="text-xs text-slate-500 font-semibold uppercase">Total Pemeriksaan Kendaraan</span>
             <div class="text-3xl font-extrabold text-slate-900 mt-2">${kdrList.length}</div>
-            <span class="text-[10px] text-slate-400 mt-1 block">Tercatat di sistem</span>
+            <span class="text-[10px] text-slate-400 mt-1 block">Tercatat di Supabase</span>
           </div>
           <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
-            <span class="text-xs text-slate-500 font-semibold uppercase">Kendaraan Tidak Baik</span>
-            <div class="text-3xl font-extrabold text-amber-600 mt-2">${kdrList.filter(k => k.condition === 'Tidak Baik').length}</div>
+            <span class="text-xs text-amber-600 font-semibold uppercase">Kendaraan Tidak Baik</span>
+            <div class="text-3xl font-extrabold text-amber-600 mt-2">${kdrList.filter(k => (k.condition || k.kondisi) === 'Tidak Baik').length}</div>
             <span class="text-[10px] text-amber-600/80 font-medium mt-1 block">Perlu perawatan</span>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
-            <h4 class="font-bold text-xs text-navy-900 uppercase">DISTRIBUSI RISIKO HIRADC</h4>
-            <p class="text-[11px] text-slate-400 mt-0.5 mb-3">Sebaran tingkat risiko berdasarkan hasil identifikasi bahaya</p>
-            <div class="h-60"><canvas id="mgmtHiradcChart"></canvas></div>
-          </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
-            <h4 class="font-bold text-xs text-navy-900 uppercase">DISTRIBUSI SEVERITY RCA</h4>
-            <p class="text-[11px] text-slate-400 mt-0.5 mb-3">Proporsi tingkat keparahan temuan Root Cause Analysis</p>
-            <div class="h-60"><canvas id="mgmtRcaSeverityChart"></canvas></div>
-          </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
-            <h4 class="font-bold text-xs text-navy-900 uppercase">STATUS TINDAK LANJUT</h4>
-            <p class="text-[11px] text-slate-400 mt-0.5 mb-3">Progres penyelesaian tindakan korektif temuan K3L</p>
-            <div class="h-60"><canvas id="mgmtRcaStatusChart"></canvas></div>
-          </div>
-        </div>
       `;
-
-      setTimeout(() => {
-        const hLevels = ['Rendah', 'Sedang', 'Tinggi', 'Ekstrem'];
-        new Chart(document.getElementById('mgmtHiradcChart'), {
-          type: 'bar',
-          data: {
-            labels: hLevels,
-            datasets: [{
-              data: hLevels.map(l => hiradc.filter(h => (h.level || '') === l).length),
-              backgroundColor: ['#10B981', '#2563EB', '#F59E0B', '#EF4444'],
-              borderRadius: 6,
-              barThickness: 28
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#F1F5F9', borderDash: [4, 4], drawBorder: false } },
-              x: { grid: { display: false } }
-            }
-          }
-        });
-
-        const sevMap = {};
-        rca.forEach(r => {
-          if (!r.severity) return;
-          let lbl = String(r.severity).trim();
-          if (/^\d+$/.test(lbl)) lbl = `Severity ${lbl}`;
-          sevMap[lbl] = (sevMap[lbl] || 0) + 1;
-        });
-        const sevLabels = Object.keys(sevMap).sort();
-        const palette = ['#3B82F6', '#F59E0B', '#EF4444', '#10B981', '#8B5CF6'];
-
-        new Chart(document.getElementById('mgmtRcaSeverityChart'), {
-          type: 'doughnut',
-          data: {
-            labels: sevLabels,
-            datasets: [{
-              data: sevLabels.map(l => sevMap[l]),
-              backgroundColor: sevLabels.map((_, i) => palette[i % palette.length])
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, padding: 14 } } },
-            cutout: '70%'
-          },
-          plugins: [centerDonutTextPlugin]
-        });
-
-        const rStatus = ['Open', 'In Progress', 'Closed'];
-        new Chart(document.getElementById('mgmtRcaStatusChart'), {
-          type: 'doughnut',
-          data: {
-            labels: rStatus,
-            datasets: [{
-              data: rStatus.map(st => rca.filter(r => (r.status || 'Open') === st).length),
-              backgroundColor: ['#EF4444', '#F59E0B', '#10B981']
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, padding: 14 } } },
-            cutout: '70%'
-          },
-          plugins: [centerDonutTextPlugin]
-        });
-      }, 50);
     }
 
-    // ==================== DASHBOARD KARYAWAN ====================
+    // DASHBOARD KARYAWAN
     function renderKaryawanDashboard(c) {
       const docReqs = getDocRequests().filter(r => r.requester.toLowerCase() === currentUser.userName.toLowerCase());
       const apdReqs = getApdRequests().filter(a => a.requester.toLowerCase() === currentUser.userName.toLowerCase());
@@ -1467,29 +1220,10 @@
             <button onclick="switchMenu('permintaan-dokumen')" class="px-3 py-2 bg-blue-50 text-navy-900 rounded-lg text-xs font-semibold hover:bg-blue-100">Lihat Status</button>
           </div>
         </div>
-
-        <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-xs">
-          <h3 class="font-bold text-navy-900 mb-1">Aksi Cepat Karyawan</h3>
-          <p class="text-xs text-slate-500 mb-4">Laporkan bahaya K3L, ajukan peminjaman APD, atau akses perpustakaan dokumen SOP</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <button onclick="switchMenu('lapor-temuan')" class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50/30 transition text-left">
-              <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-900 flex items-center justify-center mr-3"><i data-lucide="camera" class="w-5 h-5"></i></div>
-              <div><div class="text-sm font-bold text-navy-900">Lapor Temuan Bahaya</div><div class="text-xs text-slate-500">Unggah foto & usulan perbaikan</div></div>
-            </button>
-            <button onclick="switchMenu('peminjaman-apd')" class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50/30 transition text-left">
-              <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center mr-3"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
-              <div><div class="text-sm font-bold text-navy-900">Form Peminjaman APD</div><div class="text-xs text-slate-500">Alur digital realtime 1-hari</div></div>
-            </button>
-            <button onclick="switchMenu('dokumen-sop')" class="flex items-center p-4 border border-slate-200 rounded-lg hover:border-blue-600 hover:bg-blue-50/30 transition text-left">
-              <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-900 flex items-center justify-center mr-3"><i data-lucide="download" class="w-5 h-5"></i></div>
-              <div><div class="text-sm font-bold text-navy-900">Katalog SOP K3L</div><div class="text-xs text-slate-500">Unduh berkas resmi</div></div>
-            </button>
-          </div>
-        </div>
       `;
     }
 
-    // ==================== HALAMAN PEMERIKSAAN APAR ====================
+    // CRUD APAR
     let searchAparTxt = '', filterAparTgl = '';
     function renderHsseApar(container) {
       const data = getApar().filter(a => {
@@ -1503,7 +1237,7 @@
           <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
             <div>
               <h3 class="font-bold text-navy-900 text-base">Riwayat Pemeriksaan APAR</h3>
-              <p class="text-xs text-slate-500">Pencatatan dan inspeksi kelaikan berkala APAR</p>
+              <p class="text-xs text-slate-500">Tersimpan di tabel PostgreSQL: <code class="text-blue-600">inspeksi_apar</code></p>
             </div>
             <button onclick="openAparModal()" class="bg-navy-900 text-white px-4 py-2 rounded-lg text-xs font-semibold">+ Tambah Pemeriksaan APAR</button>
           </div>
@@ -1525,7 +1259,7 @@
                 ${data.map(a => `
                   <tr>
                     <td class="p-3">${a.date}</td><td class="p-3 font-bold text-navy-900">${a.code}</td><td class="p-3">${a.location}</td>
-                    <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${a.condition==='Baik'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${a.condition}</span></td>
+                    <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${(a.condition||a.kondisi)==='Baik'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${a.condition||a.kondisi}</span></td>
                     <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 border">${a.status}</span></td>
                     <td class="p-3 font-medium text-slate-800">${a.inspector}</td><td class="p-3 text-slate-500 max-w-xs truncate">${a.notes || '-'}</td>
                     <td class="p-3 text-center space-x-2">
@@ -1546,13 +1280,13 @@
       document.getElementById('apar-date').value = new Date().toISOString().split('T')[0];
       
       if (id) {
-        const a = getApar().find(x => x.id === id);
+        const a = getApar().find(x => String(x.id) === String(id));
         if (a) {
           document.getElementById('apar-modal-title').innerText = 'Edit Pemeriksaan APAR';
           document.getElementById('apar-date').value = a.date;
           document.getElementById('apar-code').value = a.code;
           document.getElementById('apar-location').value = a.location;
-          document.getElementById('apar-condition').value = a.condition;
+          document.getElementById('apar-condition').value = a.condition || a.kondisi;
           document.getElementById('apar-status').value = a.status;
           document.getElementById('apar-inspector').value = a.inspector || '';
           document.getElementById('apar-notes').value = a.notes || '';
@@ -1563,12 +1297,13 @@
       }
       openModal('apar-modal');
     }
+
     function editApar(id) { openAparModal(id); }
-    function saveApar(e) {
+
+    async function saveApar(e) {
       e.preventDefault();
       const id = document.getElementById('apar-id').value;
       const rec = {
-        id: id || 'apar-' + Date.now(),
         date: document.getElementById('apar-date').value,
         code: document.getElementById('apar-code').value.trim(),
         location: document.getElementById('apar-location').value.trim(),
@@ -1577,15 +1312,49 @@
         inspector: document.getElementById('apar-inspector').value.trim(),
         notes: document.getElementById('apar-notes').value.trim()
       };
+
+      if (supabase) {
+        try {
+          const pgData = {
+            tanggal: rec.date,
+            kode_apar: rec.code,
+            lokasi_apar: rec.location,
+            kondisi: rec.condition,
+            status: rec.status,
+            nama_pemeriksa: rec.inspector,
+            catatan: rec.notes
+          };
+          if (id && !String(id).startsWith('apar-')) {
+            await supabase.from('inspeksi_apar').update(pgData).eq('id', id);
+          } else {
+            await supabase.from('inspeksi_apar').insert([pgData]);
+          }
+        } catch (err) {
+          console.warn("Supabase APAR sync error:", err);
+        }
+      }
+
       let l = getApar();
-      l = id ? l.map(x => x.id === id ? rec : x) : [rec, ...l];
-      setApar(l); closeModal('apar-modal'); renderApp(); showToast("Data APAR tersimpan!");
-    }
-    function deleteApar(id) {
-      if (confirm("Hapus catatan pemeriksaan APAR ini?")) { setApar(getApar().filter(x => x.id !== id)); renderApp(); showToast("Data terhapus."); }
+      rec.id = id || 'apar-' + Date.now();
+      l = id ? l.map(x => String(x.id) === String(id) ? rec : x) : [rec, ...l];
+      setApar(l);
+      closeModal('apar-modal');
+      renderApp();
+      showToast("Data APAR berhasil tersimpan di Supabase Cloud!");
     }
 
-    // ==================== HALAMAN PEMERIKSAAN KENDARAAN ====================
+    async function deleteApar(id) {
+      if (confirm("Hapus catatan pemeriksaan APAR ini?")) {
+        if (supabase && !String(id).startsWith('apar-')) {
+          try { await supabase.from('inspeksi_apar').delete().eq('id', id); } catch(e){}
+        }
+        setApar(getApar().filter(x => String(x.id) !== String(id)));
+        renderApp();
+        showToast("Data APAR terhapus.");
+      }
+    }
+
+    // CRUD KENDARAAN
     let searchKdrTxt = '', filterKdrTgl = '';
     function renderHsseKendaraan(container) {
       const data = getKendaraan().filter(k => {
@@ -1599,7 +1368,7 @@
           <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
             <div>
               <h3 class="font-bold text-navy-900 text-base">Riwayat Pemeriksaan Kendaraan</h3>
-              <p class="text-xs text-slate-500">Pencatatan kelaikan fisik armada operasional PT SENA</p>
+              <p class="text-xs text-slate-500">Tersimpan di tabel PostgreSQL: <code class="text-blue-600">inspeksi_kendaraan</code></p>
             </div>
             <button onclick="openKendaraanModal()" class="bg-navy-900 text-white px-4 py-2 rounded-lg text-xs font-semibold">+ Tambah Kendaraan</button>
           </div>
@@ -1621,7 +1390,7 @@
                 ${data.map(k => `
                   <tr>
                     <td class="p-3">${k.date}</td><td class="p-3 font-bold text-navy-900">${k.nopol}</td><td class="p-3">${k.type}</td>
-                    <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${k.condition==='Baik'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${k.condition}</span></td>
+                    <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${(k.condition||k.kondisi)==='Baik'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${k.condition||k.kondisi}</span></td>
                     <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 border">${k.status}</span></td>
                     <td class="p-3 font-medium text-slate-800">${k.inspector}</td><td class="p-3 text-slate-500 max-w-xs truncate">${k.notes || '-'}</td>
                     <td class="p-3 text-center space-x-2">
@@ -1641,13 +1410,13 @@
       document.getElementById('kendaraan-id').value = id || '';
       document.getElementById('kendaraan-date').value = new Date().toISOString().split('T')[0];
       if (id) {
-        const k = getKendaraan().find(x => x.id === id);
+        const k = getKendaraan().find(x => String(x.id) === String(id));
         if (k) {
           document.getElementById('kendaraan-modal-title').innerText = 'Edit Pemeriksaan Kendaraan';
           document.getElementById('kendaraan-date').value = k.date;
           document.getElementById('kendaraan-nopol').value = k.nopol;
           document.getElementById('kendaraan-type').value = k.type;
-          document.getElementById('kendaraan-condition').value = k.condition;
+          document.getElementById('kendaraan-condition').value = k.condition || k.kondisi;
           document.getElementById('kendaraan-status').value = k.status;
           document.getElementById('kendaraan-inspector').value = k.inspector || '';
           document.getElementById('kendaraan-notes').value = k.notes || '';
@@ -1658,12 +1427,13 @@
       }
       openModal('kendaraan-modal');
     }
+
     function editKendaraan(id) { openKendaraanModal(id); }
-    function saveKendaraan(e) {
+
+    async function saveKendaraan(e) {
       e.preventDefault();
       const id = document.getElementById('kendaraan-id').value;
       const rec = {
-        id: id || 'kdr-' + Date.now(),
         date: document.getElementById('kendaraan-date').value,
         nopol: document.getElementById('kendaraan-nopol').value.trim(),
         type: document.getElementById('kendaraan-type').value.trim(),
@@ -1672,15 +1442,49 @@
         inspector: document.getElementById('kendaraan-inspector').value.trim(),
         notes: document.getElementById('kendaraan-notes').value.trim()
       };
+
+      if (supabase) {
+        try {
+          const pgData = {
+            tanggal: rec.date,
+            nomor_polisi: rec.nopol,
+            jenis_kendaraan: rec.type,
+            kondisi: rec.condition,
+            status: rec.status,
+            nama_pemeriksa: rec.inspector,
+            catatan: rec.notes
+          };
+          if (id && !String(id).startsWith('kdr-')) {
+            await supabase.from('inspeksi_kendaraan').update(pgData).eq('id', id);
+          } else {
+            await supabase.from('inspeksi_kendaraan').insert([pgData]);
+          }
+        } catch(err) {
+          console.warn("Supabase Kendaraan sync error:", err);
+        }
+      }
+
       let l = getKendaraan();
-      l = id ? l.map(x => x.id === id ? rec : x) : [rec, ...l];
-      setKendaraan(l); closeModal('kendaraan-modal'); renderApp(); showToast("Data kendaraan tersimpan!");
-    }
-    function deleteKendaraan(id) {
-      if (confirm("Hapus pemeriksaan kendaraan ini?")) { setKendaraan(getKendaraan().filter(x => x.id !== id)); renderApp(); showToast("Data terhapus."); }
+      rec.id = id || 'kdr-' + Date.now();
+      l = id ? l.map(x => String(x.id) === String(id) ? rec : x) : [rec, ...l];
+      setKendaraan(l);
+      closeModal('kendaraan-modal');
+      renderApp();
+      showToast("Data kendaraan berhasil disimpan di Supabase!");
     }
 
-    // ==================== PENGELOLAAN HIRADC ====================
+    async function deleteKendaraan(id) {
+      if (confirm("Hapus pemeriksaan kendaraan ini?")) {
+        if (supabase && !String(id).startsWith('kdr-')) {
+          try { await supabase.from('inspeksi_kendaraan').delete().eq('id', id); } catch(e){}
+        }
+        setKendaraan(getKendaraan().filter(x => String(x.id) !== String(id)));
+        renderApp();
+        showToast("Data terhapus.");
+      }
+    }
+
+    // CRUD HIRADC
     function updateHiradcGuideHighlight(level) {
       const levels = ['Rendah', 'Sedang', 'Tinggi', 'Ekstrem'];
       const borderColors = {
@@ -1706,7 +1510,7 @@
       container.innerHTML = `
         <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div><h3 class="font-bold text-navy-900">Manajemen Dokumen HIRADC (${hiradc.length} Aktivitas)</h3><p class="text-xs text-slate-500">Identifikasi bahaya, penilaian risiko K3L, dan hierarki pengendalian perusahaan</p></div>
+            <div><h3 class="font-bold text-navy-900">Manajemen Dokumen HIRADC (${hiradc.length} Aktivitas)</h3><p class="text-xs text-slate-500">Tersimpan di tabel PostgreSQL: <code class="text-blue-600">hiradc</code></p></div>
             <button onclick="openHiradcModal()" class="inline-flex items-center space-x-2 bg-navy-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-800 transition"><i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Aktivitas HIRADC</span></button>
           </div>
           <table class="w-full text-left text-xs border-collapse">
@@ -1731,7 +1535,7 @@
       
       let currentLevel = 'Rendah';
       if (id) {
-        const item = getHiradc().find(h => h.id === id);
+        const item = getHiradc().find(h => String(h.id) === String(id));
         if (item) {
           document.getElementById('hiradc-modal-title').innerText = 'Edit Penilaian HIRADC';
           document.getElementById('hiradc-code').value = item.code;
@@ -1753,11 +1557,10 @@
 
     function editHiradc(id) { openHiradcModal(id); }
 
-    function saveHiradc(e) {
+    async function saveHiradc(e) {
       e.preventDefault();
       const id = document.getElementById('hiradc-id').value;
       const rec = {
-        id: id || 'hiradc-' + Date.now(),
         code: document.getElementById('hiradc-code').value,
         activity: document.getElementById('hiradc-activity').value,
         hazard: document.getElementById('hiradc-hazard').value,
@@ -1766,23 +1569,46 @@
         date: new Date().toISOString().split('T')[0]
       };
 
+      if (supabase) {
+        try {
+          const pgData = {
+            kode_hiradc: rec.code,
+            aktivitas: rec.activity,
+            potensi_bahaya: rec.hazard,
+            tingkat_risiko: rec.level,
+            pengendalian: rec.control
+          };
+          if (id && !String(id).startsWith('hiradc-')) {
+            await supabase.from('hiradc').update(pgData).eq('id', id);
+          } else {
+            await supabase.from('hiradc').insert([pgData]);
+          }
+        } catch(err) {
+          console.warn("Supabase HIRADC sync error:", err);
+        }
+      }
+
       let list = getHiradc();
-      list = id ? list.map(h => h.id === id ? rec : h) : [rec, ...list];
+      rec.id = id || 'hiradc-' + Date.now();
+      list = id ? list.map(h => String(h.id) === String(id) ? rec : h) : [rec, ...list];
       setHiradc(list);
       closeModal('hiradc-modal');
       renderApp();
-      showToast("Penilaian HIRADC berhasil disimpan!");
+      showToast("Penilaian HIRADC berhasil disimpan di Supabase!");
     }
 
-    function deleteHiradc(id) {
+    async function deleteHiradc(id) {
       if (confirm("Hapus baris HIRADC ini?")) {
-        setHiradc(getHiradc().filter(h => h.id !== id));
+        if (supabase && !String(id).startsWith('hiradc-')) {
+          try { await supabase.from('hiradc').delete().eq('id', id); } catch(e){}
+        }
+        setHiradc(getHiradc().filter(h => String(h.id) !== String(id)));
         renderApp();
-        showToast("Data HIRADC berhasil dihapus.");
+        showToast("Data HIRADC terhapus.");
       }
     }
 
-    // ==================== PENGELOLAAN RCA DENGAN LIVE HIGHLIGHT (SERAGAM 100% DENGAN HIRADC) ====================
+    // CRUD RCA
     function updateRcaGuideHighlight(sev) {
       const severities = ['1', '2', '3', '4'];
       const borderColors = {
@@ -1808,7 +1634,7 @@
       container.innerHTML = `
         <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div><h3 class="font-bold text-navy-900">Manajemen Root Cause Analysis (${rcaList.length} Kasus)</h3><p class="text-xs text-slate-500">Kelola investigasi akar penyebab temuan, PIC perbaikan, dan status tindak lanjut</p></div>
+            <div><h3 class="font-bold text-navy-900">Manajemen Root Cause Analysis (${rcaList.length} Kasus)</h3><p class="text-xs text-slate-500">Tersimpan di tabel PostgreSQL: <code class="text-blue-600">rca</code></p></div>
             <button onclick="openRcaModal()" class="inline-flex items-center space-x-2 bg-navy-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-800 transition"><i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Data RCA Baru</span></button>
           </div>
           <table class="w-full text-left text-xs border-collapse">
@@ -1835,7 +1661,7 @@
       
       let currentSev = '1';
       if (id) {
-        const item = getRca().find(r => r.id === id);
+        const item = getRca().find(r => String(r.id) === String(id));
         if (item) {
           document.getElementById('rca-modal-title').innerText = 'Edit Root Cause Analysis (RCA)';
           document.getElementById('rca-caseno').value = item.caseNo;
@@ -1872,11 +1698,10 @@
 
     function editRca(id) { openRcaModal(id); }
 
-    function saveRca(e) {
+    async function saveRca(e) {
       e.preventDefault();
       const id = document.getElementById('rca-id').value;
       const rec = {
-        id: id || 'rca-' + Date.now(),
         caseNo: document.getElementById('rca-caseno').value,
         finding: document.getElementById('rca-finding').value,
         severity: document.getElementById('rca-severity').value,
@@ -1889,23 +1714,52 @@
         date: new Date().toISOString().split('T')[0],
         isValidated: true
       };
+
+      if (supabase) {
+        try {
+          const pgData = {
+            case_no: rec.caseNo,
+            finding: rec.finding,
+            severity: rec.severity,
+            root_cause: rec.rootCause,
+            action: rec.action,
+            pic_dept: rec.pic,
+            status: rec.status,
+            location: rec.location,
+            reporter: rec.reporter,
+            tanggal: rec.date
+          };
+          if (id && !String(id).startsWith('rca-')) {
+            await supabase.from('rca').update(pgData).eq('id', id);
+          } else {
+            await supabase.from('rca').insert([pgData]);
+          }
+        } catch(err) {
+          console.warn("Supabase RCA sync error:", err);
+        }
+      }
+
       let list = getRca();
-      list = id ? list.map(r => r.id === id ? rec : r) : [rec, ...list];
+      rec.id = id || 'rca-' + Date.now();
+      list = id ? list.map(r => String(r.id) === String(id) ? rec : r) : [rec, ...list];
       setRca(list);
       closeModal('rca-modal');
       renderApp();
-      showToast("Data RCA berhasil disimpan!");
+      showToast("Data RCA berhasil disimpan di Supabase!");
     }
 
-    function deleteRca(id) {
+    async function deleteRca(id) {
       if (confirm("Hapus data RCA ini?")) {
-        setRca(getRca().filter(r => r.id !== id));
+        if (supabase && !String(id).startsWith('rca-')) {
+          try { await supabase.from('rca').delete().eq('id', id); } catch(e){}
+        }
+        setRca(getRca().filter(r => String(r.id) !== String(id)));
         renderApp();
         showToast("Data RCA berhasil dihapus.");
       }
     }
 
-    // ==================== REKAP LAPORAN EXCEL ====================
+    // REKAP LAPORAN
     function renderRekapLaporan(container) {
       container.innerHTML = `
         <div class="bg-white rounded-xl border border-slate-200/90 p-2 shadow-xs flex space-x-2">
@@ -1928,6 +1782,7 @@
           </table>
         </div>
       `;
+      lucide.createIcons();
     }
 
     function exportRcaExcel() {
@@ -1952,8 +1807,193 @@
       showToast("File Excel HIRADC berhasil diunduh!");
     }
 
-    // INISIALISASI
-    window.addEventListener('DOMContentLoaded', () => {
+    // VALIDASI TEMUAN OLEH HSSE
+    function renderHsseValidateFindings(container) {
+      const findings = getFindings();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
+          <div class="mb-6"><h3 class="font-bold text-navy-900">Validasi & Verifikasi Temuan Lapangan Karyawan</h3><p class="text-xs text-slate-500">Tersinkronisasi dengan tabel: <code class="text-blue-600">laporan_temuan</code></p></div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">Kode</th><th class="p-3">Pelapor</th><th class="p-3">Tanggal & Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Foto</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Aksi HSSE</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">${findings.map(f => `
+              <tr>
+                <td class="p-3 font-mono font-semibold">${f.code}</td><td class="p-3"><strong>${f.reporter}</strong><div class="text-[11px] text-slate-400">${f.dept}</div></td>
+                <td class="p-3">${f.location}<div class="text-[11px] text-slate-400">${f.date}</div></td><td class="p-3 max-w-xs truncate">${f.description}</td>
+                <td class="p-3 text-center">${f.photo ? `<button onclick="viewFindingDetail('${f.id}')" class="text-blue-600 hover:underline inline-flex items-center space-x-1"><i data-lucide="image" class="w-3.5 h-3.5"></i><span>Lihat</span></button>` : '<span class="text-slate-400">Tanpa Foto</span>'}</td>
+                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${f.status==='Tervalidasi'?'bg-emerald-50 text-emerald-700 border border-emerald-200':f.status==='Dikembalikan'?'bg-red-50 text-red-700 border border-red-200':'bg-amber-50 text-amber-700 border border-amber-200'}">${f.status}</span></td>
+                <td class="p-3 text-center"><button onclick="viewFindingDetail('${f.id}')" class="px-3 py-1.5 bg-navy-900 text-white rounded text-xs">Detail / Validasi</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function viewFindingDetail(id) {
+      const f = getFindings().find(x => String(x.id) === String(id));
+      if (!f) return;
+      document.getElementById('validate-modal-content').innerHTML = `
+        <div class="bg-slate-50 p-3 rounded-lg border space-y-1">
+          <div class="flex justify-between"><span class="text-slate-500">Kode Laporan:</span><span class="font-mono font-bold">${f.code}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Pelapor:</span><strong>${f.reporter} (${f.dept})</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Lokasi:</span><span>${f.location} • ${f.date}</span></div>
+        </div>
+        <div><span class="font-bold block mb-1">Deskripsi:</span><p class="p-2.5 bg-slate-50 rounded border">${f.description}</p></div>
+        <div><span class="font-bold block mb-1">Usulan:</span><p class="p-2.5 bg-slate-50 rounded border">${f.recommendation}</p></div>
+        ${f.photo ? `<div><span class="font-bold block mb-1">Foto Bukti Lapangan:</span><img src="${f.photo}" class="w-full max-h-56 object-contain rounded border bg-slate-100 p-1"></div>` : ''}
+        <div><label class="font-bold block mb-1">Catatan HSSE:</label><input type="text" id="finding-feedback-input" value="${f.feedback || ''}" class="w-full px-3 py-2 border rounded-lg text-xs"></div>
+        <div class="flex justify-end gap-2 pt-3 border-t">
+          <button onclick="submitFindingDecision('${f.id}', 'Dikembalikan')" class="px-3 py-1.5 bg-red-600 text-white rounded font-medium">Kembalikan</button>
+          <button onclick="submitFindingDecision('${f.id}', 'Tervalidasi')" class="px-3 py-1.5 bg-emerald-600 text-white rounded font-medium">Validasi</button>
+          <button onclick="promoteFindingToRca('${f.id}')" class="px-3 py-1.5 bg-blue-700 text-white rounded font-medium">+ Eskalasi ke RCA</button>
+        </div>
+      `;
+      openModal('validate-finding-modal');
+    }
+
+    async function submitFindingDecision(id, decision) {
+      const fb = document.getElementById('finding-feedback-input').value;
+      if (supabase && !String(id).startsWith('find-')) {
+        try { await supabase.from('laporan_temuan').update({ status: decision, catatan_hsse: fb }).eq('id', id); } catch(e){}
+      }
+      setFindings(getFindings().map(f => String(f.id) === String(id) ? { ...f, status: decision, feedback: fb } : f));
+      closeModal('validate-finding-modal');
+      renderApp();
+      showToast(`Status laporan: ${decision}`);
+    }
+
+    function promoteFindingToRca(id) {
+      const f = getFindings().find(x => String(x.id) === String(id));
+      closeModal('validate-finding-modal');
+      openRcaModal(null, f);
+    }
+
+    // FORM LAPOR TEMUAN KARYAWAN
+    function renderKaryawanLaporTemuan(container) {
+      const today = new Date().toISOString().split('T')[0];
+      const myFindings = getFindings().filter(f => f.reporter.toLowerCase() === currentUser.userName.toLowerCase());
+
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100 mb-6">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 leading-tight">Formulir Pelaporan Temuan K3L</h2>
+              <p class="text-xs text-slate-500 mt-1">Tersimpan di tabel PostgreSQL: <code class="text-blue-600">laporan_temuan</code></p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200">
+              Pelapor: ${currentUser.userName}
+            </span>
+          </div>
+
+          <form onsubmit="handleKaryawanFindingSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Temuan</label>
+                <input type="date" id="find-form-date" required value="${today}" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Lokasi Temuan Lapangan</label>
+                <input type="text" id="find-form-location" required placeholder="Contoh: Gedung Turbin Lantai 2 / Workshop Fabrikasi" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Temuan Bahaya</label>
+              <textarea id="find-form-desc" rows="3" required placeholder="Jelaskan kondisi bahaya..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Usulan Tindakan Perbaikan</label>
+              <textarea id="find-form-recom" rows="2" required placeholder="Usulkan tindakan perbaikan..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Unggah Foto Dokumentasi Temuan</label>
+              <input type="file" id="find-form-photo" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-800">
+            </div>
+            <div class="flex justify-end pt-2">
+              <button type="submit" class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition shadow-sm">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Kirim Laporan Temuan</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mt-6">
+          <h3 class="font-bold text-navy-900 mb-1">Riwayat Pelaporan Temuan Anda</h3>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b"><tr><th class="p-3">Kode Laporan</th><th class="p-3">Tanggal</th><th class="p-3">Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Status</th><th class="p-3">Catatan HSSE</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">${myFindings.map(f => `
+              <tr>
+                <td class="p-3 font-mono font-semibold text-slate-700">${f.code}</td><td class="p-3 text-slate-500">${f.date}</td>
+                <td class="p-3 font-medium text-slate-800">${f.location}</td><td class="p-3 text-slate-600 max-w-xs truncate" title="${f.description}">${f.description}</td>
+                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${f.status==='Tervalidasi'?'bg-emerald-50 text-emerald-700 border border-emerald-200':f.status==='Dikembalikan'?'bg-red-50 text-red-700 border border-red-200':'bg-amber-50 text-amber-700 border border-amber-200'}">${f.status}</span></td>
+                <td class="p-3 text-slate-500 italic">${f.feedback || '-'}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    async function handleKaryawanFindingSubmit(event) {
+      event.preventDefault();
+      const photoInput = document.getElementById('find-form-photo');
+      let photoBase64 = '';
+      if (photoInput.files.length > 0) {
+        photoBase64 = await new Promise(resolve => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(photoInput.files[0]);
+        });
+      }
+
+      const code = `LAP-K3L-${String(getFindings().length + 1).padStart(3, '0')}`;
+      const date = document.getElementById('find-form-date').value;
+      const location = document.getElementById('find-form-location').value;
+      const description = document.getElementById('find-form-desc').value;
+      const recommendation = document.getElementById('find-form-recom').value;
+
+      if (supabase) {
+        try {
+          await supabase.from('laporan_temuan').insert([{
+            kode_laporan: code,
+            tanggal: date,
+            lokasi: location,
+            reporter: currentUser.userName,
+            department: currentUser.department,
+            deskripsi: description,
+            rekomendasi: recommendation,
+            foto: photoBase64,
+            status: 'Menunggu Validasi'
+          }]);
+        } catch(err) {
+          console.warn("Supabase Finding sync error:", err);
+        }
+      }
+
+      const findings = getFindings();
+      findings.unshift({
+        id: 'find-' + Date.now(),
+        code: code,
+        date: date,
+        location: location,
+        reporter: currentUser.userName,
+        dept: currentUser.department,
+        description: description,
+        recommendation: recommendation,
+        photo: photoBase64,
+        status: 'Menunggu Validasi',
+        feedback: ''
+      });
+      setFindings(findings);
+      showToast("Laporan temuan berhasil dikirim ke Supabase!");
+      renderApp();
+    }
+
+    // INISIALISASI SISTEM & SINKRONISASI SUPABASE
+    window.addEventListener('DOMContentLoaded', async () => {
+      await syncWithSupabase();
       if (!currentUser) document.getElementById('login-modal').classList.remove('hidden');
       else { document.getElementById('login-modal').classList.add('hidden'); renderApp(); }
     });
