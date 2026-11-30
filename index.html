@@ -531,6 +531,16 @@
       return 'karyawan';
     }
 
+    async function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Gagal membaca file foto'));
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function syncWithSupabase(shouldRender = true) {
       if (!sbClient) return;
       try {
@@ -2141,6 +2151,14 @@
 
     async function handleKaryawanFindingSubmit(event) {
       event.preventDefault();
+      const fileInput = document.getElementById('find-form-photo');
+      const selectedFile = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+      if (selectedFile && selectedFile.size > 1500000) {
+        return showToast("Ukuran foto terlalu besar (maksimal 1.5 MB).");
+      }
+
+      const photoDataUrl = selectedFile ? await readFileAsDataUrl(selectedFile) : '';
       const code = `LAP-K3L-${String(getFindings().length + 1).padStart(3, '0')}`;
       const rec = {
         id: 'find-' + Date.now(),
@@ -2151,7 +2169,7 @@
         dept: currentUser.department,
         description: document.getElementById('find-form-desc').value.trim(),
         recommendation: document.getElementById('find-form-recom').value.trim(),
-        photo: '',
+        photo: photoDataUrl,
         status: 'Menunggu Validasi',
         feedback: ''
       };
@@ -2166,6 +2184,7 @@
             lokasi: rec.location,
             deskripsi: rec.description,
             rekomendasi: rec.recommendation,
+            foto: rec.photo || null,
             status: 'Menunggu Validasi'
           }])
           .select();
@@ -2184,6 +2203,10 @@
     function viewFindingDetail(id) {
       const f = getFindings().find(x => String(x.id) === String(id));
       if (!f) return;
+      const photoHtml = f.photo
+        ? `<div class="mt-1"><img src="${f.photo}" alt="Bukti Foto Temuan" class="max-h-60 w-auto rounded-lg border object-contain bg-slate-50"></div>`
+        : `<p class="p-2.5 bg-slate-50 rounded border mt-1 text-slate-400">Tidak ada foto dilampirkan.</p>`;
+
       document.getElementById('validate-modal-content').innerHTML = `
         <div class="bg-slate-50 p-3 rounded-lg border space-y-1">
           <div><strong>Kode:</strong> ${f.code} | <strong>Pelapor:</strong> ${f.reporter} (${f.dept})</div>
@@ -2191,6 +2214,7 @@
         </div>
         <div><strong>Deskripsi:</strong><p class="p-2.5 bg-slate-50 rounded border mt-1">${f.description}</p></div>
         <div><strong>Usulan:</strong><p class="p-2.5 bg-slate-50 rounded border mt-1">${f.recommendation}</p></div>
+        <div><strong>Bukti Foto:</strong>${photoHtml}</div>
         <div><label class="font-bold block mb-1">Catatan HSSE:</label><input type="text" id="finding-feedback-input" value="${f.feedback || ''}" class="w-full px-3 py-2 border rounded-lg text-xs"></div>
         <div class="flex justify-end gap-2 pt-3 border-t">
           <button onclick="submitFindingDecision('${f.id}', 'Dikembalikan')" class="px-3.5 py-1.5 bg-red-600 text-white rounded-xl font-bold">Kembalikan</button>
