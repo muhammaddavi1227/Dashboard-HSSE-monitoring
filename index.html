@@ -25,7 +25,6 @@
     .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
     
-    /* Background Portal Split-Screen */
     .bg-portal-pattern {
       background-color: #0B1F3A;
       background-image: 
@@ -33,7 +32,6 @@
         radial-gradient(at 90% 80%, rgba(0, 82, 155, 0.35) 0px, transparent 50%);
     }
 
-    /* Sidebar Smooth Collapse Transitions */
     .sidebar-transition {
       transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -41,7 +39,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
-  <!-- NOTIFIKASI TOAST -->
+  <!-- TOAST NOTIFIKASI -->
   <div id="toast" class="fixed top-5 right-5 z-50 transform transition-all duration-300 translate-y-[-150%] opacity-0 bg-white border-l-4 border-emerald-600 shadow-xl rounded-xl p-4 flex items-center space-x-3 text-slate-800">
     <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i>
     <span id="toast-msg" class="text-xs font-semibold">Operasi berhasil dilakukan!</span>
@@ -49,7 +47,6 @@
 
   <!-- ==================== HALAMAN LOGIN SPLIT-SCREEN CORPORATE ==================== -->
   <div id="login-modal" class="fixed inset-0 z-50 bg-portal-pattern flex items-center justify-center p-4 lg:p-12 overflow-y-auto">
-    <!-- Garis Gelombang Abstrak Tipis -->
     <div class="absolute inset-0 pointer-events-none opacity-20 overflow-hidden">
       <svg class="w-full h-full" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M-100 200 C 300 100, 600 400, 1540 100" stroke="#28698A" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -61,7 +58,7 @@
 
     <div class="relative w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-16 z-10 py-6">
       
-      <!-- KOLOM KIRI (BRANDING ~50-55%) -->
+      <!-- KOLOM KIRI: BRANDING PERUSAHAAN -->
       <div class="w-full lg:w-7/12 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
         <div class="flex flex-col items-center lg:items-start space-y-4">
           <div class="p-5 bg-[#0C2444]/90 rounded-3xl border border-blue-500/30 shadow-[0_0_50px_rgba(35,94,122,0.4)] backdrop-blur-sm">
@@ -90,7 +87,7 @@
         </div>
       </div>
 
-      <!-- KOLOM KANAN (KARTU LOGIN ~45-50%) -->
+      <!-- KOLOM KANAN: KARTU LOGIN -->
       <div class="w-full lg:w-5/12 max-w-md">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
           <div class="p-8 pb-6">
@@ -142,7 +139,6 @@
             </form>
           </div>
 
-          <!-- PANDUAN KREDENSIAL LOGIN DENGAN AUTO-FILL -->
           <div class="p-6 bg-[#F8FAFC] border-t border-[#E2E8F0]">
             <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2.5">PANDUAN KREDENSIAL LOGIN:</p>
             <div class="space-y-2 text-xs">
@@ -176,13 +172,12 @@
     </div>
   </div>
 
-  <!-- ==================== STRUKTUR APLIKASI UTAMA (DASHBOARD & SIDEBAR) ==================== -->
+  <!-- ==================== STRUKTUR UTAMA (DASHBOARD & SIDEBAR) ==================== -->
   <div class="flex flex-1 min-h-screen overflow-hidden">
     
-    <!-- SIDEBAR COLLAPSIBLE DENGAN TINGGI TERKUNCI (H-SCREEN) & TOMBOL LOGOUT FIXED -->
+    <!-- SIDEBAR COLLAPSIBLE DENGAN TINGGI TERKUNCI -->
     <aside id="app-sidebar" class="sidebar-transition w-64 bg-white border-r border-slate-200/90 flex flex-col h-screen sticky top-0 shrink-0 z-30">
       
-      <!-- Brand Header Sidebar PT SENA -->
       <div class="h-16 flex items-center px-5 border-b border-slate-200 space-x-3 shrink-0 bg-white">
         <div class="p-1 bg-slate-50 border border-slate-100 rounded-lg shrink-0">
           <svg viewBox="0 0 100 100" class="w-9 h-9">
@@ -198,7 +193,6 @@
         </div>
       </div>
 
-      <!-- Badge Peran Aktif -->
       <div class="p-4 mx-3 my-3 bg-slate-50 border border-slate-200 rounded-lg shrink-0">
         <div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold mb-1">Peran Aktif:</div>
         <div id="sidebar-role-label" class="text-sm font-semibold text-navy-900 flex items-center space-x-2">
@@ -206,12 +200,10 @@
         </div>
       </div>
 
-      <!-- Container Navigasi Scrollable Mandiri -->
       <div class="flex-1 overflow-y-auto custom-scrollbar px-3 space-y-1 pb-4">
         <nav id="sidebar-menu" class="space-y-1"></nav>
       </div>
 
-      <!-- Tombol Keluar / Ganti Akun TERKUNCI FIX DI BAWAH (SHRINK-0) -->
       <div class="p-4 border-t border-slate-200 bg-white shrink-0 sticky bottom-0">
         <button onclick="handleLogout()" class="w-full flex items-center justify-center space-x-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg font-medium transition">
           <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -220,16 +212,13 @@
       </div>
     </aside>
 
-    <!-- KONTEN UTAMA DENGAN HAMBURGER TOGGLE -->
+    <!-- KONTEN UTAMA -->
     <main class="flex-1 flex flex-col bg-slate-50 overflow-y-auto min-w-0 transition-all duration-300">
-      
-      <!-- Top Header dengan Tombol Hamburger -->
       <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-xs">
         <div class="h-1 bg-gradient-to-r from-[#235E7A] via-[#F28522] to-[#8DC63F] w-full"></div>
 
         <div class="h-16 px-6 lg:px-8 flex items-center justify-between">
           <div class="flex items-center space-x-3">
-            <!-- Tombol Hamburger Menu (☰) untuk Membuka/Menutup Sidebar -->
             <button onclick="toggleSidebar()" class="p-2 -ml-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition focus:outline-none" title="Buka/Tutup Sidebar">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
@@ -259,7 +248,7 @@
     </main>
   </div>
 
-  <!-- MODAL FORM PEMERIKSAAN APAR -->
+  <!-- MODAL FORM APAR -->
   <div id="apar-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -315,7 +304,7 @@
     </div>
   </div>
 
-  <!-- MODAL FORM PEMERIKSAAN KENDARAAN -->
+  <!-- MODAL FORM KENDARAAN -->
   <div id="kendaraan-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -434,31 +423,31 @@
     </div>
   </div>
 
-  <!-- MODAL HIRADC -->
+  <!-- ==================== MODAL HIRADC (LENGKAP PANDUAN TINGKAT RISIKO & ISO 45001) ==================== -->
   <div id="hiradc-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
+    <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 border border-slate-100 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <h3 id="hiradc-modal-title" class="font-bold text-navy-900">Tambah Penilaian HIRADC</h3>
-        <button onclick="closeModal('hiradc-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <h3 id="hiradc-modal-title" class="font-bold text-navy-900 text-base">Tambah Penilaian HIRADC</h3>
+        <button type="button" onclick="closeModal('hiradc-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <form id="hiradc-form" onsubmit="saveHiradc(event)" class="mt-4 space-y-4 text-xs">
+      <form id="hiradc-form" onsubmit="saveHiradc(event)" class="mt-4 space-y-3.5 text-xs">
         <input type="hidden" id="hiradc-id">
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Kode Identifikasi</label>
-          <input type="text" id="hiradc-code" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+          <label class="block font-bold text-slate-700 mb-1">Kode Identifikasi</label>
+          <input type="text" id="hiradc-code" required class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-navy-900">
         </div>
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Aktivitas Pekerjaan</label>
-          <input type="text" id="hiradc-activity" required placeholder="Contoh: Pengelasan pipa gas" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+          <label class="block font-bold text-slate-700 mb-1">Aktivitas Pekerjaan</label>
+          <input type="text" id="hiradc-activity" required placeholder="Contoh: Pengelasan pipa gas" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-navy-900">
         </div>
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Potensi Bahaya & Dampak</label>
-          <textarea id="hiradc-hazard" required rows="2" placeholder="Contoh: Kebocoran gas panas, percikan api" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+          <label class="block font-bold text-slate-700 mb-1">Potensi Bahaya & Dampak</label>
+          <textarea id="hiradc-hazard" required rows="2" placeholder="Contoh: Kebocoran gas panas, percikan api" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-navy-900"></textarea>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Tingkat Risiko</label>
-            <select id="hiradc-level" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+            <label class="block font-bold text-slate-700 mb-1">Tingkat Risiko</label>
+            <select id="hiradc-level" required onchange="updateHiradcGuideHighlight(this.value)" class="w-full px-3 py-2 border rounded-xl bg-white focus:outline-none focus:border-navy-900">
               <option value="Rendah">Rendah (Low)</option>
               <option value="Sedang">Sedang (Medium)</option>
               <option value="Tinggi">Tinggi (High)</option>
@@ -466,13 +455,58 @@
             </select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Hierarki Pengendalian</label>
-            <input type="text" id="hiradc-control" required placeholder="Contoh: Izin Kerja & APD Lengkap" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+            <label class="block font-bold text-slate-700 mb-1">Hierarki Pengendalian</label>
+            <input type="text" id="hiradc-control" required placeholder="Contoh: Izin Kerja & APD Lengkap" class="w-full px-3 py-2 border rounded-xl focus:outline-none focus:border-navy-900">
+            <!-- Teks Bantuan ISO 45001 Sesuai Gambar -->
+            <p class="text-[11px] text-slate-500 mt-1">Urutan ISO 45001: Eliminasi → Substitusi → Rekayasa → Administrasi → APD</p>
           </div>
         </div>
-        <div class="flex justify-end space-x-2 pt-4 border-t border-slate-100">
-          <button type="button" onclick="closeModal('hiradc-modal')" class="px-4 py-2 border text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
-          <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg hover:bg-navy-800">Simpan HIRADC</button>
+
+        <!-- KOTAK PANDUAN TINGKAT RISIKO HIRADC PT SENA DENGAN LIVE HIGHLIGHT (PERSIS GAMBAR) -->
+        <div class="p-3.5 bg-blue-50/80 border border-blue-200 rounded-xl space-y-2">
+          <div class="font-bold flex items-center space-x-1.5 text-blue-900 text-xs">
+            <i data-lucide="info" class="w-4 h-4 text-blue-700 shrink-0"></i>
+            <span>Panduan Penilaian Tingkat Risiko HIRADC PT SENA:</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            <!-- Item Rendah -->
+            <div id="guide-hiradc-Rendah" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+              <span class="w-2 h-2 rounded-full bg-[#10B981] mt-1 shrink-0"></span>
+              <div>
+                <strong class="text-slate-800">Rendah (Low):</strong>
+                <span class="text-slate-600"> Risiko dapat diterima, cukup pemantauan rutin & SOP standar.</span>
+              </div>
+            </div>
+            <!-- Item Sedang -->
+            <div id="guide-hiradc-Sedang" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+              <span class="w-2 h-2 rounded-full bg-[#2563EB] mt-1 shrink-0"></span>
+              <div>
+                <strong class="text-slate-800">Sedang (Medium):</strong>
+                <span class="text-slate-600"> Perlu pengendalian administratif, pengawasan, & APD wajib.</span>
+              </div>
+            </div>
+            <!-- Item Tinggi -->
+            <div id="guide-hiradc-Tinggi" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+              <span class="w-2 h-2 rounded-full bg-[#F59E0B] mt-1 shrink-0"></span>
+              <div>
+                <strong class="text-slate-800">Tinggi (High):</strong>
+                <span class="text-slate-600"> Perlu pengendalian teknis segera, Permit to Work, & pengawasan ketat.</span>
+              </div>
+            </div>
+            <!-- Item Ekstrem -->
+            <div id="guide-hiradc-Ekstrem" class="p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2">
+              <span class="w-2 h-2 rounded-full bg-[#EF4444] mt-1 shrink-0"></span>
+              <div>
+                <strong class="text-slate-800">Ekstrem (Extreme):</strong>
+                <span class="text-slate-600"> Aktivitas wajib dihentikan hingga bahaya dieliminasi/dimitigasi.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end space-x-2 pt-3 border-t">
+          <button type="button" onclick="closeModal('hiradc-modal')" class="px-4 py-2 border text-slate-600 rounded-xl hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-5 py-2 bg-navy-900 text-white rounded-xl font-bold hover:bg-navy-800 transition">Simpan HIRADC</button>
         </div>
       </form>
     </div>
@@ -503,7 +537,6 @@
           </div>
         </div>
 
-        <!-- Panduan Pengisian Severity RCA -->
         <div class="p-2.5 bg-blue-50 border border-blue-200 rounded-lg text-[11px] text-blue-900 space-y-1">
           <div class="font-bold flex items-center space-x-1">
             <i data-lucide="info" class="w-3.5 h-3.5 text-blue-700"></i>
@@ -653,7 +686,6 @@
     let biFilterPeriod = 'semua';
     let isSidebarOpen = true;
 
-    // FUNGSI TOGGLE SIDEBAR (HAMBURGER ☰)
     function toggleSidebar() {
       const sidebar = document.getElementById('app-sidebar');
       if (isSidebarOpen) {
@@ -719,7 +751,6 @@
       setTimeout(() => toast.classList.add('translate-y-[-150%]', 'opacity-0'), 3000);
     }
 
-    // MODAL HELPERS
     function closeModal(id) { 
       const el = document.getElementById(id);
       if (el) {
@@ -932,7 +963,6 @@
       const kdrList = getKendaraan();
 
       container.innerHTML = `
-        <!-- 4 KARTU OPERASIONAL UMUM (GAYA BERSIH & SERAGAM) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
             <span class="text-xs font-semibold text-slate-500 uppercase">Total SOP K3L</span>
@@ -956,7 +986,6 @@
           </div>
         </div>
 
-        <!-- 4 KARTU RINGKASAN HASIL INSPEKSI LAPANGAN (SERAGAM, HAPUS BORDER WARNA KIRI) -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold text-navy-900 uppercase tracking-wider">Ringkasan Hasil Inspeksi Lapangan (APAR & Armada)</h3>
@@ -986,7 +1015,6 @@
           </div>
         </div>
 
-        <!-- BAGIAN BI DENGAN 3 GRAFIK PROFESIONAL & SUBJUDUL ELEGAN -->
         <div class="space-y-4 pt-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-200">
             <div>
@@ -1003,9 +1031,7 @@
             </div>
           </div>
 
-          <!-- 3 GRAFIK BI DALAM SATU BARIS HORIZONTAL DI DESKTOP -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- GRAFIK A: HIRADC BAR CHART -->
             <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex flex-col justify-between">
               <div class="flex items-center justify-between mb-4">
                 <div>
@@ -1019,7 +1045,6 @@
               </div>
             </div>
 
-            <!-- GRAFIK B: RCA SEVERITY DOUGHNUT CHART -->
             <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex flex-col justify-between">
               <div class="flex items-center justify-between mb-4">
                 <div>
@@ -1033,7 +1058,6 @@
               </div>
             </div>
 
-            <!-- GRAFIK C: STATUS TINDAK LANJUT DOUGHNUT CHART -->
             <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex flex-col justify-between">
               <div class="flex items-center justify-between mb-4">
                 <div>
@@ -1049,7 +1073,6 @@
           </div>
         </div>
 
-        <!-- DAFTAR TINDAKAN PENDING OPERASIONAL -->
         <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-xs">
           <div class="flex items-center justify-between mb-4">
             <div>
@@ -1113,7 +1136,6 @@
       renderHsseBiCharts();
     }
 
-    // PLUGIN CHART.JS: TEKS TOTAL ANGKA DINAMIS DI TENGAH LINGKARAN DONAT
     const centerDonutTextPlugin = {
       id: 'centerDonutText',
       afterDraw(chart) {
@@ -1145,7 +1167,6 @@
       const containerRcaSev = document.getElementById('chart-container-rca-sev');
       const containerRcaStatus = document.getElementById('chart-container-rca-status');
 
-      // 1. HIRADC BAR CHART
       if (filteredHiradc.length === 0) {
         containerHiradc.innerHTML = `<div class="text-xs text-slate-400 font-medium text-center py-8">Belum ada data pada periode yang dipilih.</div>`;
       } else {
@@ -1176,15 +1197,12 @@
                 ticks: { stepSize: 1, precision: 0 },
                 grid: { color: '#F1F5F9', borderDash: [4, 4], drawBorder: false }
               },
-              x: {
-                grid: { display: false }
-              }
+              x: { grid: { display: false } }
             }
           }
         });
       }
 
-      // 2. RCA SEVERITY DOUGHNUT CHART (SLIMMER CUTOUT + TOTAL DI TENGAH)
       if (filteredRca.length === 0) {
         containerRcaSev.innerHTML = `<div class="text-xs text-slate-400 font-medium text-center py-8">Belum ada data pada periode yang dipilih.</div>`;
       } else {
@@ -1229,7 +1247,6 @@
         });
       }
 
-      // 3. STATUS TINDAK LANJUT DOUGHNUT CHART (SLIMMER CUTOUT + TOTAL DI TENGAH)
       if (filteredRca.length === 0) {
         containerRcaStatus.innerHTML = `<div class="text-xs text-slate-400 font-medium text-center py-8">Belum ada data pada periode yang dipilih.</div>`;
       } else {
@@ -1276,7 +1293,6 @@
       const kdrList = getKendaraan();
 
       container.innerHTML = `
-        <!-- 4 KARTU BERSIH SERAGAM (TANPA BORDER WARNA-WARNI KIRI) -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
             <span class="text-xs text-slate-500 font-semibold uppercase">Total Pemeriksaan APAR</span>
@@ -1399,7 +1415,6 @@
       const findings = getFindings().filter(f => f.reporter.toLowerCase() === currentUser.userName.toLowerCase());
 
       c.innerHTML = `
-        <!-- 3 KARTU KARYAWAN SERAGAM (BERSIH) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
             <div>
@@ -1505,6 +1520,7 @@
       document.getElementById('apar-form').reset();
       document.getElementById('apar-id').value = id || '';
       document.getElementById('apar-date').value = new Date().toISOString().split('T')[0];
+      
       if (id) {
         const a = getApar().find(x => x.id === id);
         if (a) {
@@ -1640,320 +1656,7 @@
       if (confirm("Hapus pemeriksaan kendaraan ini?")) { setKendaraan(getKendaraan().filter(x => x.id !== id)); renderApp(); showToast("Data terhapus."); }
     }
 
-    // ==================== FORM PELAPORAN TEMUAN K3L ====================
-    function renderKaryawanLaporTemuan(container) {
-      const today = new Date().toISOString().split('T')[0];
-      const myFindings = getFindings().filter(f => f.reporter.toLowerCase() === currentUser.userName.toLowerCase());
-
-      container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-7">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100 mb-6">
-            <div>
-              <h2 class="text-xl font-bold text-slate-900 leading-tight">Formulir Pelaporan Temuan K3L</h2>
-              <p class="text-xs text-slate-500 mt-1">Laporkan kondisi tidak aman (Unsafe Condition) atau perilaku tidak aman (Unsafe Act).</p>
-            </div>
-            <span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200">
-              Pelapor: ${currentUser.userName}
-            </span>
-          </div>
-
-          <form onsubmit="handleKaryawanFindingSubmit(event)" class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Temuan</label>
-                <input type="date" id="find-form-date" required value="${today}" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Lokasi Temuan Lapangan</label>
-                <input type="text" id="find-form-location" required placeholder="Contoh: Gedung Turbin Lantai 2 / Workshop Fabrikasi" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600">
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Temuan Bahaya</label>
-              <textarea id="find-form-desc" rows="3" required placeholder="Jelaskan secara rinci kondisi atau tindakan tidak aman..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Usulan Tindakan Perbaikan</label>
-              <textarea id="find-form-recom" rows="2" required placeholder="Usulkan tindakan perbaikan..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Unggah Foto Dokumentasi Temuan</label>
-              <input type="file" id="find-form-photo" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-800">
-            </div>
-            <div class="flex justify-end pt-2">
-              <button type="submit" class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition shadow-sm">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                <span>Kirim Laporan Temuan</span>
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 mt-6">
-          <h3 class="font-bold text-navy-900 mb-1">Riwayat Pelaporan Temuan Anda</h3>
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-50 border-b"><tr><th class="p-3">Kode Laporan</th><th class="p-3">Tanggal</th><th class="p-3">Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Status</th><th class="p-3">Catatan HSSE</th></tr></thead>
-            <tbody class="divide-y divide-slate-100">${myFindings.map(f => `
-              <tr>
-                <td class="p-3 font-mono font-semibold text-slate-700">${f.code}</td><td class="p-3 text-slate-500">${f.date}</td>
-                <td class="p-3 font-medium text-slate-800">${f.location}</td><td class="p-3 text-slate-600 max-w-xs truncate" title="${f.description}">${f.description}</td>
-                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${f.status==='Tervalidasi'?'bg-emerald-50 text-emerald-700 border border-emerald-200':f.status==='Dikembalikan'?'bg-red-50 text-red-700 border border-red-200':'bg-amber-50 text-amber-700 border border-amber-200'}">${f.status}</span></td>
-                <td class="p-3 text-slate-500 italic">${f.feedback || '-'}</td>
-              </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    async function handleKaryawanFindingSubmit(event) {
-      event.preventDefault();
-      const photoInput = document.getElementById('find-form-photo');
-      let photoBase64 = '';
-      if (photoInput.files.length > 0) {
-        photoBase64 = await new Promise(resolve => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.readAsDataURL(photoInput.files[0]);
-        });
-      }
-      const findings = getFindings();
-      findings.unshift({
-        id: 'find-' + Date.now(),
-        code: `LAP-K3L-${String(findings.length + 1).padStart(3, '0')}`,
-        date: document.getElementById('find-form-date').value,
-        location: document.getElementById('find-form-location').value,
-        reporter: currentUser.userName,
-        dept: currentUser.department,
-        description: document.getElementById('find-form-desc').value,
-        recommendation: document.getElementById('find-form-recom').value,
-        photo: photoBase64,
-        status: 'Menunggu Validasi',
-        feedback: ''
-      });
-      setFindings(findings);
-      showToast("Laporan temuan berhasil dikirim ke Unit HSSE!");
-      renderApp();
-    }
-
-    // ==================== VALIDASI TEMUAN HSSE ====================
-    function renderHsseValidateFindings(container) {
-      const findings = getFindings();
-      container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
-          <div class="mb-6"><h3 class="font-bold text-navy-900">Validasi & Verifikasi Temuan Lapangan Karyawan</h3><p class="text-xs text-slate-500">Periksa bukti foto, tentukan validitas laporan, atau eskalasi ke tindakan investigasi RCA.</p></div>
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">Kode</th><th class="p-3">Pelapor</th><th class="p-3">Tanggal & Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Foto</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Aksi HSSE</th></tr></thead>
-            <tbody class="divide-y divide-slate-100">${findings.map(f => `
-              <tr>
-                <td class="p-3 font-mono font-semibold">${f.code}</td><td class="p-3"><strong>${f.reporter}</strong><div class="text-[11px] text-slate-400">${f.dept}</div></td>
-                <td class="p-3">${f.location}<div class="text-[11px] text-slate-400">${f.date}</div></td><td class="p-3 max-w-xs truncate">${f.description}</td>
-                <td class="p-3 text-center">${f.photo ? `<button onclick="viewFindingDetail('${f.id}')" class="text-blue-600 hover:underline inline-flex items-center space-x-1"><i data-lucide="image" class="w-3.5 h-3.5"></i><span>Lihat</span></button>` : '<span class="text-slate-400">Tanpa Foto</span>'}</td>
-                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${f.status==='Tervalidasi'?'bg-emerald-50 text-emerald-700 border border-emerald-200':f.status==='Dikembalikan'?'bg-red-50 text-red-700 border border-red-200':'bg-amber-50 text-amber-700 border border-amber-200'}">${f.status}</span></td>
-                <td class="p-3 text-center"><button onclick="viewFindingDetail('${f.id}')" class="px-3 py-1.5 bg-navy-900 text-white rounded text-xs">Detail / Validasi</button></td>
-              </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function viewFindingDetail(id) {
-      const f = getFindings().find(x => x.id === id);
-      if (!f) return;
-      document.getElementById('validate-modal-content').innerHTML = `
-        <div class="bg-slate-50 p-3 rounded-lg border space-y-1">
-          <div class="flex justify-between"><span class="text-slate-500">Kode Laporan:</span><span class="font-mono font-bold">${f.code}</span></div>
-          <div class="flex justify-between"><span class="text-slate-500">Pelapor:</span><strong>${f.reporter} (${f.dept})</strong></div>
-          <div class="flex justify-between"><span class="text-slate-500">Lokasi:</span><span>${f.location} • ${f.date}</span></div>
-        </div>
-        <div><span class="font-bold block mb-1">Deskripsi:</span><p class="p-2.5 bg-slate-50 rounded border">${f.description}</p></div>
-        <div><span class="font-bold block mb-1">Usulan:</span><p class="p-2.5 bg-slate-50 rounded border">${f.recommendation}</p></div>
-        ${f.photo ? `<div><span class="font-bold block mb-1">Foto Bukti Lapangan:</span><img src="${f.photo}" class="w-full max-h-56 object-contain rounded border bg-slate-100 p-1"></div>` : ''}
-        <div><label class="font-bold block mb-1">Catatan HSSE:</label><input type="text" id="finding-feedback-input" value="${f.feedback || ''}" class="w-full px-3 py-2 border rounded-lg text-xs"></div>
-        <div class="flex justify-end gap-2 pt-3 border-t">
-          <button onclick="submitFindingDecision('${f.id}', 'Dikembalikan')" class="px-3 py-1.5 bg-red-600 text-white rounded font-medium">Kembalikan</button>
-          <button onclick="submitFindingDecision('${f.id}', 'Tervalidasi')" class="px-3 py-1.5 bg-emerald-600 text-white rounded font-medium">Validasi</button>
-          <button onclick="promoteFindingToRca('${f.id}')" class="px-3 py-1.5 bg-blue-700 text-white rounded font-medium">+ Eskalasi ke RCA</button>
-        </div>
-      `;
-      openModal('validate-finding-modal');
-    }
-
-    function submitFindingDecision(id, decision) {
-      const fb = document.getElementById('finding-feedback-input').value;
-      setFindings(getFindings().map(f => f.id === id ? { ...f, status: decision, feedback: fb } : f));
-      closeModal('validate-finding-modal');
-      renderApp();
-      showToast(`Status laporan: ${decision}`);
-    }
-
-    function promoteFindingToRca(id) {
-      const f = getFindings().find(x => x.id === id);
-      closeModal('validate-finding-modal');
-      openRcaModal(null, f);
-    }
-
-    // ==================== FORM PEMINJAMAN APD ====================
-    function renderKaryawanApdForm(container) {
-      const myRequests = getApdRequests().filter(r => r.requester.toLowerCase() === currentUser.userName.toLowerCase());
-
-      container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-7">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100 mb-6">
-            <div>
-              <h2 class="text-xl font-bold text-slate-900 leading-tight">Formulir Peminjaman Alat Pelindung Diri (APD)</h2>
-              <p class="text-xs text-slate-500 mt-1">Menggantikan formulir kertas manual. Permohonan akan diverifikasi oleh PIC HSSE secara realtime.</p>
-            </div>
-            <div>
-              <span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200">
-                Digital Workflow 1-Hari
-              </span>
-            </div>
-          </div>
-
-          <form onsubmit="handleKaryawanApdSubmit(event)" class="space-y-5">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap Pemohon</label>
-                <input type="text" id="apd-form-name" required value="${currentUser.userName}" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm text-slate-800 focus:outline-none focus:border-blue-600">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">NIP / ID Karyawan</label>
-                <input type="text" id="apd-form-nip" required placeholder="Contoh: 1020123002" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm text-slate-800 focus:outline-none focus:border-blue-600">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Divisi / Unit Kerja</label>
-                <select id="apd-form-dept" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm text-slate-800 focus:outline-none focus:border-blue-600">
-                  <option value="Engineering & Design" selected>Engineering & Design</option>
-                  <option value="Operasi Lapangan">Operasi Lapangan</option>
-                  <option value="Pemeliharaan & Fasilitas">Pemeliharaan & Fasilitas</option>
-                  <option value="Logistik & Supply Chain">Logistik & Supply Chain</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Durasi Pemakaian (Hari)</label>
-                <input type="number" id="apd-form-duration" required min="1" max="60" value="2" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm text-slate-800 focus:outline-none focus:border-blue-600">
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pilih Item APD yang Dibutuhkan</label>
-              <div class="p-4 border border-slate-200 rounded-lg bg-slate-50/50">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-y-3.5 gap-x-6 text-sm text-slate-800">
-                  <label class="flex items-center space-x-2.5 cursor-pointer">
-                    <input type="checkbox" name="apd_item" value="Safety Helmet" class="w-4 h-4 rounded border-slate-300 text-blue-600">
-                    <span class="text-xs font-medium">Safety Helmet</span>
-                  </label>
-                  <label class="flex items-center space-x-2.5 cursor-pointer">
-                    <input type="checkbox" name="apd_item" value="Safety Shoes" class="w-4 h-4 rounded border-slate-300 text-blue-600">
-                    <span class="text-xs font-medium">Safety Shoes</span>
-                  </label>
-                  <label class="flex items-center space-x-2.5 cursor-pointer">
-                    <input type="checkbox" name="apd_item" value="Full Body Harness" class="w-4 h-4 rounded border-slate-300 text-blue-600">
-                    <span class="text-xs font-medium">Full Body Harness</span>
-                  </label>
-                  <label class="flex items-center space-x-2.5 cursor-pointer">
-                    <input type="checkbox" name="apd_item" value="Safety Glasses" class="w-4 h-4 rounded border-slate-300 text-blue-600">
-                    <span class="text-xs font-medium">Safety Glasses</span>
-                  </label>
-                  <label class="flex items-center space-x-2.5 cursor-pointer">
-                    <input type="checkbox" name="apd_item" value="Rompi Reflektor" class="w-4 h-4 rounded border-slate-300 text-blue-600">
-                    <span class="text-xs font-medium">Rompi Reflektor</span>
-                  </label>
-                  <label class="flex items-center space-x-2.5 cursor-pointer">
-                    <input type="checkbox" name="apd_item" value="Sarung Tangan" class="w-4 h-4 rounded border-slate-300 text-blue-600">
-                    <span class="text-xs font-medium">Sarung Tangan</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Keperluan Lapangan / Lokasi Proyek</label>
-              <textarea id="apd-form-purpose" rows="3" required placeholder="Contoh: Site visit inspeksi pipa transmisi gas area Bogor" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-600"></textarea>
-            </div>
-
-            <div class="flex justify-end pt-2">
-              <button type="submit" class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition shadow-sm">
-                <i data-lucide="shield" class="w-4 h-4"></i>
-                <span>Kirim Pengajuan Peminjaman</span>
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 mt-6">
-          <h3 class="font-bold text-navy-900 mb-1">Riwayat Status Pengajuan APD Anda</h3>
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-50 border-b">
-              <tr><th class="p-3">Kode Pinjam</th><th class="p-3">Item APD Diminta</th><th class="p-3">Durasi</th><th class="p-3 text-center">Status HSSE</th></tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">${myRequests.map(r => `
-              <tr>
-                <td class="p-3 font-mono font-semibold">${r.reqCode}</td><td class="p-3 font-medium">${r.items.join(', ')}</td>
-                <td class="p-3">${r.duration ? r.duration + ' Hari' : '-'}</td>
-                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${r.status==='Disetujui'?'bg-emerald-50 text-emerald-700 border border-emerald-200':r.status==='Ditolak'?'bg-red-50 text-red-700 border border-red-200':'bg-amber-50 text-amber-700 border border-amber-200'}">${r.status}</span></td>
-              </tr>`).join('')}</tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function handleKaryawanApdSubmit(e) {
-      e.preventDefault();
-      const items = Array.from(document.querySelectorAll('input[name="apd_item"]:checked')).map(x => x.value);
-      if (!items.length) return alert("Pilih minimal 1 item APD!");
-      const all = getApdRequests();
-      all.unshift({
-        id: 'apd-' + Date.now(),
-        reqCode: `REQ-APD-${String(all.length + 1).padStart(3, '0')}`,
-        requester: document.getElementById('apd-form-name').value,
-        nip: document.getElementById('apd-form-nip').value,
-        dept: document.getElementById('apd-form-dept').value,
-        duration: parseInt(document.getElementById('apd-form-duration').value) || 1,
-        items: items,
-        purpose: document.getElementById('apd-form-purpose').value,
-        date: new Date().toISOString().split('T')[0],
-        status: 'Menunggu Persetujuan'
-      });
-      setApdRequests(all);
-      showToast("Formulir peminjaman APD berhasil dikirim ke Unit HSSE!");
-      renderApp();
-    }
-
-    function renderHsseApdReq(container) {
-      const requests = getApdRequests();
-      container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
-          <div class="mb-6"><h3 class="font-bold text-navy-900">Verifikasi & Persetujuan Peminjaman APD</h3><p class="text-xs text-slate-500">Permohonan peminjaman APD realtime dari karyawan divisi lain</p></div>
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">Kode Pinjam</th><th class="p-3">Pemohon</th><th class="p-3">Item APD Diminta</th><th class="p-3">Durasi</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Keputusan HSSE</th></tr></thead>
-            <tbody class="divide-y divide-slate-100">${requests.map(r => `
-              <tr>
-                <td class="p-3 font-mono font-semibold">${r.reqCode}</td><td class="p-3">${r.requester} (${r.dept})</td><td class="p-3">${r.items.join(', ')}</td><td class="p-3">${r.duration} Hari</td>
-                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${r.status==='Disetujui'?'bg-emerald-50 text-emerald-700':r.status==='Ditolak'?'bg-red-50 text-red-700':'bg-amber-50 text-amber-700'}">${r.status}</span></td>
-                <td class="p-3 text-center">${r.status === 'Menunggu Persetujuan' ? `
-                  <button onclick="approveApdRequest('${r.id}', true)" class="px-3 py-1 bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700 mr-1">Setujui</button>
-                  <button onclick="approveApdRequest('${r.id}', false)" class="px-3 py-1 bg-red-600 text-white rounded font-medium hover:bg-red-700">Tolak</button>
-                ` : '<span class="text-xs text-slate-400 italic">Selesai</span>'}</td>
-              </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function approveApdRequest(id, ok) {
-      setApdRequests(getApdRequests().map(r => r.id === id ? { ...r, status: ok ? 'Disetujui' : 'Ditolak' } : r));
-      renderApp();
-      showToast(`Peminjaman APD berhasil ${ok ? 'DISETUJUI' : 'DITOLAK'}.`);
-    }
-
-    // ==================== MODUL DOKUMEN SOP ====================
+    // ==================== HALAMAN DOKUMEN SOP ====================
     function renderHsseSop(container) {
       const sops = getSops();
       container.innerHTML = `
@@ -2008,7 +1711,7 @@
     function renderKaryawanSop(container) {
       const sops = getSops();
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div><h3 class="font-bold text-navy-900">Katalog Dokumen SOP K3L (${sops.length} Dokumen)</h3><p class="text-xs text-slate-500">Cari dan unduh berkas prosedur keselamatan kerja resmi PT SENA</p></div>
           </div>
@@ -2028,7 +1731,7 @@
     function renderKaryawanDocReq(container) {
       const myRequests = getDocRequests().filter(r => r.requester.toLowerCase() === currentUser.userName.toLowerCase());
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div><h3 class="font-bold text-navy-900">Permintaan Salinan Dokumen SOP</h3><p class="text-xs text-slate-500">Ajukan permohonan salinan resmi ke Unit HSSE</p></div>
             <button onclick="openRequestDocModal()" class="inline-flex items-center space-x-2 bg-navy-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-navy-800 transition"><i data-lucide="plus" class="w-4 h-4"></i><span>Ajukan Permintaan Dokumen</span></button>
@@ -2049,7 +1752,7 @@
     function renderHsseDocReq(container) {
       const requests = getDocRequests();
       container.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
           <div class="mb-6"><h3 class="font-bold text-navy-900">Persetujuan Permintaan Dokumen SOP</h3><p class="text-xs text-slate-500">Persetujuan salinan resmi SOP untuk keperluan audit dan pekerjaan</p></div>
           <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">Kode</th><th class="p-3">Pemohon</th><th class="p-3">Dokumen Diminta</th><th class="p-3">Keperluan</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Keputusan</th></tr></thead>
@@ -2102,7 +1805,27 @@
       showToast(`Permintaan dokumen berhasil ${ok ? 'DISETUJUI' : 'DITOLAK'}.`);
     }
 
-    // ==================== PENGELOLAAN HIRADC ====================
+    // ==================== PENGELOLAAN HIRADC DENGAN LIVE HIGHLIGHT (PANDUAN PERSIS GAMBAR) ====================
+    function updateHiradcGuideHighlight(level) {
+      const levels = ['Rendah', 'Sedang', 'Tinggi', 'Ekstrem'];
+      const borderColors = {
+        'Rendah': 'border-[#10B981] ring-1 ring-[#10B981]/20',
+        'Sedang': 'border-[#2563EB] ring-1 ring-[#2563EB]/20',
+        'Tinggi': 'border-[#F59E0B] ring-1 ring-[#F59E0B]/20',
+        'Ekstrem': 'border-[#EF4444] ring-1 ring-[#EF4444]/20'
+      };
+
+      levels.forEach(lvl => {
+        const el = document.getElementById(`guide-hiradc-${lvl}`);
+        if (!el) return;
+        if (lvl === level) {
+          el.className = `p-2.5 rounded-lg border transition-all duration-200 flex items-start space-x-2 bg-white shadow-2xs ${borderColors[lvl]}`;
+        } else {
+          el.className = 'p-2.5 rounded-lg border border-transparent transition-all duration-200 flex items-start space-x-2 bg-transparent opacity-75';
+        }
+      });
+    }
+
     function renderHsseManageHiradc(container) {
       const hiradc = getHiradc();
       container.innerHTML = `
@@ -2115,40 +1838,65 @@
             <thead class="bg-slate-50 border-b text-slate-600 uppercase"><tr><th class="p-3">Kode</th><th class="p-3">Aktivitas Pekerjaan</th><th class="p-3">Potensi Bahaya</th><th class="p-3 text-center">Tingkat Risiko</th><th class="p-3">Pengendalian</th><th class="p-3 text-center">Aksi</th></tr></thead>
             <tbody class="divide-y divide-slate-100">${hiradc.map(h => `
               <tr>
-                <td class="p-3 font-mono font-semibold">${h.code}</td><td class="p-3 font-semibold text-slate-900">${h.activity}</td><td class="p-3">${h.hazard}</td>
+                <td class="p-3 font-mono font-semibold">${h.code}</td><td class="p-3 font-semibold text-slate-900">${h.activity}</td><td class="p-3 text-slate-600">${h.hazard}</td>
                 <td class="p-3 text-center"><span class="px-2.5 py-1 rounded text-[10px] font-bold ${h.level==='Ekstrem'?'bg-red-100 text-red-800':h.level==='Tinggi'?'bg-amber-100 text-amber-800':h.level==='Sedang'?'bg-blue-100 text-blue-800':'bg-emerald-100 text-emerald-800'}">${h.level}</span></td>
                 <td class="p-3 text-slate-600">${h.control || '-'}</td>
-                <td class="p-3 text-center"><button onclick="deleteHiradc('${h.id}')" class="p-1.5 hover:bg-slate-100 rounded text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+                <td class="p-3 text-center"><button onclick="editHiradc('${h.id}')" class="text-blue-600 hover:underline mr-2">Edit</button><button onclick="deleteHiradc('${h.id}')" class="text-red-600 hover:underline">Hapus</button></td>
               </tr>`).join('')}
             </tbody>
           </table>
         </div>
       `;
+      lucide.createIcons();
     }
 
-    function openHiradcModal() {
+    function openHiradcModal(id = null) {
       document.getElementById('hiradc-form').reset();
-      document.getElementById('hiradc-id').value = '';
-      document.getElementById('hiradc-code').value = `HRA-2024-${String(getHiradc().length + 1).padStart(3, '0')}`;
+      document.getElementById('hiradc-id').value = id || '';
+      
+      let currentLevel = 'Rendah';
+      if (id) {
+        const item = getHiradc().find(h => h.id === id);
+        if (item) {
+          document.getElementById('hiradc-modal-title').innerText = 'Edit Penilaian HIRADC';
+          document.getElementById('hiradc-code').value = item.code;
+          document.getElementById('hiradc-activity').value = item.activity;
+          document.getElementById('hiradc-hazard').value = item.hazard;
+          document.getElementById('hiradc-level').value = item.level;
+          document.getElementById('hiradc-control').value = item.control || '';
+          currentLevel = item.level;
+        }
+      } else {
+        document.getElementById('hiradc-modal-title').innerText = 'Tambah Penilaian HIRADC';
+        document.getElementById('hiradc-code').value = `HRA-2024-${String(getHiradc().length + 1).padStart(3, '0')}`;
+        document.getElementById('hiradc-level').value = 'Rendah';
+      }
+
       openModal('hiradc-modal');
+      updateHiradcGuideHighlight(currentLevel);
     }
+
+    function editHiradc(id) { openHiradcModal(id); }
 
     function saveHiradc(e) {
       e.preventDefault();
-      const list = getHiradc();
-      list.unshift({
-        id: 'hiradc-' + Date.now(),
+      const id = document.getElementById('hiradc-id').value;
+      const rec = {
+        id: id || 'hiradc-' + Date.now(),
         code: document.getElementById('hiradc-code').value,
         activity: document.getElementById('hiradc-activity').value,
         hazard: document.getElementById('hiradc-hazard').value,
         level: document.getElementById('hiradc-level').value,
         control: document.getElementById('hiradc-control').value,
         date: new Date().toISOString().split('T')[0]
-      });
+      };
+
+      let list = getHiradc();
+      list = id ? list.map(h => h.id === id ? rec : h) : [rec, ...list];
       setHiradc(list);
       closeModal('hiradc-modal');
       renderApp();
-      showToast("Aktivitas HIRADC baru berhasil ditambahkan.");
+      showToast("Penilaian HIRADC berhasil disimpan!");
     }
 
     function deleteHiradc(id) {
@@ -2301,7 +2049,7 @@
       showToast("File Excel HIRADC berhasil diunduh!");
     }
 
-    // INISIALISASI AWAL SISTEM
+    // INISIALISASI
     window.addEventListener('DOMContentLoaded', () => {
       if (!currentUser) document.getElementById('login-modal').classList.remove('hidden');
       else { document.getElementById('login-modal').classList.add('hidden'); renderApp(); }
