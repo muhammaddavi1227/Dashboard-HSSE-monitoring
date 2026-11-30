@@ -146,7 +146,7 @@
               <div onclick="fillLogin('karyawan', 'hsse123')" class="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-300 hover:bg-emerald-50/20 transition shadow-2xs">
                 <div class="flex items-center space-x-2">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Karyawan</span>
-                  <span class="text-slate-600 text-[11px]">Akuan: <em class="text-slate-700 font-semibold">Nama Bebas</em></span>
+                  <span class="text-slate-600 text-[11px]">Akun: <em class="text-slate-700 font-semibold">Nama Bebas</em></span>
                 </div>
                 <span class="text-slate-500 font-mono text-[11px]">Pass: hsse123</span>
               </div>
@@ -298,6 +298,24 @@
         <div class="flex justify-end space-x-2 pt-4 border-t">
           <button type="button" onclick="closeModal('sop-modal')" class="px-4 py-2 border text-slate-600 rounded-lg">Batal</button>
           <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg font-medium">Simpan Dokumen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL REQUEST DOKUMEN SOP -->
+  <div id="req-doc-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
+      <div class="flex items-center justify-between pb-3 border-b">
+        <h3 class="font-bold text-navy-900">Form Permintaan Salinan Dokumen SOP</h3>
+        <button type="button" onclick="closeModal('req-doc-modal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="req-doc-form" onsubmit="submitDocRequest(event)" class="mt-4 space-y-4 text-xs">
+        <div><label class="block font-semibold mb-1">Pilih Dokumen SOP</label><select id="req-sop-id" required class="w-full px-3 py-2 border rounded-lg text-sm"></select></div>
+        <div><label class="block font-semibold mb-1">Tujuan Penggunaan Dokumen</label><textarea id="req-doc-purpose" rows="3" required placeholder="Jelaskan kebutuhan dokumen..." class="w-full px-3 py-2 border rounded-lg text-sm"></textarea></div>
+        <div class="flex justify-end space-x-2 pt-4 border-t">
+          <button type="button" onclick="closeModal('req-doc-modal')" class="px-4 py-2 border text-slate-600 rounded-lg">Batal</button>
+          <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg font-medium">Kirim Permintaan</button>
         </div>
       </form>
     </div>
@@ -468,29 +486,29 @@
 
     const SEED_DATA = {
       sops: [
-        { code: 'SOP-HSSE-001', title: 'Izin Kerja Aman (Permit to Work)', category: 'Keselamatan Kerja', rev: 'Rev 01', date: '2024-05-15', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-001' },
-        { code: 'SOP-HSSE-002', title: 'Bekerja di Ketinggian (Working at Height)', category: 'Keselamatan Kerja', rev: 'Rev 01', date: '2024-05-15', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-002' },
-        { code: 'SOP-HSSE-003', title: 'Pengelolaan Limbah Berbahaya B3', category: 'Lingkungan', rev: 'Rev 02', date: '2024-05-16', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-003' }
+        { id: 'sop-1', code: 'SOP-HSSE-001', title: 'Izin Kerja Aman (Permit to Work)', category: 'Keselamatan Kerja', rev: 'Rev 01', date: '2024-05-15', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-001' },
+        { id: 'sop-2', code: 'SOP-HSSE-002', title: 'Bekerja di Ketinggian (Working at Height)', category: 'Keselamatan Kerja', rev: 'Rev 01', date: '2024-05-15', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-002' },
+        { id: 'sop-3', code: 'SOP-HSSE-003', title: 'Pengelolaan Limbah Berbahaya B3', category: 'Lingkungan', rev: 'Rev 02', date: '2024-05-16', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-003' }
       ],
       hiradc: [
-        { code: 'HRA-2024-001', activity: 'Pekerjaan Pengelasan Pipa Gas', hazard: 'Percikan api & gas meledak', level: 'Ekstrem', control: 'Permit to Work, Fire Watcher, APD', date: '2024-05-02' },
-        { code: 'HRA-2024-002', activity: 'Bekerja pada Ketinggian 15m', hazard: 'Terjatuh dari perancah', level: 'Tinggi', control: 'Full Body Harness Double Lanyard', date: '2024-05-03' },
-        { code: 'HRA-2024-003', activity: 'Pengoperasian Forklift Gudang', hazard: 'Menabrak personel', level: 'Sedang', control: 'Batas kecepatan 10km/jam, klakson', date: '2024-05-08' },
-        { code: 'HRA-2024-004', activity: 'Pembersihan Saluran Air Internal', hazard: 'Terpeleset dan bakteri', level: 'Rendah', control: 'Safety Boots, Sarung Tangan Karet', date: '2024-05-10' }
+        { id: 'hiradc-1', code: 'HRA-2024-001', activity: 'Pekerjaan Pengelasan Pipa Gas', hazard: 'Percikan api & gas meledak', level: 'Ekstrem', control: 'Permit to Work, Fire Watcher, APD', date: '2024-05-02' },
+        { id: 'hiradc-2', code: 'HRA-2024-002', activity: 'Bekerja pada Ketinggian 15m', hazard: 'Terjatuh dari perancah', level: 'Tinggi', control: 'Full Body Harness Double Lanyard', date: '2024-05-03' },
+        { id: 'hiradc-3', code: 'HRA-2024-003', activity: 'Pengoperasian Forklift Gudang', hazard: 'Menabrak personel', level: 'Sedang', control: 'Batas kecepatan 10km/jam, klakson', date: '2024-05-08' },
+        { id: 'hiradc-4', code: 'HRA-2024-004', activity: 'Pembersihan Saluran Air Internal', hazard: 'Terpeleset dan bakteri', level: 'Rendah', control: 'Safety Boots, Sarung Tangan Karet', date: '2024-05-10' }
       ],
       rca: [
-        { caseNo: 'RCA-SEN-2024-001', finding: 'Trip breaker genset utama menyebabkan site padam', severity: '4', rootCause: 'Relai proteksi kelebihan beban aus', action: 'Ganti relai baru & kalibrasi', pic: 'Tim Elektrikal', status: 'Closed', location: 'Powerhouse Genset', reporter: 'Budi Santoso', date: '2024-05-02', isValidated: true },
-        { caseNo: 'RCA-SEN-2024-002', finding: 'Kabel gerinda tangan terkelupas tanpa insulasi', severity: '2', rootCause: 'Inspeksi bulanan terlewat', action: 'Tarik alat dan re-tagging', pic: 'Safety Officer', status: 'Closed', location: 'Workshop Fabrikasi', reporter: 'Davi Adhimukti', date: '2024-05-05', isValidated: true },
-        { caseNo: 'RCA-SEN-2024-003', finding: 'Sensor deteksi gas metana error saat uji coba', severity: '3', rootCause: 'Sensor teracuni senyawa silikon', action: 'Ganti sensor infrared tahan racun', pic: 'Instrumentasi', status: 'In Progress', location: 'Stasiun Gas', reporter: 'Hendra Gunawan', date: '2024-05-11', isValidated: true },
-        { caseNo: 'RCA-SEN-2024-004', finding: 'Penyimpanan APAR terhalang tumpukan palet', severity: '1', rootCause: 'Housekeeping vendor kurang disiplin', action: 'Pembersihan batas demarkasi', pic: 'Logistik', status: 'Open', location: 'Warehouse Bahan Baku', reporter: 'Siti Rahma', date: '2024-05-14', isValidated: true }
+        { id: 'rca-1', caseNo: 'RCA-SEN-2024-001', finding: 'Trip breaker genset utama menyebabkan site padam', severity: '4', rootCause: 'Relai proteksi kelebihan beban aus', action: 'Ganti relai baru & kalibrasi', pic: 'Tim Elektrikal', status: 'Closed', location: 'Powerhouse Genset', reporter: 'Budi Santoso', date: '2024-05-02', isValidated: true },
+        { id: 'rca-2', caseNo: 'RCA-SEN-2024-002', finding: 'Kabel gerinda tangan terkelupas tanpa insulasi', severity: '2', rootCause: 'Inspeksi bulanan terlewat', action: 'Tarik alat dan re-tagging', pic: 'Safety Officer', status: 'Closed', location: 'Workshop Fabrikasi', reporter: 'Davi Adhimukti', date: '2024-05-05', isValidated: true },
+        { id: 'rca-3', caseNo: 'RCA-SEN-2024-003', finding: 'Sensor deteksi gas metana error saat uji coba', severity: '3', rootCause: 'Sensor teracuni senyawa silikon', action: 'Ganti sensor infrared tahan racun', pic: 'Instrumentasi', status: 'In Progress', location: 'Stasiun Gas', reporter: 'Hendra Gunawan', date: '2024-05-11', isValidated: true },
+        { id: 'rca-4', caseNo: 'RCA-SEN-2024-004', finding: 'Penyimpanan APAR terhalang tumpukan palet', severity: '1', rootCause: 'Housekeeping vendor kurang disiplin', action: 'Pembersihan batas demarkasi', pic: 'Logistik', status: 'Open', location: 'Warehouse Bahan Baku', reporter: 'Siti Rahma', date: '2024-05-14', isValidated: true }
       ],
       apar: [
-        { date: '2024-05-20', code: 'APAR-GD1-01', location: 'Lantai 1 Koridor Timur', condition: 'Baik', notes: 'Tekanan normal di area hijau.', status: 'Selesai', inspector: 'Ahmad Fauzi' },
-        { date: '2024-05-21', code: 'APAR-WS-02', location: 'Workshop Fabrikasi', condition: 'Tidak Baik', notes: 'Jarum berada di area merah.', status: 'Proses', inspector: 'Budi Santoso' }
+        { id: 'apar-1', date: '2024-05-20', code: 'APAR-GD1-01', location: 'Lantai 1 Koridor Timur', condition: 'Baik', notes: 'Tekanan normal di area hijau.', status: 'Selesai', inspector: 'Ahmad Fauzi' },
+        { id: 'apar-2', date: '2024-05-21', code: 'APAR-WS-02', location: 'Workshop Fabrikasi', condition: 'Tidak Baik', notes: 'Jarum berada di area merah.', status: 'Proses', inspector: 'Budi Santoso' }
       ],
       kendaraan: [
-        { date: '2024-05-20', nopol: 'B 1024 SEN', type: 'Toyota Hilux 4x4', condition: 'Baik', notes: 'Kondisi prima siap dinas.', status: 'Selesai', inspector: 'Ahmad Fauzi' },
-        { date: '2024-05-22', nopol: 'B 2419 SEN', type: 'Blind Van Logistik', condition: 'Tidak Baik', notes: 'Ban cadangan bocor halus.', status: 'Belum', inspector: 'Hendra Gunawan' }
+        { id: 'kdr-1', date: '2024-05-20', nopol: 'B 1024 SEN', type: 'Toyota Hilux 4x4', condition: 'Baik', notes: 'Kondisi prima siap dinas.', status: 'Selesai', inspector: 'Ahmad Fauzi' },
+        { id: 'kdr-2', date: '2024-05-22', nopol: 'B 2419 SEN', type: 'Blind Van Logistik', condition: 'Tidak Baik', notes: 'Ban cadangan bocor halus.', status: 'Belum', inspector: 'Hendra Gunawan' }
       ]
     };
 
@@ -1203,7 +1221,7 @@
               <h3 class="font-bold text-navy-900 text-base">Permintaan Salinan Dokumen SOP Saya</h3>
               <p class="text-xs text-slate-500">Ajukan permohonan salinan resmi SOP ke Unit HSSE</p>
             </div>
-            <button onclick="openRequestDocModal()" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Ajukan Permintaan</button>
+            <button type="button" onclick="openRequestDocModal()" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-navy-800 cursor-pointer">+ Ajukan Permintaan</button>
           </div>
           <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
@@ -1659,29 +1677,34 @@
 
     function openRequestDocModal() {
       const sops = getSops();
-      document.getElementById('req-sop-id').innerHTML = sops.map(s => `<option value="${s.id}">${s.code} - ${s.title}</option>`).join('');
+      const select = document.getElementById('req-sop-id');
+      if (select) {
+        select.innerHTML = sops.map(s => `<option value="${s.id}">${s.code} - ${s.title}</option>`).join('');
+      }
+      const purposeInput = document.getElementById('req-doc-purpose');
+      if (purposeInput) purposeInput.value = '';
       openModal('req-doc-modal');
     }
 
     function submitDocRequest(e) {
       e.preventDefault();
       const sopId = document.getElementById('req-sop-id').value;
-      const targetSop = getSops().find(s => String(s.id) === String(sopId));
+      const targetSop = getSops().find(s => String(s.id) === String(sopId) || s.code === sopId);
       const reqCode = `REQ-DOC-${String(getDocRequests().length + 1).padStart(3, '0')}`;
       const rec = {
         id: 'doc-req-' + Date.now(),
         reqCode: reqCode,
         sopId: sopId,
-        sopTitle: targetSop ? targetSop.title : 'Dokumen SOP',
+        sopTitle: targetSop ? `${targetSop.code} - ${targetSop.title}` : 'Dokumen SOP',
         requester: currentUser.userName,
         dept: currentUser.department,
-        purpose: document.getElementById('req-doc-purpose').value,
+        purpose: document.getElementById('req-doc-purpose').value.trim(),
         date: new Date().toISOString().split('T')[0],
         status: 'Menunggu Persetujuan'
       };
       if (sbClient) {
         sbClient.from('permintaan_dokumen').insert([{
-          req_code: rec.reqCode, requester: rec.requester, department: rec.dept, tujuan_penggunaan: rec.purpose, tanggal_pengajuan: rec.date, status: rec.status
+          req_code: rec.reqCode, sop_id: rec.sopId, sop_title: rec.sopTitle, requester: rec.requester, department: rec.dept, tujuan_penggunaan: rec.purpose, tanggal_pengajuan: rec.date, status: rec.status
         }]);
       }
       setDocRequests([rec, ...getDocRequests()]);
