@@ -230,7 +230,7 @@
     </main>
   </div>
 
-  <!-- MODAL FORM APAR -->
+  <!-- MODAL DIALOGS -->
   <div id="apar-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b">
@@ -258,7 +258,6 @@
     </div>
   </div>
 
-  <!-- MODAL FORM KENDARAAN -->
   <div id="kendaraan-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b">
@@ -286,7 +285,6 @@
     </div>
   </div>
 
-  <!-- MODAL SOP -->
   <div id="sop-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b">
@@ -307,7 +305,6 @@
     </div>
   </div>
 
-  <!-- MODAL HIRADC DENGAN PANDUAN LIVE HIGHLIGHT -->
   <div id="hiradc-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 border border-slate-100 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -369,7 +366,6 @@
     </div>
   </div>
 
-  <!-- MODAL RCA DENGAN PANDUAN SEVERITY -->
   <div id="rca-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 border border-slate-100 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -435,7 +431,6 @@
     </div>
   </div>
 
-  <!-- MODAL DETAIL VALIDASI TEMUAN -->
   <div id="validate-finding-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
       <div class="flex items-center justify-between pb-3 border-b">
@@ -446,16 +441,16 @@
     </div>
   </div>
 
-  <!-- JAVASCRIPT & SUPABASE CLOUD SYNC -->
+  <!-- JAVASCRIPT ENGINE DENGAN PERBAIKAN BENTROKAN VARIABEL SUPABASE -->
   <script>
-    // KONEKSI SUPABASE RESMI
+    // KONEKSI SUPABASE DENGAN VARIABEL BEBAS BENTROK (sbClient)
     const SUPABASE_URL = 'https://vdzvdgaccnlwxxwqeurr.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_kGNhbklD9zuUjCK-zeNe9w_SUhrb6H3';
 
-    let supabase = null;
+    let sbClient = null;
     try {
       if (window.supabase && window.supabase.createClient) {
-        supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       }
     } catch (err) {
       console.warn("Supabase Init Error:", err);
@@ -502,63 +497,63 @@
     };
 
     async function syncWithSupabase() {
-      if (!supabase) return;
+      if (!sbClient) return;
       try {
         const pill = document.getElementById('supabase-status-pill');
         if (pill) pill.innerText = "Sinkronisasi Supabase...";
 
         // 1. DOKUMEN SOP
-        const { data: dbSop } = await supabase.from('dokumen_sop').select('*');
+        const { data: dbSop } = await sbClient.from('dokumen_sop').select('*');
         if (dbSop && dbSop.length > 0) {
           localStorage.setItem(STORAGE_KEYS.SOPS, JSON.stringify(dbSop.map(s => ({
             id: s.id || 'sop-' + s.kode_sop, code: s.kode_sop || s.code, title: s.judul_sop || s.title, category: s.kategori || s.category, rev: s.revisi || 'Rev 01', date: s.tanggal_berlaku || s.date || '2024-05-15', fileContent: s.file_url || 'DOKUMEN RESMI PT SENA'
           }))));
         } else {
-          await supabase.from('dokumen_sop').insert(SEED_DATA.sops.map(s => ({ kode_sop: s.code, judul_sop: s.title, kategori: s.category, revisi: s.rev, tanggal_berlaku: s.date })));
+          await sbClient.from('dokumen_sop').insert(SEED_DATA.sops.map(s => ({ kode_sop: s.code, judul_sop: s.title, kategori: s.category, revisi: s.rev, tanggal_berlaku: s.date })));
         }
 
         // 2. HIRADC
-        const { data: dbHiradc } = await supabase.from('hiradc').select('*');
+        const { data: dbHiradc } = await sbClient.from('hiradc').select('*');
         if (dbHiradc && dbHiradc.length > 0) {
           localStorage.setItem(STORAGE_KEYS.HIRADC, JSON.stringify(dbHiradc.map(h => ({
             id: h.id || 'hiradc-' + h.kode_hiradc, code: h.kode_hiradc || h.code, activity: h.aktivitas || h.activity, hazard: h.potensi_bahaya || h.hazard, level: h.tingkat_risiko || h.level, control: h.pengendalian || h.control, date: h.tanggal_review || h.date || '2024-05-02'
           }))));
         } else {
-          await supabase.from('hiradc').insert(SEED_DATA.hiradc.map(h => ({ kode_hiradc: h.code, aktivitas: h.activity, potensi_bahaya: h.hazard, tingkat_risiko: h.level, pengendalian: h.control })));
+          await sbClient.from('hiradc').insert(SEED_DATA.hiradc.map(h => ({ kode_hiradc: h.code, aktivitas: h.activity, potensi_bahaya: h.hazard, tingkat_risiko: h.level, pengendalian: h.control })));
         }
 
         // 3. RCA
-        const { data: dbRca } = await supabase.from('rca').select('*');
+        const { data: dbRca } = await sbClient.from('rca').select('*');
         if (dbRca && dbRca.length > 0) {
           localStorage.setItem(STORAGE_KEYS.RCA, JSON.stringify(dbRca.map(r => ({
             id: r.id || 'rca-' + r.case_no, caseNo: r.case_no || r.caseNo, finding: r.finding, severity: String(r.severity), rootCause: r.root_cause || r.rootCause, action: r.action, pic: r.pic_dept || r.pic, status: r.status, location: r.location, reporter: r.reporter, date: r.tanggal || r.date || '2024-05-02', isValidated: true
           }))));
         } else {
-          await supabase.from('rca').insert(SEED_DATA.rca.map(r => ({ case_no: r.caseNo, finding: r.finding, severity: r.severity, root_cause: r.rootCause, action: r.action, pic_dept: r.pic, status: r.status, location: r.location, reporter: r.reporter, tanggal: r.date })));
+          await sbClient.from('rca').insert(SEED_DATA.rca.map(r => ({ case_no: r.caseNo, finding: r.finding, severity: r.severity, root_cause: r.rootCause, action: r.action, pic_dept: r.pic, status: r.status, location: r.location, reporter: r.reporter, tanggal: r.date })));
         }
 
         // 4. INSPEKSI APAR
-        const { data: dbApar } = await supabase.from('inspeksi_apar').select('*');
+        const { data: dbApar } = await sbClient.from('inspeksi_apar').select('*');
         if (dbApar && dbApar.length > 0) {
           localStorage.setItem(STORAGE_KEYS.APAR, JSON.stringify(dbApar.map(a => ({
             id: a.id, date: a.tanggal || a.date, code: a.kode_apar || a.code, location: a.lokasi_apar || a.location, condition: a.kondisi || a.condition, status: a.status, inspector: a.nama_pemeriksa || a.inspector, notes: a.catatan || a.notes
           }))));
         } else {
-          await supabase.from('inspeksi_apar').insert(SEED_DATA.apar.map(a => ({ tanggal: a.date, kode_apar: a.code, lokasi_apar: a.location, kondisi: a.condition, status: a.status, nama_pemeriksa: a.inspector, catatan: a.notes })));
+          await sbClient.from('inspeksi_apar').insert(SEED_DATA.apar.map(a => ({ tanggal: a.date, kode_apar: a.code, lokasi_apar: a.location, kondisi: a.condition, status: a.status, nama_pemeriksa: a.inspector, catatan: a.notes })));
         }
 
         // 5. INSPEKSI KENDARAAN
-        const { data: dbKdr } = await supabase.from('inspeksi_kendaraan').select('*');
+        const { data: dbKdr } = await sbClient.from('inspeksi_kendaraan').select('*');
         if (dbKdr && dbKdr.length > 0) {
           localStorage.setItem(STORAGE_KEYS.KENDARAAN, JSON.stringify(dbKdr.map(k => ({
             id: k.id, date: k.tanggal || k.date, nopol: k.nomor_polisi || k.nopol, type: k.jenis_kendaraan || k.type, condition: k.kondisi || k.condition, status: k.status, inspector: k.nama_pemeriksa || k.inspector, notes: k.catatan || k.notes
           }))));
         } else {
-          await supabase.from('inspeksi_kendaraan').insert(SEED_DATA.kendaraan.map(k => ({ tanggal: k.date, nomor_polisi: k.nopol, jenis_kendaraan: k.type, kondisi: k.condition, status: k.status, nama_pemeriksa: k.inspector, catatan: k.notes })));
+          await sbClient.from('inspeksi_kendaraan').insert(SEED_DATA.kendaraan.map(k => ({ tanggal: k.date, nomor_polisi: k.nopol, jenis_kendaraan: k.type, kondisi: k.condition, status: k.status, nama_pemeriksa: k.inspector, catatan: k.notes })));
         }
 
         // 6. PERMINTAAN DOKUMEN
-        const { data: dbDocReq } = await supabase.from('permintaan_dokumen').select('*');
+        const { data: dbDocReq } = await sbClient.from('permintaan_dokumen').select('*');
         if (dbDocReq && dbDocReq.length > 0) {
           localStorage.setItem(STORAGE_KEYS.DOC_REQS, JSON.stringify(dbDocReq.map(d => ({
             id: d.id, reqCode: d.req_code || d.reqCode, sopId: d.sop_id || d.sopId, sopTitle: d.sop_title || 'Dokumen SOP', requester: d.requester, dept: d.department || d.dept, purpose: d.tujuan_penggunaan || d.purpose, date: d.tanggal_pengajuan || d.date, status: d.status
@@ -566,7 +561,7 @@
         }
 
         // 7. PEMINJAMAN APD
-        const { data: dbApdReq } = await supabase.from('peminjaman_apd').select('*');
+        const { data: dbApdReq } = await sbClient.from('peminjaman_apd').select('*');
         if (dbApdReq && dbApdReq.length > 0) {
           localStorage.setItem(STORAGE_KEYS.APD_REQS, JSON.stringify(dbApdReq.map(a => ({
             id: a.id, reqCode: a.req_code || a.reqCode, requester: a.requester, nip: a.nip, dept: a.department || a.dept, duration: a.durasi_hari || a.duration, items: typeof a.items === 'string' ? JSON.parse(a.items) : (a.items || []), purpose: a.keperluan || a.purpose, date: a.tanggal_pengajuan || a.date, status: a.approval_status || a.status
@@ -574,7 +569,7 @@
         }
 
         // 8. LAPORAN TEMUAN
-        const { data: dbFindings } = await supabase.from('laporan_temuan').select('*');
+        const { data: dbFindings } = await sbClient.from('laporan_temuan').select('*');
         if (dbFindings && dbFindings.length > 0) {
           localStorage.setItem(STORAGE_KEYS.FINDINGS, JSON.stringify(dbFindings.map(f => ({
             id: f.id, code: f.kode_laporan || f.code, date: f.tanggal || f.date, location: f.lokasi || f.location, reporter: f.reporter, dept: f.department || f.dept, description: f.deskripsi || f.description, recommendation: f.rekomendasi || f.recommendation, photo: f.foto || f.photo, status: f.status, feedback: f.catatan_hsse || f.feedback
@@ -623,7 +618,7 @@
       isSidebarOpen = !isSidebarOpen;
     }
 
-    // AUTENTIKASI SUPABASE LANGSUNG
+    // AUTENTIKASI DENGAN CLIENT SUPABASE (sbClient)
     async function handleAuthSubmit(event) {
       event.preventDefault();
       const u = document.getElementById('login-username').value.trim();
@@ -633,9 +628,9 @@
 
       let loggedUser = null;
 
-      if (supabase) {
+      if (sbClient) {
         try {
-          const { data: userRows, error } = await supabase.from('users').select('*').eq('username', u).eq('password', p).limit(1);
+          const { data: userRows, error } = await sbClient.from('users').select('*').eq('username', u).eq('password', p).limit(1);
           if (!error && userRows && userRows.length > 0) {
             loggedUser = {
               role: userRows[0].role,
@@ -1290,7 +1285,7 @@
         notes: document.getElementById('apar-notes').value.trim()
       };
 
-      if (supabase) {
+      if (sbClient) {
         try {
           const pgData = {
             tanggal: rec.date,
@@ -1302,9 +1297,9 @@
             catatan: rec.notes
           };
           if (id && !String(id).startsWith('apar-')) {
-            await supabase.from('inspeksi_apar').update(pgData).eq('id', id);
+            await sbClient.from('inspeksi_apar').update(pgData).eq('id', id);
           } else {
-            await supabase.from('inspeksi_apar').insert([pgData]);
+            await sbClient.from('inspeksi_apar').insert([pgData]);
           }
         } catch (err) {
           console.warn("Supabase APAR sync error:", err);
@@ -1322,8 +1317,8 @@
 
     async function deleteApar(id) {
       if (confirm("Hapus catatan pemeriksaan APAR ini?")) {
-        if (supabase && !String(id).startsWith('apar-')) {
-          try { await supabase.from('inspeksi_apar').delete().eq('id', id); } catch(e){}
+        if (sbClient && !String(id).startsWith('apar-')) {
+          try { await sbClient.from('inspeksi_apar').delete().eq('id', id); } catch(e){}
         }
         setApar(getApar().filter(x => String(x.id) !== String(id)));
         renderApp();
@@ -1421,7 +1416,7 @@
         notes: document.getElementById('kendaraan-notes').value.trim()
       };
 
-      if (supabase) {
+      if (sbClient) {
         try {
           const pgData = {
             tanggal: rec.date,
@@ -1433,9 +1428,9 @@
             catatan: rec.notes
           };
           if (id && !String(id).startsWith('kdr-')) {
-            await supabase.from('inspeksi_kendaraan').update(pgData).eq('id', id);
+            await sbClient.from('inspeksi_kendaraan').update(pgData).eq('id', id);
           } else {
-            await supabase.from('inspeksi_kendaraan').insert([pgData]);
+            await sbClient.from('inspeksi_kendaraan').insert([pgData]);
           }
         } catch(err) {
           console.warn("Supabase Kendaraan sync error:", err);
@@ -1453,8 +1448,8 @@
 
     async function deleteKendaraan(id) {
       if (confirm("Hapus pemeriksaan kendaraan ini?")) {
-        if (supabase && !String(id).startsWith('kdr-')) {
-          try { await supabase.from('inspeksi_kendaraan').delete().eq('id', id); } catch(e){}
+        if (sbClient && !String(id).startsWith('kdr-')) {
+          try { await sbClient.from('inspeksi_kendaraan').delete().eq('id', id); } catch(e){}
         }
         setKendaraan(getKendaraan().filter(x => String(x.id) !== String(id)));
         renderApp();
@@ -1547,7 +1542,7 @@
         date: new Date().toISOString().split('T')[0]
       };
 
-      if (supabase) {
+      if (sbClient) {
         try {
           const pgData = {
             kode_hiradc: rec.code,
@@ -1557,9 +1552,9 @@
             pengendalian: rec.control
           };
           if (id && !String(id).startsWith('hiradc-')) {
-            await supabase.from('hiradc').update(pgData).eq('id', id);
+            await sbClient.from('hiradc').update(pgData).eq('id', id);
           } else {
-            await supabase.from('hiradc').insert([pgData]);
+            await sbClient.from('hiradc').insert([pgData]);
           }
         } catch(err) {
           console.warn("Supabase HIRADC sync error:", err);
@@ -1577,8 +1572,8 @@
 
     async function deleteHiradc(id) {
       if (confirm("Hapus baris HIRADC ini?")) {
-        if (supabase && !String(id).startsWith('hiradc-')) {
-          try { await supabase.from('hiradc').delete().eq('id', id); } catch(e){}
+        if (sbClient && !String(id).startsWith('hiradc-')) {
+          try { await sbClient.from('hiradc').delete().eq('id', id); } catch(e){}
         }
         setHiradc(getHiradc().filter(h => String(h.id) !== String(id)));
         renderApp();
@@ -1693,7 +1688,7 @@
         isValidated: true
       };
 
-      if (supabase) {
+      if (sbClient) {
         try {
           const pgData = {
             case_no: rec.caseNo,
@@ -1708,9 +1703,9 @@
             tanggal: rec.date
           };
           if (id && !String(id).startsWith('rca-')) {
-            await supabase.from('rca').update(pgData).eq('id', id);
+            await sbClient.from('rca').update(pgData).eq('id', id);
           } else {
-            await supabase.from('rca').insert([pgData]);
+            await sbClient.from('rca').insert([pgData]);
           }
         } catch(err) {
           console.warn("Supabase RCA sync error:", err);
@@ -1728,8 +1723,8 @@
 
     async function deleteRca(id) {
       if (confirm("Hapus data RCA ini?")) {
-        if (supabase && !String(id).startsWith('rca-')) {
-          try { await supabase.from('rca').delete().eq('id', id); } catch(e){}
+        if (sbClient && !String(id).startsWith('rca-')) {
+          try { await sbClient.from('rca').delete().eq('id', id); } catch(e){}
         }
         setRca(getRca().filter(r => String(r.id) !== String(id)));
         renderApp();
@@ -1822,9 +1817,9 @@
         ${f.photo ? `<div><span class="font-bold block mb-1">Foto Bukti Lapangan:</span><img src="${f.photo}" class="w-full max-h-56 object-contain rounded border bg-slate-100 p-1"></div>` : ''}
         <div><label class="font-bold block mb-1">Catatan HSSE:</label><input type="text" id="finding-feedback-input" value="${f.feedback || ''}" class="w-full px-3 py-2 border rounded-lg text-xs"></div>
         <div class="flex justify-end gap-2 pt-3 border-t">
-          <button onclick="submitFindingDecision('${f.id}', 'Dikembalikan')" class="px-3 py-1.5 bg-red-600 text-white rounded font-medium">Kembalikan</button>
-          <button onclick="submitFindingDecision('${f.id}', 'Tervalidasi')" class="px-3 py-1.5 bg-emerald-600 text-white rounded font-medium">Validasi</button>
-          <button onclick="promoteFindingToRca('${f.id}')" class="px-3 py-1.5 bg-blue-700 text-white rounded font-medium">+ Eskalasi ke RCA</button>
+          <button onclick="submitFindingDecision('${f.id}', 'Dikembalikan')" class="px-3.5 py-1.5 bg-red-600 text-white rounded font-medium">Kembalikan</button>
+          <button onclick="submitFindingDecision('${f.id}', 'Tervalidasi')" class="px-3.5 py-1.5 bg-emerald-600 text-white rounded font-medium">Validasi</button>
+          <button onclick="promoteFindingToRca('${f.id}')" class="px-3.5 py-1.5 bg-blue-700 text-white rounded font-medium">+ Eskalasi ke RCA</button>
         </div>
       `;
       openModal('validate-finding-modal');
@@ -1832,8 +1827,8 @@
 
     async function submitFindingDecision(id, decision) {
       const fb = document.getElementById('finding-feedback-input').value;
-      if (supabase && !String(id).startsWith('find-')) {
-        try { await supabase.from('laporan_temuan').update({ status: decision, catatan_hsse: fb }).eq('id', id); } catch(e){}
+      if (sbClient && !String(id).startsWith('find-')) {
+        try { await sbClient.from('laporan_temuan').update({ status: decision, catatan_hsse: fb }).eq('id', id); } catch(e){}
       }
       setFindings(getFindings().map(f => String(f.id) === String(id) ? { ...f, status: decision, feedback: fb } : f));
       closeModal('validate-finding-modal');
@@ -1932,9 +1927,9 @@
       const description = document.getElementById('find-form-desc').value;
       const recommendation = document.getElementById('find-form-recom').value;
 
-      if (supabase) {
+      if (sbClient) {
         try {
-          await supabase.from('laporan_temuan').insert([{
+          await sbClient.from('laporan_temuan').insert([{
             kode_laporan: code,
             tanggal: date,
             lokasi: location,
@@ -1969,7 +1964,7 @@
       renderApp();
     }
 
-    // INISIALISASI SISTEM & SINKRONISASI SUPABASE
+    // INISIALISASI SISTEM & SINKRONISASI
     window.addEventListener('DOMContentLoaded', async () => {
       await syncWithSupabase();
       if (!currentUser) document.getElementById('login-modal').classList.remove('hidden');
