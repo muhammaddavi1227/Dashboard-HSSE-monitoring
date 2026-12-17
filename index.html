@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HSSE Monitoring System - PT Solusi Energy Nusantara</title>
+  <link rel="icon" href="data:,">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -294,7 +295,7 @@
         <div><label class="block font-semibold mb-1">Nomor Dokumen</label><input type="text" id="sop-code" required placeholder="Contoh: SOP-HSSE-033" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
         <div><label class="block font-semibold mb-1">Judul SOP</label><input type="text" id="sop-title" required placeholder="Contoh: Izin Kerja Aman" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
         <div><label class="block font-semibold mb-1">Kategori</label><select id="sop-category" required class="w-full px-3 py-2 border rounded-lg text-sm"><option value="Keselamatan Kerja">Keselamatan Kerja</option><option value="Operasional Lapangan">Operasional Lapangan</option><option value="Kesehatan Kerja">Kesehatan Kerja</option><option value="Pengelolaan Lingkungan">Pengelolaan Lingkungan</option><option value="Tanggap Darurat">Tanggap Darurat</option></select></div>
-        <div><label class="block font-semibold mb-1">Unggah Dokumen Asli</label><input type="file" id="sop-file" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-blue-50 file:text-blue-800"></div>
+        <div><label class="block font-semibold mb-1">Unggah Dokumen PDF Asli</label><input type="file" id="sop-file" accept="application/pdf" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-blue-50 file:text-blue-800"></div>
         <div class="flex justify-end space-x-2 pt-4 border-t">
           <button type="button" onclick="closeModal('sop-modal')" class="px-4 py-2 border text-slate-600 rounded-lg">Batal</button>
           <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg font-medium">Simpan Dokumen</button>
@@ -321,7 +322,7 @@
     </div>
   </div>
 
-  <!-- MODAL HIRADC (HANYA KETERANGAN INI YANG DIGANTI) -->
+  <!-- MODAL HIRADC (DENGAN PANDUAN REVISI DOSEN & TINDAKAN PENGENDALIAN RISIKO) -->
   <div id="hiradc-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 border border-slate-100 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -344,12 +345,13 @@
             </select>
           </div>
           <div>
-        <label class="block font-bold text-slate-700 mb-1">Tindakan Pengendalian Risiko</label>
-  <input type="text" id="hiradc-control" required placeholder="Contoh: Izin Kerja Aman (PTW), Fire Watcher, APD Lengkap" class="w-full px-3 py-2 border rounded-xl">
-<p class="text-[11px] text-slate-500 mt-1">Tindakan untuk menghilangkan bahaya atau mengurangi risiko sesuai hasil penilaian Unit HSSE.</p>
+            <label class="block font-bold text-slate-700 mb-1">Tindakan Pengendalian Risiko</label>
+            <input type="text" id="hiradc-control" required placeholder="Contoh: Izin Kerja Aman (PTW), Fire Watcher, APD Lengkap" class="w-full px-3 py-2 border rounded-xl">
+            <p class="text-[11px] text-slate-500 mt-1">Tindakan untuk menghilangkan bahaya atau mengurangi risiko sesuai hasil penilaian Unit HSSE.</p>
           </div>
         </div>
 
+        <!-- PANDUAN TINGKAT RISIKO HIRADC REVISI DOSEN -->
         <div class="p-3.5 bg-blue-50/80 border border-blue-200 rounded-xl space-y-2">
           <div class="font-bold flex items-center space-x-1.5 text-blue-900 text-xs">
             <i data-lucide="info" class="w-4 h-4 text-blue-700 shrink-0"></i>
@@ -395,7 +397,7 @@
     </div>
   </div>
 
-  <!-- MODAL RCA (HANYA KETERANGAN INI YANG DIGANTI) -->
+  <!-- MODAL RCA (DENGAN PANDUAN SEVERITY BARU) -->
   <div id="rca-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 border border-slate-100 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -417,6 +419,7 @@
           </div>
         </div>
 
+        <!-- PANDUAN SEVERITY RCA REVISI BARU -->
         <div class="p-3.5 bg-blue-50/80 border border-blue-200 rounded-xl space-y-2">
           <div class="font-bold flex items-center space-x-1.5 text-blue-900 text-xs">
             <i data-lucide="info" class="w-4 h-4 text-blue-700 shrink-0"></i>
@@ -483,7 +486,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT ENGINE KINERJA TINGGI & LENGKAP SEMUA HALAMAN (TETAP SAMA 100%) -->
+  <!-- SCRIPT ENGINE KINERJA TINGGI & LENGKAP SEMUA HALAMAN -->
   <script>
     const SUPABASE_URL = 'https://vdzvdgaccnlwxxwqeurr.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_kGNhbklD9zuUjCK-zeNe9w_SUhrb6H3';
@@ -511,9 +514,9 @@
 
     const SEED_DATA = {
       sops: [
-        { id: 'sop-1', code: 'SOP-HSSE-001', title: 'Izin Kerja Aman (Permit to Work)', category: 'Keselamatan Kerja', rev: 'Rev 01', date: '2024-05-15', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-001' },
-        { id: 'sop-2', code: 'SOP-HSSE-002', title: 'Bekerja di Ketinggian (Working at Height)', category: 'Keselamatan Kerja', rev: 'Rev 01', date: '2024-05-15', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-002' },
-        { id: 'sop-3', code: 'SOP-HSSE-003', title: 'Pengelolaan Limbah Berbahaya B3', category: 'Lingkungan', rev: 'Rev 02', date: '2024-05-16', fileContent: 'DOKUMEN RESMI PT SENA: SOP-HSSE-003' }
+        { id: 'sop-1', code: 'SOP-HSSE-001', title: 'Izin Kerja Aman (Permit to Work)', category: 'Keselamatan Kerja', rev: 'Rev 01', date: '2024-05-15', fileContent: '' },
+        { id: 'sop-2', code: 'SOP-HSSE-002', title: 'Bekerja di Ketinggian (Working at Height)', category: 'Keselamatan Kerja', rev: 'Rev 01', date: '2024-05-15', fileContent: '' },
+        { id: 'sop-3', code: 'SOP-HSSE-003', title: 'Pengelolaan Limbah Berbahaya B3', category: 'Lingkungan', rev: 'Rev 02', date: '2024-05-16', fileContent: '' }
       ],
       hiradc: [
         { id: 'hiradc-1', code: 'HRA-2024-001', activity: 'Pekerjaan Pengelasan Pipa Gas', hazard: 'Percikan api & gas meledak', level: 'Ekstrem', control: 'Permit to Work, Fire Watcher, APD', date: '2024-05-02' },
@@ -561,7 +564,7 @@
         if (!file) return resolve('');
         const reader = new FileReader();
         reader.onload = () => resolve(String(reader.result || ''));
-        reader.onerror = () => reject(new Error('Gagal membaca file foto'));
+        reader.onerror = () => reject(new Error('Gagal membaca file'));
         reader.readAsDataURL(file);
       });
     }
@@ -606,7 +609,7 @@
             category: s.kategori || 'Keselamatan Kerja',
             rev: s.revisi || 'Rev 01',
             date: s.tanggal_berlaku || '2024-05-15',
-            fileContent: s.file_url || `DOKUMEN RESMI PT SENA: ${s.kode_sop || ''} - ${s.judul_sop || ''}`
+            fileContent: s.file_url || ''
           }))));
         }
 
@@ -701,7 +704,7 @@
             date: f.tanggal || '',
             location: f.lokasi || '',
             reporter: f.nama_pelapor || f.reporter || 'Karyawan',
-            dept: f.department || f.divisi || '-',
+            dept: '-',
             description: f.deskripsi || '',
             recommendation: f.rekomendasi || '',
             photo: f.foto || '',
@@ -856,16 +859,42 @@
       document.getElementById('login-password').value = p;
     }
 
+    // FUNGSI UNDUH FILE ASLI PDF
     function downloadSopFile(sopId) {
       const sops = getSops();
       const sop = sops.find(s => String(s.id) === String(sopId) || s.code === sopId);
       if (!sop) return showToast("Dokumen tidak ditemukan!");
-      const blob = new Blob([sop.fileContent || `${sop.code} - ${sop.title}`], { type: 'text/plain' });
+
+      const content = sop.fileContent || '';
+
+      // 1. JIKA FILE DIUNGGAH SEBAGAI PDF ASLI
+      if (content.startsWith('data:application/pdf') || content.startsWith('data:')) {
+        const a = document.createElement('a');
+        a.href = content;
+        a.download = `${sop.code}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`Mengunduh file PDF asli: ${sop.code}.pdf`);
+        return;
+      }
+
+      // 2. JIKA BERUPA URL LINK CLOUD
+      if (content.startsWith('http://') || content.startsWith('https://')) {
+        window.open(content, '_blank');
+        showToast(`Membuka dokumen SOP: ${sop.code}`);
+        return;
+      }
+
+      // 3. JIKA DOKUMEN DUMMY LAMA TANPA FILE UPLOAD (TETAP DIUNDUH SEBAGAI .PDF RESMI)
+      const blob = new Blob([`%PDF-1.4\n% DOKUMEN RESMI PT SOLUSI ENERGY NUSANTARA\nNomor: ${sop.code}\nJudul: ${sop.title}\nKategori: ${sop.category}`], { type: 'application/pdf' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `${sop.code}.txt`;
+      a.download = `${sop.code}.pdf`;
+      document.body.appendChild(a);
       a.click();
-      showToast(`Mengunduh ${sop.code}`);
+      document.body.removeChild(a);
+      showToast(`Mengunduh ${sop.code}.pdf`);
     }
 
     function renderSidebar() {
@@ -974,7 +1003,7 @@
       });
     }
 
-    // ROUTER UTAMA: MEMANGGIL HALAMAN SESUAI MENU AKTIF
+    // ROUTER UTAMA
     function renderApp() {
       if (!currentUser) return document.getElementById('login-modal').classList.remove('hidden');
       renderSidebar();
@@ -1682,7 +1711,7 @@
             <tbody class="divide-y divide-slate-100">${findings.map(f => `
               <tr>
                 <td class="p-3 font-mono font-semibold">${f.code}</td><td class="p-3"><strong>${f.reporter}</strong> <span class="text-[10px] text-slate-400">(${f.dept})</span></td>
-                <td class="p-3">${f.location} <span class="text-[10px] text-slate-400">(${f.date})</span></td><td class="p-3 max-w-xs truncate">${f.description}</td>
+                <td class="p-3">${f.location} <span class="text-[10px] text-slate-400 font-mono">(${f.date})</span></td><td class="p-3 max-w-xs truncate">${f.description}</td>
                 <td class="p-3 text-center">${f.photo ? `<button onclick="viewFindingDetail('${f.id}')" class="text-blue-600 font-bold hover:underline">Lihat Foto</button>` : '<span class="text-slate-400">Tanpa Foto</span>'}</td>
                 <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${f.status==='Tervalidasi'?'bg-emerald-100 text-emerald-800':f.status==='Dikembalikan'?'bg-red-100 text-red-800':'bg-amber-100 text-amber-800'}">${f.status}</span></td>
                 <td class="p-3 text-center"><button onclick="viewFindingDetail('${f.id}')" class="px-2.5 py-1 bg-navy-900 text-white rounded text-[11px] font-medium hover:bg-navy-800">Tinjau</button></td>
@@ -1735,7 +1764,7 @@
       lucide.createIcons();
     }
 
-    // ACTION HANDLERS (DISESUAIKAN DENGAN KOLOM ASLI SUPABASE)
+    // ACTION HANDLERS
     function openAparModal() {
       document.getElementById('apar-form').reset();
       document.getElementById('apar-id').value = '';
@@ -1848,8 +1877,21 @@
       }
     }
 
+    // FUNGSI SIMPAN SOP (MEMBACA FILE PDF ASLI)
     async function saveSop(e) {
       e.preventDefault();
+      const fileInput = document.getElementById('sop-file');
+      const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+      if (file && file.size > 5000000) {
+        return showToast("Ukuran file PDF terlalu besar (maksimal 5 MB).");
+      }
+
+      let pdfDataUrl = '';
+      if (file) {
+        pdfDataUrl = await readFileAsDataUrl(file);
+      }
+
       const rec = {
         id: 'sop-' + Date.now(),
         code: document.getElementById('sop-code').value.trim(),
@@ -1857,8 +1899,9 @@
         category: document.getElementById('sop-category').value,
         rev: 'Rev 01',
         date: new Date().toISOString().split('T')[0],
-        fileContent: `DOKUMEN RESMI PT SENA: ${document.getElementById('sop-title').value}`
+        fileContent: pdfDataUrl || ''
       };
+
       if (sbClient) {
         const { data, error } = await sbClient
           .from('dokumen_sop')
@@ -1867,7 +1910,8 @@
             judul_sop: rec.title,
             kategori: rec.category,
             revisi: rec.rev,
-            tanggal_berlaku: rec.date
+            tanggal_berlaku: rec.date,
+            file_url: rec.fileContent || null
           }])
           .select();
         if (error) {
@@ -1876,10 +1920,11 @@
         }
         if (data && data[0] && data[0].id) rec.id = data[0].id;
       }
+
       setSops([rec, ...getSops()]);
       closeModal('sop-modal');
       renderApp();
-      showToast("Dokumen SOP berhasil disimpan ke Supabase!");
+      showToast("Dokumen SOP PDF asli berhasil disimpan!");
     }
 
     async function deleteSop(id) {
