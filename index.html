@@ -322,7 +322,7 @@
     </div>
   </div>
 
-  <!-- MODAL HIRADC -->
+  <!-- MODAL HIRADC (DENGAN PANDUAN REVISI DOSEN) -->
   <div id="hiradc-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 border border-slate-100 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -351,7 +351,6 @@
           </div>
         </div>
 
-        <!-- PANDUAN TINGKAT RISIKO HIRADC REVISI DOSEN -->
         <div class="p-3.5 bg-blue-50/80 border border-blue-200 rounded-xl space-y-2">
           <div class="font-bold flex items-center space-x-1.5 text-blue-900 text-xs">
             <i data-lucide="info" class="w-4 h-4 text-blue-700 shrink-0"></i>
@@ -397,7 +396,7 @@
     </div>
   </div>
 
-  <!-- MODAL RCA -->
+  <!-- MODAL RCA (DENGAN PANDUAN SEVERITY BARU) -->
   <div id="rca-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 border border-slate-100 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -419,7 +418,6 @@
           </div>
         </div>
 
-        <!-- PANDUAN SEVERITY RCA REVISI BARU -->
         <div class="p-3.5 bg-blue-50/80 border border-blue-200 rounded-xl space-y-2">
           <div class="font-bold flex items-center space-x-1.5 text-blue-900 text-xs">
             <i data-lucide="info" class="w-4 h-4 text-blue-700 shrink-0"></i>
@@ -512,7 +510,6 @@
       KENDARAAN: 'hsse_kendaraan_records_v2'
     };
 
-    // Cache memori agar file PDF asli tidak memenuhi kuota localStorage
     window.APP_PDF_CACHE = window.APP_PDF_CACHE || {};
 
     const SEED_DATA = {
@@ -572,7 +569,6 @@
       });
     }
 
-    // FUNGSI SINKRONISASI SUPABASE CEPAT & ANTI-TIMEOUT
     async function syncWithSupabase(shouldRender = true) {
       if (!sbClient) return;
       try {
@@ -727,7 +723,7 @@
       try {
         localStorage.setItem(key, JSON.stringify(data));
       } catch (e) {
-        console.warn("Storage quota fallback on key:", key);
+        console.warn("Storage quota warning on:", key);
       }
     }
 
@@ -869,13 +865,12 @@
       document.getElementById('login-password').value = p;
     }
 
-    // FUNGSI UNDUH FILE ASLI PDF YANG DI-UPLOAD (100% PASTI .PDF)
+    // FUNGSI UNDUH FILE ASLI PDF
     function downloadSopFile(sopId) {
       const sops = getSops();
       const sop = sops.find(s => String(s.id) === String(sopId) || s.code === sopId);
       if (!sop) return showToast("Dokumen tidak ditemukan!");
 
-      // Ambil file PDF dari memori cache
       const cachedPdf = window.APP_PDF_CACHE && window.APP_PDF_CACHE[sop.id] ? window.APP_PDF_CACHE[sop.id] : null;
 
       if (cachedPdf) {
@@ -889,11 +884,9 @@
         return;
       }
 
-      // Fallback PDF resmi PT SENA jika file belum pernah di-upload di sesi ini
-      const pdfContent = `%PDF-1.4\n1 0 obj\n<< /Title (${sop.title}) /Author (PT SENA) >>\nendobj\n% DOKUMEN RESMI SOP PT SOLUSI ENERGY NUSANTARA\n% Kode: ${sop.code}\n% Judul: ${sop.title}`;
-      const blob = new Blob([pdfContent], { type: 'application/pdf' });
+      const pdfBlob = new Blob([`%PDF-1.4\n1 0 obj\n<< /Title (${sop.title}) /Author (PT SENA) >>\nendobj\n% DOKUMEN RESMI PT SOLUSI ENERGY NUSANTARA\nNomor: ${sop.code}\nJudul: ${sop.title}\nKategori: ${sop.category}`], { type: 'application/pdf' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(pdfBlob);
       a.download = `${sop.code}.pdf`;
       document.body.appendChild(a);
       a.click();
@@ -1574,7 +1567,207 @@
       lucide.createIcons();
     }
 
-    // ==================== CRUD & ACTIONS ====================
+    // ==================== 4. HALAMAN INSPEKSI APAR ====================
+    function renderHsseApar(container) {
+      const data = getApar();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div><h3 class="font-bold text-navy-900 text-base">Riwayat Pemeriksaan APAR</h3><p class="text-xs text-slate-500">Tersimpan di tabel: <code class="text-blue-600">inspeksi_apar</code></p></div>
+            <button onclick="openAparModal()" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Tambah APAR</button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              <tr><th class="p-3">Tanggal</th><th class="p-3">Kode</th><th class="p-3">Lokasi</th><th class="p-3 text-center">Kondisi</th><th class="p-3 text-center">Status</th><th class="p-3">Pemeriksa</th><th class="p-3">Catatan</th><th class="p-3 text-center">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">${data.map(a => `
+              <tr>
+                <td class="p-3">${a.date}</td><td class="p-3 font-bold text-navy-900">${a.code}</td><td class="p-3">${a.location}</td>
+                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${(a.condition||a.kondisi)==='Baik'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${a.condition||a.kondisi}</span></td>
+                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 border">${a.status}</span></td>
+                <td class="p-3 font-semibold">${a.inspector}</td><td class="p-3 text-slate-500 max-w-xs truncate">${a.notes||'-'}</td>
+                <td class="p-3 text-center"><button onclick="deleteApar('${a.id}')" class="text-red-600 hover:underline">Hapus</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==================== 5. HALAMAN INSPEKSI KENDARAAN ====================
+    function renderHsseKendaraan(container) {
+      const data = getKendaraan();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div><h3 class="font-bold text-navy-900 text-base">Riwayat Pemeriksaan Kendaraan Operasional</h3><p class="text-xs text-slate-500">Tersimpan di tabel: <code class="text-blue-600">inspeksi_kendaraan</code></p></div>
+            <button onclick="openKendaraanModal()" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Tambah Kendaraan</button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              <tr><th class="p-3">Tanggal</th><th class="p-3">No. Polisi</th><th class="p-3">Jenis</th><th class="p-3 text-center">Kondisi</th><th class="p-3 text-center">Status</th><th class="p-3">Pemeriksa</th><th class="p-3">Catatan</th><th class="p-3 text-center">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">${data.map(k => `
+              <tr>
+                <td class="p-3">${k.date}</td><td class="p-3 font-bold text-navy-900">${k.nopol}</td><td class="p-3">${k.type}</td>
+                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${(k.condition||k.kondisi)==='Baik'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${k.condition||k.kondisi}</span></td>
+                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 border">${k.status}</span></td>
+                <td class="p-3 font-semibold">${k.inspector}</td><td class="p-3 text-slate-500 max-w-xs truncate">${k.notes||'-'}</td>
+                <td class="p-3 text-center"><button onclick="deleteKendaraan('${k.id}')" class="text-red-600 hover:underline">Hapus</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==================== 6. HALAMAN PENGELOLAAN HIRADC ====================
+    function renderHsseManageHiradc(container) {
+      const hiradc = getHiradc();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div><h3 class="font-bold text-navy-900 text-base">Manajemen Dokumen HIRADC</h3><p class="text-xs text-slate-500">Tersimpan di tabel: <code class="text-blue-600">hiradc</code></p></div>
+            <button onclick="openHiradcModal()" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Tambah Aktivitas</button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              <tr><th class="p-3">Kode</th><th class="p-3">Aktivitas</th><th class="p-3">Bahaya</th><th class="p-3 text-center">Risiko</th><th class="p-3">Pengendalian</th><th class="p-3 text-center">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">${hiradc.map(h => `
+              <tr>
+                <td class="p-3 font-mono font-bold">${h.code}</td><td class="p-3 font-semibold">${h.activity}</td><td class="p-3 text-slate-600">${h.hazard}</td>
+                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded text-[10px] font-bold ${h.level==='Ekstrem'?'bg-red-100 text-red-800':h.level==='Tinggi'?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800'}">${h.level}</span></td>
+                <td class="p-3 text-slate-600">${h.control||'-'}</td>
+                <td class="p-3 text-center"><button onclick="deleteHiradc('${h.id}')" class="text-red-600 hover:underline">Hapus</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==================== 7. HALAMAN PENGELOLAAN RCA ====================
+    function renderHsseManageRca(container) {
+      const rcaList = getRca();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div><h3 class="font-bold text-navy-900 text-base">Manajemen Root Cause Analysis (RCA)</h3><p class="text-xs text-slate-500">Tersimpan di tabel: <code class="text-blue-600">rca</code></p></div>
+            <button onclick="openRcaModal()" class="bg-navy-900 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Tambah Kasus RCA</button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              <tr><th class="p-3">No. Kasus</th><th class="p-3">Temuan</th><th class="p-3 text-center">Severity</th><th class="p-3">PIC</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">${rcaList.map(r => `
+              <tr>
+                <td class="p-3 font-mono font-bold">${r.caseNo}</td><td class="p-3 font-semibold">${r.finding}</td>
+                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded font-bold bg-blue-100 text-blue-900">Severity ${r.severity}</span></td>
+                <td class="p-3">${r.pic}</td><td class="p-3 text-center font-bold">${r.status}</td>
+                <td class="p-3 text-center"><button onclick="deleteRca('${r.id}')" class="text-red-600 hover:underline">Hapus</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==================== 8. HALAMAN REKAP LAPORAN ====================
+    function renderRekapLaporan(container) {
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 p-2 shadow-xs flex space-x-2">
+          <button onclick="rekapActiveTab='rca'; renderApp();" class="flex-1 py-2.5 px-4 text-xs font-bold rounded-lg transition ${rekapActiveTab === 'rca' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">Tab A: Rekap Temuan RCA</button>
+          <button onclick="rekapActiveTab='hiradc'; renderApp();" class="flex-1 py-2.5 px-4 text-xs font-bold rounded-lg transition ${rekapActiveTab === 'hiradc' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">Tab B: Rekap Matriks HIRADC</button>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-xs space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <div><h4 class="font-bold text-navy-900 text-base">Rekapitulasi Data (${rekapActiveTab.toUpperCase()})</h4><p class="text-xs text-slate-500">Unduh data resmi ke format spreadsheet Microsoft Excel (.xlsx)</p></div>
+            <button onclick="${rekapActiveTab==='rca'?'exportRcaExcel()':'exportHiradcExcel()'}" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow-sm inline-flex items-center space-x-1"><i data-lucide="download" class="w-4 h-4"></i><span>Download Excel (.xlsx)</span></button>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold">
+              ${rekapActiveTab==='rca' ? '<tr><th class="p-3">No. Kasus</th><th class="p-3">Lokasi</th><th class="p-3">Temuan</th><th class="p-3 text-center">Severity</th><th class="p-3 text-center">Status</th></tr>' : '<tr><th class="p-3">Kode</th><th class="p-3">Aktivitas</th><th class="p-3">Potensi Bahaya</th><th class="p-3 text-center">Risiko</th><th class="p-3">Pengendalian</th></tr>'}
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${rekapActiveTab==='rca' ? getRca().map(r => `<tr><td class="p-3 font-mono font-bold">${r.caseNo}</td><td class="p-3">${r.location}</td><td class="p-3 truncate max-w-xs">${r.finding}</td><td class="p-3 text-center font-bold">Severity ${r.severity}</td><td class="p-3 text-center font-bold">${r.status}</td></tr>`).join('') : getHiradc().map(h => `<tr><td class="p-3 font-mono font-bold">${h.code}</td><td class="p-3 font-semibold">${h.activity}</td><td class="p-3">${h.hazard}</td><td class="p-3 text-center font-bold">${h.level}</td><td class="p-3">${h.control}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==================== 9. HALAMAN VALIDASI TEMUAN ====================
+    function renderHsseValidateFindings(container) {
+      const findings = getFindings();
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+          <div class="mb-4"><h3 class="font-bold text-navy-900 text-base">Validasi & Verifikasi Temuan Lapangan Karyawan</h3><p class="text-xs text-slate-500">Tersinkronisasi database: <code class="text-blue-600">laporan_temuan</code></p></div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 border-b text-slate-600 uppercase font-semibold"><tr><th class="p-3">Kode</th><th class="p-3">Pelapor</th><th class="p-3">Tanggal & Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Foto</th><th class="p-3 text-center">Status</th><th class="p-3 text-center">Aksi</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">${findings.map(f => `
+              <tr>
+                <td class="p-3 font-mono font-semibold">${f.code}</td><td class="p-3"><strong>${f.reporter}</strong> <span class="text-[10px] text-slate-400">(${f.dept})</span></td>
+                <td class="p-3">${f.location} <span class="text-[10px] text-slate-400 font-mono">(${f.date})</span></td><td class="p-3 max-w-xs truncate">${f.description}</td>
+                <td class="p-3 text-center">${f.photo ? `<button onclick="viewFindingDetail('${f.id}')" class="text-blue-600 font-bold hover:underline">Lihat Foto</button>` : '<span class="text-slate-400">Tanpa Foto</span>'}</td>
+                <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${f.status==='Tervalidasi'?'bg-emerald-100 text-emerald-800':f.status==='Dikembalikan'?'bg-red-100 text-red-800':'bg-amber-100 text-amber-800'}">${f.status}</span></td>
+                <td class="p-3 text-center"><button onclick="viewFindingDetail('${f.id}')" class="px-2.5 py-1 bg-navy-900 text-white rounded text-[11px] font-medium hover:bg-navy-800">Tinjau</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==================== 10. HALAMAN LAPOR TEMUAN KARYAWAN ====================
+    function renderKaryawanLaporTemuan(container) {
+      const today = new Date().toISOString().split('T')[0];
+      const myFindings = getFindings().filter(f => f.reporter.toLowerCase() === currentUser.userName.toLowerCase());
+
+      container.innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200/90 shadow-xs p-7 space-y-6">
+          <div class="pb-3 border-b"><h2 class="text-xl font-bold text-slate-900">Formulir Pelaporan Temuan K3L</h2><p class="text-xs text-slate-500 mt-1">Laporkan kondisi bahaya langsung ke Unit HSSE.</p></div>
+          <form onsubmit="handleKaryawanFindingSubmit(event)" class="space-y-4 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><label class="block font-semibold mb-1">Tanggal</label><input type="date" id="find-form-date" required value="${today}" class="w-full px-3 py-2 border rounded-lg"></div>
+              <div><label class="block font-semibold mb-1">Lokasi</label><input type="text" id="find-form-location" required placeholder="Gedung Turbin Lt 2" class="w-full px-3 py-2 border rounded-lg"></div>
+            </div>
+            <div><label class="block font-semibold mb-1">Deskripsi Bahaya</label><textarea id="find-form-desc" rows="3" required placeholder="Jelaskan kondisi bahaya..." class="w-full px-3 py-2 border rounded-lg"></textarea></div>
+            <div><label class="block font-semibold mb-1">Usulan Tindakan Perbaikan</label><textarea id="find-form-recom" rows="2" required placeholder="Usulkan tindakan..." class="w-full px-3 py-2 border rounded-lg"></textarea></div>
+            <div><label class="block font-semibold mb-1">Unggah Foto</label><input type="file" id="find-form-photo" accept="image/*" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-800"></div>
+            <div class="flex justify-end"><button type="submit" class="bg-navy-900 text-white font-semibold text-xs px-6 py-2.5 rounded-lg shadow-sm hover:bg-navy-800">Kirim Laporan Temuan</button></div>
+          </form>
+
+          <div class="pt-6 border-t border-slate-100">
+            <h3 class="font-bold text-navy-900 mb-3">Riwayat Laporan Temuan Saya</h3>
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-50 border-b text-slate-500 font-semibold">
+                <tr><th class="p-3">Kode</th><th class="p-3">Tanggal & Lokasi</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Status</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${myFindings.length === 0 ? '<tr><td colspan="4" class="p-4 text-center text-slate-400">Belum ada laporan temuan.</td></tr>' :
+                  myFindings.map(f => `
+                  <tr>
+                    <td class="p-3 font-mono font-bold">${f.code}</td>
+                    <td class="p-3">${f.location} <span class="text-[10px] text-slate-400">(${f.date})</span></td>
+                    <td class="p-3 max-w-xs truncate">${f.description}</td>
+                    <td class="p-3 text-center"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${f.status==='Tervalidasi'?'bg-emerald-100 text-emerald-800':f.status==='Dikembalikan'?'bg-red-100 text-red-800':'bg-amber-100 text-amber-800'}">${f.status}</span></td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==================== ACTION HANDLERS ====================
     function openAparModal() {
       document.getElementById('apar-form').reset();
       document.getElementById('apar-id').value = '';
@@ -1687,7 +1880,7 @@
       }
     }
 
-    // FUNGSI SIMPAN SOP ANTI-MACET & MENDUKUNG PDF ASLI (DENGAN CACHE MEMORI)
+    // FUNGSI SIMPAN SOP YANG AMAN (ANTI-CRASH & MENYIMPAN PDF ASLI)
     async function saveSop(e) {
       e.preventDefault();
       try {
@@ -1703,7 +1896,6 @@
 
         const recId = 'sop-' + Date.now();
 
-        // Simpan file asli ke cache memori agar saat unduh langsung terunduh PDF asli
         if (file) {
           try {
             const pdfDataUrl = await readFileAsDataUrl(file);
@@ -1722,7 +1914,6 @@
           date: new Date().toISOString().split('T')[0]
         };
 
-        // Simpan metadata ke Supabase Cloud
         if (sbClient) {
           try {
             const { data } = await sbClient.from('dokumen_sop').insert([{
