@@ -582,14 +582,14 @@
           { data: dbApdReq, error: errApdReq },
           { data: dbFindings, error: errFindings }
         ] = await Promise.all([
-          sbClient.from('dokumen_sop').select('*').order('id', { ascending: false }),
-          sbClient.from('hiradc').select('*').order('id', { ascending: false }),
-          sbClient.from('rca').select('*').order('temuan_id', { ascending: false }),
-          sbClient.from('inspeksi_apar').select('*').order('id', { ascending: false }),
-          sbClient.from('inspeksi_kendaraan').select('*').order('id', { ascending: false }),
-          sbClient.from('permintaan_dokumen').select('*').order('id', { ascending: false }),
-          sbClient.from('peminjaman_apd').select('*').order('id', { ascending: false }),
-          sbClient.from('laporan_temuan').select('*').order('id', { ascending: false })
+          sbClient.from('dokumen_sop').select('*'),
+          sbClient.from('hiradc').select('*'),
+          sbClient.from('rca').select('*'),
+          sbClient.from('inspeksi_apar').select('*'),
+          sbClient.from('inspeksi_kendaraan').select('*'),
+          sbClient.from('permintaan_dokumen').select('*'),
+          sbClient.from('peminjaman_apd').select('*'),
+          sbClient.from('laporan_temuan').select('*')
         ]);
 
         if (errSop) console.warn("Sync dokumen_sop:", errSop.message);
@@ -602,7 +602,8 @@
         if (errFindings) console.warn("Sync laporan_temuan:", errFindings.message);
 
         if (dbSop && dbSop.length > 0) {
-          localStorage.setItem(STORAGE_KEYS.SOPS, JSON.stringify(dbSop.map(s => ({
+          const sortedSop = [...dbSop].sort((a, b) => (b.id || 0) - (a.id || 0));
+          localStorage.setItem(STORAGE_KEYS.SOPS, JSON.stringify(sortedSop.map(s => ({
             id: s.id,
             code: s.kode_sop || '',
             title: s.judul_sop || '',
@@ -614,7 +615,8 @@
         }
 
         if (dbHiradc && dbHiradc.length > 0) {
-          localStorage.setItem(STORAGE_KEYS.HIRADC, JSON.stringify(dbHiradc.map(h => ({
+          const sortedHiradc = [...dbHiradc].sort((a, b) => (b.id || 0) - (a.id || 0));
+          localStorage.setItem(STORAGE_KEYS.HIRADC, JSON.stringify(sortedHiradc.map(h => ({
             id: h.id,
             code: h.kode_hiradc || '',
             activity: h.aktivitas || '',
@@ -626,7 +628,8 @@
         }
 
         if (dbRca && dbRca.length > 0) {
-          localStorage.setItem(STORAGE_KEYS.RCA, JSON.stringify(dbRca.map(r => ({
+          const sortedRca = [...dbRca].sort((a, b) => (b.temuan_id || 0) - (a.temuan_id || 0));
+          localStorage.setItem(STORAGE_KEYS.RCA, JSON.stringify(sortedRca.map(r => ({
             id: r.temuan_id,
             caseNo: r.case_no || `RCA-${r.temuan_id}`,
             finding: r.finding || '',
@@ -643,7 +646,8 @@
         }
 
         if (dbApar && dbApar.length > 0) {
-          localStorage.setItem(STORAGE_KEYS.APAR, JSON.stringify(dbApar.map(a => ({
+          const sortedApar = [...dbApar].sort((a, b) => (b.id || 0) - (a.id || 0));
+          localStorage.setItem(STORAGE_KEYS.APAR, JSON.stringify(sortedApar.map(a => ({
             id: a.id,
             date: a.tanggal || '',
             code: a.kode_apar || '',
@@ -656,7 +660,8 @@
         }
 
         if (dbKdr && dbKdr.length > 0) {
-          localStorage.setItem(STORAGE_KEYS.KENDARAAN, JSON.stringify(dbKdr.map(k => ({
+          const sortedKdr = [...dbKdr].sort((a, b) => (b.id || 0) - (a.id || 0));
+          localStorage.setItem(STORAGE_KEYS.KENDARAAN, JSON.stringify(sortedKdr.map(k => ({
             id: k.id,
             date: k.tanggal || '',
             nopol: k.nomor_polisi || '',
@@ -669,7 +674,8 @@
         }
 
         if (dbDocReq && dbDocReq.length > 0) {
-          localStorage.setItem(STORAGE_KEYS.DOC_REQS, JSON.stringify(dbDocReq.map(d => ({
+          const sortedDoc = [...dbDocReq].sort((a, b) => (b.id || 0) - (a.id || 0));
+          localStorage.setItem(STORAGE_KEYS.DOC_REQS, JSON.stringify(sortedDoc.map(d => ({
             id: d.id,
             reqCode: `REQ-DOC-${String(d.id).padStart(3, '0')}`,
             sopId: d.sop_id || '',
@@ -683,7 +689,8 @@
         }
 
         if (dbApdReq && dbApdReq.length > 0) {
-          localStorage.setItem(STORAGE_KEYS.APD_REQS, JSON.stringify(dbApdReq.map(a => ({
+          const sortedApd = [...dbApdReq].sort((a, b) => (b.id || 0) - (a.id || 0));
+          localStorage.setItem(STORAGE_KEYS.APD_REQS, JSON.stringify(sortedApd.map(a => ({
             id: a.id,
             reqCode: a.kode_pinjam || `REQ-APD-${String(a.id).padStart(3, '0')}`,
             requester: a.nama_pemohon || 'Karyawan',
@@ -698,7 +705,8 @@
         }
 
         if (dbFindings && dbFindings.length > 0) {
-          localStorage.setItem(STORAGE_KEYS.FINDINGS, JSON.stringify(dbFindings.map(f => ({
+          const sortedFind = [...dbFindings].sort((a, b) => (b.id || 0) - (a.id || 0));
+          localStorage.setItem(STORAGE_KEYS.FINDINGS, JSON.stringify(sortedFind.map(f => ({
             id: f.id,
             code: f.kode_laporan || `LAP-K3L-${String(f.id).padStart(3, '0')}`,
             date: f.tanggal || '',
