@@ -227,7 +227,6 @@
       <div id="main-content" class="p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"></div>
     </main>
   </div>
-
   <!-- MODAL DIALOGS -->
   <div id="apar-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 border border-slate-200">
@@ -294,7 +293,7 @@
         <div><label class="block font-semibold mb-1">Nomor Dokumen</label><input type="text" id="sop-code" required placeholder="Contoh: SOP-HSSE-033" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
         <div><label class="block font-semibold mb-1">Judul SOP</label><input type="text" id="sop-title" required placeholder="Contoh: Izin Kerja Aman" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
         <div><label class="block font-semibold mb-1">Kategori</label><select id="sop-category" required class="w-full px-3 py-2 border rounded-lg text-sm"><option value="Keselamatan Kerja">Keselamatan Kerja</option><option value="Operasional Lapangan">Operasional Lapangan</option><option value="Kesehatan Kerja">Kesehatan Kerja</option><option value="Pengelolaan Lingkungan">Pengelolaan Lingkungan</option><option value="Tanggap Darurat">Tanggap Darurat</option></select></div>
-        <div><label class="block font-semibold mb-1">Unggah Dokumen PDF Asli</label><input type="file" id="sop-file" accept="application/pdf" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-blue-50 file:text-blue-800"></div>
+        <div><label class="block font-semibold mb-1">Unggah Dokumen PDF Asli (Maks. 2 MB)</label><input type="file" id="sop-file" accept="application/pdf" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-blue-50 file:text-blue-800"></div>
         <div class="flex justify-end space-x-2 pt-4 border-t">
           <button type="button" onclick="closeModal('sop-modal')" class="px-4 py-2 border text-slate-600 rounded-lg">Batal</button>
           <button type="submit" class="px-4 py-2 bg-navy-900 text-white rounded-lg font-medium">Simpan Dokumen</button>
@@ -482,7 +481,6 @@
       <div id="validate-modal-content" class="mt-4 space-y-3.5 text-xs"></div>
     </div>
   </div>
-
   <!-- SCRIPT ENGINE KINERJA TINGGI & LENGKAP -->
   <script>
     const SUPABASE_URL = 'https://vdzvdgaccnlwxxwqeurr.supabase.co';
@@ -581,7 +579,7 @@
           { data: dbApdReq },
           { data: dbFindings }
         ] = await Promise.all([
-          sbClient.from('dokumen_sop').select('*'),
+          sbClient.from('dokumen_sop').select('id, kode_sop, judul_sop, kategori, revisi, tanggal_berlaku'),
           sbClient.from('hiradc').select('*'),
           sbClient.from('rca').select('*'),
           sbClient.from('inspeksi_apar').select('*'),
@@ -662,7 +660,7 @@
           })));
         }
 
-        if (dbDocReq && dbDocReq.length > 0) {
+        if (Array.isArray(dbDocReq)) {
           const sorted = [...dbDocReq].sort((a,b) => (b.id||0) - (a.id||0));
           safeStorageSet(STORAGE_KEYS.DOC_REQS, sorted.map(d => ({
             id: d.id,
@@ -677,7 +675,7 @@
           })));
         }
 
-        if (dbApdReq && dbApdReq.length > 0) {
+        if (Array.isArray(dbApdReq)) {
           const sorted = [...dbApdReq].sort((a,b) => (b.id||0) - (a.id||0));
           safeStorageSet(STORAGE_KEYS.APD_REQS, sorted.map(a => ({
             id: a.id,
@@ -693,7 +691,7 @@
           })));
         }
 
-        if (dbFindings && dbFindings.length > 0) {
+        if (Array.isArray(dbFindings)) {
           const sorted = [...dbFindings].sort((a,b) => (b.id||0) - (a.id||0));
           safeStorageSet(STORAGE_KEYS.FINDINGS, sorted.map(f => ({
             id: f.id,
@@ -751,6 +749,7 @@
     let rekapActiveTab = 'rca';
     let biFilterPeriod = 'semua';
     let isSidebarOpen = window.innerWidth >= 768;
+    let lastSyncTime = 0;
 
     function toggleSidebar() {
       const sidebar = document.getElementById('app-sidebar');
@@ -807,6 +806,7 @@
         localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
         document.getElementById('login-modal').classList.add('hidden');
         currentActiveMenu = 'dashboard';
+        lastSyncTime = Date.now();
         await syncWithSupabase(false);
         renderApp();
         showToast(`Berhasil masuk sebagai ${currentUser.userName}`);
@@ -864,8 +864,47 @@
       document.getElementById('login-password').value = p;
     }
 
-    // FUNGSI UNDUH DOKUMEN SOP (PASTI .PDF)
-    function downloadSopFile(sopId) {
+    // FUNGSI PEMBUAT PDF RESMI VALID (FALLBACK)
+    function buildValidPdfBlob(code, title, category, date) {
+      const esc = (str) => String(str || '')
+        .replace(/[^\x20-\x7E]/g, ' ')
+        .replace(/\\/g, '\\\\')
+        .replace(/\(/g, '\\(')
+        .replace(/\)/g, '\\)');
+      const streamContent =
+        `BT\n/F1 16 Tf\n50 730 Td\n(PT SOLUSI ENERGY NUSANTARA) Tj\n` +
+        `/F1 12 Tf\n0 -24 Td\n(DOKUMEN RESMI SOP K3L) Tj\n` +
+        `/F1 11 Tf\n0 -36 Td\n(Nomor Dokumen : ${esc(code)}) Tj\n` +
+        `0 -20 Td\n(Judul SOP     : ${esc(title)}) Tj\n` +
+        `0 -20 Td\n(Kategori      : ${esc(category)}) Tj\n` +
+        `0 -20 Td\n(Tgl Berlaku   : ${esc(date)}) Tj\n` +
+        `0 -36 Td\n(Dokumen ini diterbitkan melalui HSSE Monitoring System PT SENA.) Tj\nET`;
+
+      const objects = [
+        `1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`,
+        `2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n`,
+        `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`,
+        `4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n`,
+        `5 0 obj\n<< /Length ${streamContent.length} >>\nstream\n${streamContent}\nendstream\nendobj\n`
+      ];
+
+      let pdf = `%PDF-1.4\n`;
+      const offsets = [0];
+      for (const obj of objects) {
+        offsets.push(pdf.length);
+        pdf += obj;
+      }
+      const xrefStart = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objects.length; i++) {
+        pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+      }
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+      return new Blob([pdf], { type: 'application/pdf' });
+    }
+
+    // FUNGSI UNDUH DOKUMEN SOP (AMBIL PDF ASLI DARI SUPABASE / FALLBACK PDF VALID)
+    async function downloadSopFile(sopId) {
       const sops = getSops();
       const sop = sops.find(s => String(s.id) === String(sopId) || s.code === (sopId || ''));
       const code = sop ? sop.code : (sopId || 'SOP-DOKUMEN');
@@ -873,29 +912,51 @@
       const category = sop ? (sop.category || 'K3L') : 'Keselamatan Kerja';
       const date = sop ? (sop.date || '2025-01-01') : '2025-01-01';
 
-      // 1. Cek file asli di memori
-      const cached = window.APP_PDF_CACHE && window.APP_PDF_CACHE[sopId];
-      if (cached && (cached.startsWith('data:application/pdf') || cached.startsWith('data:'))) {
-        const a = document.createElement('a');
-        a.href = cached;
-        a.download = `${code}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        showToast(`Mengunduh file PDF: ${code}.pdf`);
-        return;
+      let pdfData = window.APP_PDF_CACHE && (window.APP_PDF_CACHE[sopId] || window.APP_PDF_CACHE[code]);
+
+      if (!pdfData && sbClient && sop && !String(sop.id).startsWith('sop-')) {
+        try {
+          showToast(`Menyiapkan file ${code}.pdf...`);
+          const { data } = await sbClient
+            .from('dokumen_sop')
+            .select('file_url')
+            .eq('id', sop.id)
+            .maybeSingle();
+          if (data && data.file_url && (data.file_url.startsWith('data:application/pdf') || data.file_url.startsWith('data:'))) {
+            pdfData = data.file_url;
+            window.APP_PDF_CACHE[sop.id] = pdfData;
+          }
+        } catch (err) {
+          console.warn('Ambil PDF dari Supabase fallback:', err);
+        }
       }
 
-      // 2. Buat dokumen resmi PDF valid instan
-      const pdfString = `%PDF-1.4\n1 0 obj\n<< /Title (${title}) /Author (PT SENA) >>\nendobj\n2 0 obj\n<< /Type /Catalog /Pages 3 0 R >>\nendobj\n3 0 obj\n<< /Type /Pages /Kids [4 0 R] /Count 1 >>\nendobj\n4 0 obj\n<< /Type /Page /Parent 3 0 R /MediaBox [0 0 612 792] /Contents 5 0 R >>\nendobj\n5 0 obj\n<< /Length 150 >>\nstream\nBT\n/F1 14 Tf\n50 720 Td\n(PT SOLUSI ENERGY NUSANTARA - DOKUMEN RESMI SOP K3L) Tj\n/F1 10 Tf\n0 -30 Td\n(Nomor: ${code} - ${title}) Tj\n0 -20 Td\n(Kategori: ${category} | Tanggal: ${date}) Tj\nET\nendstream\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000074 00000 n \n0000000120 00000 n \n0000000179 00000 n \n0000000262 00000 n \ntrailer\n<< /Size 6 /Root 2 0 R >>\nstartxref\n434\n%%EOF`;
+      if (pdfData && (pdfData.startsWith('data:application/pdf') || pdfData.startsWith('data:'))) {
+        try {
+          const res = await fetch(pdfData);
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${code}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          showToast(`Mengunduh file PDF asli: ${code}.pdf`);
+          return;
+        } catch (_) {}
+      }
 
-      const blob = new Blob([pdfString], { type: 'application/pdf' });
+      const blob = buildValidPdfBlob(code, title, category, date);
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = `${code}.pdf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
       showToast(`Mengunduh dokumen resmi: ${code}.pdf`);
     }
 
@@ -984,7 +1045,10 @@
         toggleSidebar();
       }
       renderApp();
-      if (sbClient) {
+
+      const now = Date.now();
+      if (sbClient && now - lastSyncTime > 15000) {
+        lastSyncTime = now;
         await syncWithSupabase(true);
       }
     }
@@ -1772,7 +1836,6 @@
       `;
       lucide.createIcons();
     }
-
     // ACTION HANDLERS
     function openAparModal() {
       document.getElementById('apar-form').reset();
@@ -1886,7 +1949,7 @@
       }
     }
 
-    // FUNGSI SIMPAN SOP YANG AMAN (ANTI-CRASH)
+    // FUNGSI SIMPAN SOP YANG AMAN + SIMPAN PDF KE SUPABASE
     async function saveSop(e) {
       e.preventDefault();
       try {
@@ -1900,11 +1963,16 @@
         const catVal = categoryInput ? categoryInput.value : 'Keselamatan Kerja';
         const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
 
+        if (file && file.size > 2000000) {
+          return showToast("Ukuran file PDF maksimal 2 MB agar tidak timeout.");
+        }
+
         const recId = 'sop-' + Date.now();
+        let pdfDataUrl = null;
 
         if (file) {
           try {
-            const pdfDataUrl = await readFileAsDataUrl(file);
+            pdfDataUrl = await readFileAsDataUrl(file);
             window.APP_PDF_CACHE[recId] = pdfDataUrl;
           } catch (errFile) {
             console.warn("Gagal baca PDF:", errFile);
@@ -1921,22 +1989,30 @@
         };
 
         if (sbClient) {
-          try {
-            const { data } = await sbClient.from('dokumen_sop').insert([{
-              kode_sop: rec.code,
-              judul_sop: rec.title,
-              kategori: rec.category,
-              revisi: rec.rev,
-              tanggal_berlaku: rec.date
-            }]).select();
-            if (data && data[0] && data[0].id) {
-              rec.id = data[0].id;
-              if (window.APP_PDF_CACHE[recId]) {
-                window.APP_PDF_CACHE[data[0].id] = window.APP_PDF_CACHE[recId];
-              }
-            }
-          } catch (sbErr) {
-            console.warn("Supabase insert warning:", sbErr);
+          const baseRow = {
+            kode_sop: rec.code,
+            judul_sop: rec.title,
+            kategori: rec.category,
+            revisi: rec.rev,
+            tanggal_berlaku: rec.date
+          };
+          let { data, error } = await sbClient
+            .from('dokumen_sop')
+            .insert([{ ...baseRow, file_url: pdfDataUrl }])
+            .select('id');
+
+          if (error) {
+            console.warn("Retry simpan SOP tanpa file_url:", error.message);
+            const retry = await sbClient.from('dokumen_sop').insert([baseRow]).select('id');
+            data = retry.data;
+            error = retry.error;
+          }
+          if (error) {
+            return showToast(`Gagal simpan SOP: ${error.message}`);
+          }
+          if (data && data[0] && data[0].id) {
+            rec.id = data[0].id;
+            if (pdfDataUrl) window.APP_PDF_CACHE[data[0].id] = pdfDataUrl;
           }
         }
 
@@ -2245,16 +2321,35 @@
       }
     }
 
+    async function compressImageFile(file, maxWidth = 1024, quality = 0.7) {
+      if (!file) return '';
+      const rawDataUrl = await readFileAsDataUrl(file);
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(rawDataUrl);
+        img.src = rawDataUrl;
+      });
+    }
+
     async function handleKaryawanFindingSubmit(event) {
       event.preventDefault();
       const fileInput = document.getElementById('find-form-photo');
       const selectedFile = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
 
-      if (selectedFile && selectedFile.size > 1500000) {
-        return showToast("Ukuran foto terlalu besar (maksimal 1.5 MB).");
+      if (selectedFile && selectedFile.size > 5000000) {
+        return showToast("Ukuran foto terlalu besar (maksimal 5 MB).");
       }
 
-      const photoDataUrl = selectedFile ? await readFileAsDataUrl(selectedFile) : '';
+      const photoDataUrl = selectedFile ? await compressImageFile(selectedFile, 1024, 0.7) : '';
       const code = `LAP-K3L-${String(getFindings().length + 1).padStart(3, '0')}`;
       const rec = {
         id: 'find-' + Date.now(),
@@ -2302,6 +2397,7 @@
       const photoHtml = f.photo
         ? `<div class="mt-1"><img src="${f.photo}" alt="Bukti Foto Temuan" class="max-h-60 w-auto rounded-lg border object-contain bg-slate-50"></div>`
         : `<p class="p-2.5 bg-slate-50 rounded border mt-1 text-slate-400">Tidak ada foto dilampirkan.</p>`;
+      const safeFeedback = String(f.feedback || '').replace(/"/g, '&quot;');
 
       document.getElementById('validate-modal-content').innerHTML = `
         <div class="bg-slate-50 p-3 rounded-lg border space-y-1">
@@ -2311,7 +2407,7 @@
         <div><strong>Deskripsi:</strong><p class="p-2.5 bg-slate-50 rounded border mt-1">${f.description}</p></div>
         <div><strong>Usulan:</strong><p class="p-2.5 bg-slate-50 rounded border mt-1">${f.recommendation}</p></div>
         <div><strong>Bukti Foto:</strong>${photoHtml}</div>
-        <div><label class="font-bold block mb-1">Catatan HSSE:</label><input type="text" id="finding-feedback-input" value="${f.feedback || ''}" class="w-full px-3 py-2 border rounded-lg text-xs"></div>
+        <div><label class="font-bold block mb-1">Catatan HSSE:</label><input type="text" id="finding-feedback-input" value="${safeFeedback}" class="w-full px-3 py-2 border rounded-lg text-xs"></div>
         <div class="flex justify-end gap-2 pt-3 border-t">
           <button onclick="submitFindingDecision('${f.id}', 'Dikembalikan')" class="px-3.5 py-1.5 bg-red-600 text-white rounded-xl font-bold">Kembalikan</button>
           <button onclick="submitFindingDecision('${f.id}', 'Tervalidasi')" class="px-3.5 py-1.5 bg-emerald-600 text-white rounded-xl font-bold">Validasi</button>
@@ -2372,6 +2468,7 @@
         renderApp();
       }
       lucide.createIcons();
+      lastSyncTime = Date.now();
       setTimeout(() => syncWithSupabase(true), 80);
     });
   </script>
